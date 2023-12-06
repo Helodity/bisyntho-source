@@ -35,6 +35,7 @@ public class GameplayManager : MonoBehaviour
     [Header("Objects")]
     [SerializeField] LineRenderer DropPreview;
     [SerializeField] ComboText ComboPrefab;
+    [SerializeField] GameplayMusicManager MusicManager;
 
     [SerializeField] float DropDelay;
  
@@ -43,8 +44,8 @@ public class GameplayManager : MonoBehaviour
     public static GameplayManager Instance;
 
     [Header("Game State")]
+    public GameModes CurrentMode = GameModes.Classic;
     public int Score;
-    public int HighScore;
     public int CurrentSize;
     public int NextSize;
     public int FruitsSpawned;
@@ -68,21 +69,14 @@ public class GameplayManager : MonoBehaviour
 
     private void Start() {
         FadeManager.Instance.StartFadeIn();
-        LoadSettings();
         SpawnFruit();
     }
 
     private void OnDisable() {
         Fruit.OnFruitMerge -= Fruit_OnFruitMerge;
     }
-    void LoadSettings() {
-
-        HighScore = PlayerPrefs.GetInt("high_score");
-        MusicManager.Instance.LoadPlayerPrefs();
-    }
 
     void SaveSettings() {
-        MusicManager.Instance.UpdatePlayerPrefs();
         PlayerPrefs.Save();
     }
 
@@ -97,7 +91,7 @@ public class GameplayManager : MonoBehaviour
             ComboText comboText = Instantiate(ComboPrefab);
             comboText.Init(Combo, m1.transform.position);
         }
-        MusicManager.Instance.PlaySFX(SoundEffectTypes.Combo, Combo);
+        MusicManager.PlaySFX(SoundEffectTypes.Combo, Combo);
         FruitsSpawned--;
     }
 
@@ -150,7 +144,7 @@ public class GameplayManager : MonoBehaviour
     }
 
     void PressHold() {
-        MusicManager.Instance.PlaySFX(SoundEffectTypes.Hold);
+        MusicManager.PlaySFX(SoundEffectTypes.Hold);
         if(HeldSize == -1) {
             HeldSize = CurrentSize;
             ToDrop.SetData(GetFruitDataFromSize(NextSize));
@@ -180,9 +174,8 @@ public class GameplayManager : MonoBehaviour
 
     void LoseGame() {
         HasLost = true;
-        if(Score > HighScore) {
-            HighScore = Score;
-            PlayerPrefs.SetInt("high_score", Score);
+        if(Score > DataManager.GetHighScore(CurrentMode)) {
+            DataManager.SetHighscore(CurrentMode, Score);
             PlayerPrefs.Save();
         }
         Time.timeScale = 0;
@@ -262,6 +255,7 @@ public class GameplayManager : MonoBehaviour
     }
 
     public void ToggleSettingsVisibility(bool visible) {
+        Time.timeScale = visible ? 0 : 1;
         SettingsOverlay.SetActive(visible);
         SettingsMenuOpen = visible;
         if(!visible) {

@@ -13,11 +13,11 @@ public class GameplayMusicLayer : MonoBehaviour {
     AudioSource Reference;
 
     private void Awake() {
-        MusicManager.OnMusicSegmentEnd += OnSegmentEnd;
+        GameplayMusicManager.OnMusicSegmentEnd += OnSegmentEnd;
         Source.clip = LayerClip;
     }
     private void OnDisable() {
-        MusicManager.OnMusicSegmentEnd += OnSegmentEnd;
+        GameplayMusicManager.OnMusicSegmentEnd += OnSegmentEnd;
     }
 
     private void Update() {
@@ -25,7 +25,7 @@ public class GameplayMusicLayer : MonoBehaviour {
         //Set volume based on fade time and music settings
         float ratio = 1 - TimeSinceLastChange / FadeTime;
 
-        Source.volume = MusicManager.Instance.GetBaseMusicVolume();
+        Source.volume = AudioData.GetTotalVolume(VolumeTypes.Music);
     }
 
     void OnSegmentEnd() {
