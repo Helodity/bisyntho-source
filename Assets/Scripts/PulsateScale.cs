@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class PulsateScale : MonoBehaviour
@@ -12,7 +10,7 @@ public class PulsateScale : MonoBehaviour
         BaseScale = transform.localScale;
     }
     private void Update() {
-        transform.localScale = BaseScale + Vector3.one * (Mathf.Sin(Time.time * Frequency) * Amplitude);
+        transform.localScale = BaseScale + Vector3.one * (Mathf.Sin(Time.unscaledTime * Frequency) * Amplitude);
     }
 
 }

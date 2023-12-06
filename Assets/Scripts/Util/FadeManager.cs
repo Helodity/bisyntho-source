@@ -12,7 +12,6 @@ public class FadeManager : MonoBehaviour
     [SerializeField] float FadeDuration;
     Timer FadeTimer;
     [SerializeField] CanvasGroup FadeOverlay;
-    bool IsFading;
     bool FadingOut;
 
     public void Awake() {

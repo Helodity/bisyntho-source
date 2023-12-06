@@ -88,11 +88,15 @@ public class Fruit : MonoBehaviour {
     }
     private void OnTriggerEnter2D(Collider2D collision) {
         Fruit other = collision.gameObject.GetComponent<Fruit>();
+        if(!other)
+            return;
         Merge(other);
         Ignore = false;
     }
     private void OnTriggerStay2D(Collider2D collision) {
         Fruit other = collision.gameObject.GetComponent<Fruit>();
+        if(!other)
+            return;
         Merge(other);
         Ignore = false;
     }

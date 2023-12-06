@@ -23,6 +23,9 @@ public static class AudioData
     public static float GetTotalVolume(VolumeTypes type) {
         AudioVolumeSettings settings = GetAudioVolumeSettings(type);
         float volume = settings.Volume;
+        if(settings.IsMuted) {
+            volume *= 0;
+        }
         if(type != VolumeTypes.Master) {
             volume *= GetAudioVolumeSettings(VolumeTypes.Master).Volume;
         }

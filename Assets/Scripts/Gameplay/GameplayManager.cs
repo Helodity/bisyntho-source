@@ -7,7 +7,6 @@ public class GameplayManager : MonoBehaviour
 
     public delegate void FruitSizeDelegate(int size);
     public static event FruitSizeDelegate OnDiscoverSize;
-    public static event FruitSizeDelegate OnDropPiece;
 
     [Header("Fruits")]
     [SerializeField] int MaxDropSize;
@@ -91,7 +90,7 @@ public class GameplayManager : MonoBehaviour
             ComboText comboText = Instantiate(ComboPrefab);
             comboText.Init(Combo, m1.transform.position);
         }
-        MusicManager.PlaySFX(SoundEffectTypes.Combo, Combo);
+        SFXPlayer.PlaySFX(SoundEffectTypes.Combo, Combo);
         FruitsSpawned--;
     }
 
@@ -144,7 +143,7 @@ public class GameplayManager : MonoBehaviour
     }
 
     void PressHold() {
-        MusicManager.PlaySFX(SoundEffectTypes.Hold);
+        SFXPlayer.PlaySFX(SoundEffectTypes.Hold);
         if(HeldSize == -1) {
             HeldSize = CurrentSize;
             ToDrop.SetData(GetFruitDataFromSize(NextSize));
@@ -183,8 +182,8 @@ public class GameplayManager : MonoBehaviour
     }
 
     void DropFruit() {
+        SFXPlayer.PlaySFX(SoundEffectTypes.Drop);
         ToDrop.Drop();
-        OnDropPiece?.Invoke(CurrentSize);
         SpawnFruit();
         Score++;
         FruitsSpawned++;
@@ -250,18 +249,22 @@ public class GameplayManager : MonoBehaviour
 
     public void QuitButton() {
         Time.timeScale = 0;
-        //todo: popup with to menu or desktop
+        SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
         FadeManager.Instance.FadeToScene("MainMenu");
     }
-
-    public void ToggleSettingsVisibility(bool visible) {
-        Time.timeScale = visible ? 0 : 1;
-        SettingsOverlay.SetActive(visible);
-        SettingsMenuOpen = visible;
+    public void OnToggleSettingsButton(bool visible) {
+        SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
+        ToggleSettingsVisibility(visible);
         if(!visible) {
             SaveSettings();
             DropTimer.StartTimer();
         }
+    }
+
+    void ToggleSettingsVisibility(bool visible) {
+        Time.timeScale = visible ? 0 : 1;
+        SettingsOverlay.SetActive(visible);
+        SettingsMenuOpen = visible;
     }
 
     private void OnDrawGizmos() {

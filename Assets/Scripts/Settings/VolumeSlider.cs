@@ -18,6 +18,7 @@ public class VolumeSlider : MonoBehaviour {
         VolumeSettings.IsMuted = !VolumeSettings.IsMuted;
         MuteImage.sprite = VolumeSettings.IsMuted ? MutedSprite : UnmutedSprite;
         OnChangeSettings();
+        SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
     }
 
     public void UseSlider() {

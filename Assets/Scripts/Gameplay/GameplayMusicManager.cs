@@ -13,81 +13,44 @@ public class GameplayMusicManager : MonoBehaviour
     [SerializeField] GameplayMusicLayer AlarmMusicLayer;
     Timer SegmentTimer;
 
-    [Header("SFX")]
-    [SerializeField] AudioSource SoundEffectSource;
-    [SerializeField] AudioClip ComboSFX;
-    [SerializeField] AudioClip HoldSFX;
-
-    private void Awake() {
-        GameplayManager.OnDropPiece += GameManager_OnDropPiece;
-    }
-
     private void Start() {
-        Init();
-    }
-
-    private void OnDisable() {
-        GameplayManager.OnDropPiece -= GameManager_OnDropPiece;
-    }
-
-    private void GameManager_OnDropPiece(int size) {
-        LeadMusicLayer.EnableLayer(BassMusicLayer.GetSource());
-    }
-    private void Update() {
-        SegmentTimer.Tick(Time.unscaledDeltaTime);
-
-        SoundEffectSource.volume = AudioData.GetTotalVolume(VolumeTypes.SFX);
-
-
-        if(GameplayManager.Instance.FruitsAboveMediumFill() > 0) {
-            PercussionMusicLayer.EnableLayer(BassMusicLayer.GetSource());
-        } else {
-            PercussionMusicLayer.DisableLayer();
-        }
-        if(GameplayManager.Instance.FruitsAboveHighFill() > 0) {
-            AlarmMusicLayer.EnableLayer(BassMusicLayer.GetSource());
-        } else {
-            AlarmMusicLayer.DisableLayer();
-        }
-
-    }
-    void Init() {
-        BassMusicLayer.EnableLayer(null);
+        BassMusicLayer.EnableLayer();
         SegmentTimer = new Timer(ReferenceClip.length, OnSegmentTimerEnd);
         SegmentTimer.SetLoop(true);
         SegmentTimer.StartTimer();
         OnSegmentTimerEnd();
     }
 
+    private void Update() {
+        SegmentTimer.Tick(Time.unscaledDeltaTime);
+        UpdateLayers();
+    }
+
+    void UpdateLayers() {
+        if(GameplayManager.Instance.Score > 0) {
+            LeadMusicLayer.EnableLayer();
+        }
+
+        if(GameplayManager.Instance.FruitsAboveMediumFill() > 0) {
+            PercussionMusicLayer.EnableLayer();
+        } else {
+            PercussionMusicLayer.DisableLayer();
+        }
+        if(GameplayManager.Instance.FruitsAboveHighFill() > 0) {
+            AlarmMusicLayer.EnableLayer();
+        } else {
+            AlarmMusicLayer.DisableLayer();
+        }
+    }
+
     void OnSegmentTimerEnd() {
         OnMusicSegmentEnd?.Invoke();
     }
-    public void PlaySFX(SoundEffectTypes type, int data = 0) {
-
-        switch(type) {
-            case SoundEffectTypes.Combo:
-                PlayComboSFX(data); 
-            break;
-
-            case SoundEffectTypes.Hold:
-                PlayHoldSFX();
-            break;
-        }
-    }
-    //Todo: priority system or smth
-    void PlayComboSFX(int combo) {
-        SoundEffectSource.pitch = 0.5f + combo * 0.5f;
-        SoundEffectSource.clip = ComboSFX;
-        SoundEffectSource.Play();
-    }
-    void PlayHoldSFX() {
-        SoundEffectSource.pitch = 1;
-        SoundEffectSource.clip = HoldSFX;
-        SoundEffectSource.Play();
-    }
 }
 
-public enum SoundEffectTypes {
-    Combo,
-    Hold
+public enum MusicLayers {
+    Bass,
+    Lead,
+    Percussion,
+    Alarm
 }

@@ -308,8 +308,8 @@ MonoBehaviour:
     m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 1571857517}
-        m_TargetAssemblyTypeName: GameManager, Assembly-CSharp
-        m_MethodName: ToggleSettingsVisibility
+        m_TargetAssemblyTypeName: GameplayManager, Assembly-CSharp
+        m_MethodName: OnToggleSettingsButton
         m_Mode: 6
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
@@ -2722,8 +2722,8 @@ Canvas:
   m_SortingBucketNormalizedSize: 0
   m_AdditionalShaderChannelsFlag: 25
   m_UpdateRectTransformForStandalone: 0
-  m_SortingLayerID: 0
-  m_SortingOrder: 5
+  m_SortingLayerID: 1284914725
+  m_SortingOrder: 0
   m_TargetDisplay: 0
 --- !u!224 &988663071
 RectTransform:
@@ -2932,7 +2932,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Source: {fileID: 1145585211}
   LayerClip: {fileID: 8300000, guid: 905e6a2a8732e4449b6da4e96dee35a8, type: 3}
-  FadeTime: 0
+  FadeTime: 2
 --- !u!82 &1145585211
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3337,7 +3337,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Source: {fileID: 1302344947}
   LayerClip: {fileID: 8300000, guid: 0924729a631cb484b9f751ae14913db2, type: 3}
-  FadeTime: 0
+  FadeTime: 2
 --- !u!82 &1302344947
 AudioSource:
   m_ObjectHideFlags: 0
@@ -3842,7 +3842,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Source: {fileID: 1390564254}
   LayerClip: {fileID: 8300000, guid: f20f2bfd9baa5104eb05f13b0552ffdc, type: 3}
-  FadeTime: 0
+  FadeTime: 2
 --- !u!82 &1390564254
 AudioSource:
   m_ObjectHideFlags: 0
@@ -4279,9 +4279,6 @@ MonoBehaviour:
   LeadMusicLayer: {fileID: 1733081202}
   PercussionMusicLayer: {fileID: 1145585210}
   AlarmMusicLayer: {fileID: 1390564253}
-  SoundEffectSource: {fileID: 1498409695}
-  ComboSFX: {fileID: 8300000, guid: 96b16721d69ecd94e9ccde5e0dbb7229, type: 3}
-  HoldSFX: {fileID: 8300000, guid: ec49d852df518f7469ddaf3e91a6e903, type: 3}
 --- !u!1 &1571857516
 GameObject:
   m_ObjectHideFlags: 0
@@ -4355,7 +4352,7 @@ MonoBehaviour:
   SettingsOverlay: {fileID: 1459327961}
   DropPreview: {fileID: 1571857519}
   ComboPrefab: {fileID: 4068850362575101096, guid: 28766b44f4a2bf146b2059ef20893cbd, type: 3}
-  MusicManager: {fileID: 0}
+  MusicManager: {fileID: 1498409696}
   DropDelay: 0.8
   HeldSize: -1
   CurrentMode: 0
@@ -4746,7 +4743,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   Source: {fileID: 1733081203}
   LayerClip: {fileID: 8300000, guid: b15ef68c9831b1a42bb194c2c77707de, type: 3}
-  FadeTime: 0
+  FadeTime: 2
 --- !u!82 &1733081203
 AudioSource:
   m_ObjectHideFlags: 0
@@ -5007,6 +5004,14 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 1571857517}
+    - target: {fileID: 8213905087334318440, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnToggleSettingsButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 8213905087334318440, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameplayManager, Assembly-CSharp
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
