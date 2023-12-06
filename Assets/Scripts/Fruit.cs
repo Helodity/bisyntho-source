@@ -1,0 +1,127 @@
+using System.Collections.Generic;
+using UnityEngine;
+
+public class Fruit : MonoBehaviour {
+    [Header("Merge Physics")]
+    [SerializeField] float MergeSizeBounceScale;
+    [SerializeField] float MergeConstantBounceScale;
+    [SerializeField] float MaxMergeXVelocity;
+    [SerializeField] float MinBounce;
+    [SerializeField] float GrowDuration;
+    [SerializeField] float MinMergeDelay;
+    [SerializeField] float NearbyPullForce;
+    [SerializeField] ParticleSystem MergeParticles;
+    public delegate void FruitMergeDelegate(Fruit m1);
+    public static event FruitMergeDelegate OnFruitMerge;
+
+    public bool Ignore;
+
+    FruitData Data;
+    Rigidbody2D Rigidbody;
+    [SerializeField] Collider2D CollisionCollider;
+    [SerializeField] Collider2D MergeCollider;
+    [SerializeField] Color UndroppableColor;
+    SpriteRenderer SpriteRenderer;
+
+    Vector3 targetScale;
+    Vector3 lastScale;
+    float TimeSinceLastDataChange;
+
+    private void Awake() {
+        Rigidbody = GetComponent<Rigidbody2D>();
+        SpriteRenderer = GetComponent<SpriteRenderer>();
+        Rigidbody.isKinematic = true;
+        CollisionCollider.enabled = false;
+        CollisionCollider.isTrigger = false;
+        MergeCollider.enabled = false;
+        MergeCollider.isTrigger = true;
+        SpriteRenderer.sortingOrder++;
+        Ignore = true;
+    }
+
+    private void Update() {
+        bool undroppable = GameplayManager.Instance.ToDrop == this && GameplayManager.Instance.DropTimer.IsRunning;
+        Color c = undroppable ? UndroppableColor : Data.SpriteColor;
+        SpriteRenderer.color = c;
+
+        transform.localScale = Vector3.Lerp(lastScale, targetScale, Mathf.Clamp01(TimeSinceLastDataChange / GrowDuration));
+        TimeSinceLastDataChange += Time.deltaTime;
+    }
+
+    public void Drop() {
+        Rigidbody.isKinematic = false;
+        CollisionCollider.enabled = true;
+        MergeCollider.enabled = true;
+        SpriteRenderer.sortingOrder--;
+    }
+    public void SetData(FruitData data) {
+        Data = data;
+        lastScale = targetScale;
+        targetScale = Vector3.one * data.Scale;
+        Rigidbody.mass = data.Mass;
+        SpriteRenderer.sprite = data.Sprite;
+        SpriteRenderer.color = data.SpriteColor;
+        TimeSinceLastDataChange = 0;
+    }
+
+    void OnMerge(Vector2 otherPos) {
+        FruitData data = GameplayManager.Instance.GetFruitDataFromSize(Data.Size + 1);
+        SetData(data);
+        Vector2 dir = ((Vector2)transform.position - otherPos).normalized;
+        float bounceScale = Mathf.Max(MinBounce, Data.Size * MergeSizeBounceScale + MergeConstantBounceScale);
+        Vector2 newVelocity = dir * bounceScale;
+        newVelocity.x = Mathf.Clamp(newVelocity.x, -MaxMergeXVelocity, MaxMergeXVelocity);
+        Rigidbody.velocity = newVelocity;
+        Rigidbody.angularVelocity = 0;
+        TimeSinceLastDataChange = 0;
+        var main = MergeParticles.main;
+        main.startColor = data.SpriteColor;
+        MergeParticles.Play();
+    }
+
+    public int GetSize() {
+        return Data.Size;
+    }
+
+    private void OnCollisionEnter2D(Collision2D collision) {
+        Ignore = false;
+    }
+    private void OnTriggerEnter2D(Collider2D collision) {
+        Fruit other = collision.gameObject.GetComponent<Fruit>();
+        Merge(other);
+        Ignore = false;
+    }
+    private void OnTriggerStay2D(Collider2D collision) {
+        Fruit other = collision.gameObject.GetComponent<Fruit>();
+        Merge(other);
+        Ignore = false;
+    }
+    void Merge(Fruit other) {
+        if(!other) {
+            return;
+        }
+
+        if(other.GetSize() != Data.Size) {
+            return;
+        }
+
+        if(other.transform.position.y > transform.position.y) {
+            other.Merge(this);
+            return;
+        }
+        if(other.transform.position.y ==  transform.position.y && other.Rigidbody.velocity.sqrMagnitude > Rigidbody.velocity.sqrMagnitude) {
+            other.Merge(this);
+            return;
+        }
+
+        if(TimeSinceLastDataChange < MinMergeDelay || other.TimeSinceLastDataChange < MinMergeDelay) {
+            return;
+        }
+
+        Vector2 otherPos = other.transform.position;
+        Destroy(other.gameObject);
+        OnMerge(otherPos);
+        OnFruitMerge?.Invoke(this);
+    }
+
+}

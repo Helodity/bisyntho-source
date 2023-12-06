@@ -1,0 +1,301 @@
+using System.Collections.Generic;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+
+public class GameplayManager : MonoBehaviour
+{
+
+    public delegate void FruitSizeDelegate(int size);
+    public static event FruitSizeDelegate OnDiscoverSize;
+    public static event FruitSizeDelegate OnDropPiece;
+
+    [Header("Fruits")]
+    [SerializeField] int MaxDropSize;
+    [SerializeField] float ScalePerSize;
+    [SerializeField] float SmallFruitScaleAdder;
+    [SerializeField] int SmallFruitCutoff;
+    [SerializeField] float MassPerSize;
+    [SerializeField] Fruit FruitPrefab;
+    public List<Color> SizeColors;
+    public List<Sprite> FruitSprites;
+
+    [Header("Map")]
+    [SerializeField] float MapXMin;
+    [SerializeField] float MapXMax;
+    [SerializeField] float SpawnY;
+    [SerializeField] float MediumFillLineY;
+    [SerializeField] float HighFillLineY;
+    [SerializeField] float LoseY;
+    [SerializeField] float DropBuffer;
+
+    [Header("Menus")]
+    [SerializeField] GameObject LoseOverlay;
+    [SerializeField] GameObject SettingsOverlay;
+
+    [Header("Objects")]
+    [SerializeField] LineRenderer DropPreview;
+    [SerializeField] ComboText ComboPrefab;
+
+    [SerializeField] float DropDelay;
+ 
+    public Fruit ToDrop { get; private set; }
+    public int HeldSize = -1;
+    public static GameplayManager Instance;
+
+    [Header("Game State")]
+    public int Score;
+    public int HighScore;
+    public int CurrentSize;
+    public int NextSize;
+    public int FruitsSpawned;
+    public int Combo;
+    public Timer LoseTimer;
+    public Timer DropTimer;
+    public Timer ComboTimer;
+    bool HasLost = false;
+    bool SettingsMenuOpen = false;
+    void Awake()
+    {
+        Application.targetFrameRate = 60;
+        Fruit.OnFruitMerge += Fruit_OnFruitMerge;
+        Instance = this;
+        LoseTimer = new Timer(5.5f, LoseGame);
+        DropTimer = new Timer(DropDelay, null);
+        ComboTimer = new Timer(1.0f, () => { Combo = 0; });
+        LoseOverlay.SetActive(false);
+        ToggleSettingsVisibility(false);
+    }
+
+    private void Start() {
+        FadeManager.Instance.StartFadeIn();
+        LoadSettings();
+        SpawnFruit();
+    }
+
+    private void OnDisable() {
+        Fruit.OnFruitMerge -= Fruit_OnFruitMerge;
+    }
+    void LoadSettings() {
+
+        HighScore = PlayerPrefs.GetInt("high_score");
+        MusicManager.Instance.LoadPlayerPrefs();
+    }
+
+    void SaveSettings() {
+        MusicManager.Instance.UpdatePlayerPrefs();
+        PlayerPrefs.Save();
+    }
+
+    private void Fruit_OnFruitMerge(Fruit m1) {
+
+        int size = m1.GetSize();
+        OnDiscoverSize?.Invoke(size);
+        Combo++;
+        ComboTimer.StartTimer(true);
+        Score += 2 * Combo * size;
+        if(Combo > 1) {
+            ComboText comboText = Instantiate(ComboPrefab);
+            comboText.Init(Combo, m1.transform.position);
+        }
+        MusicManager.Instance.PlaySFX(SoundEffectTypes.Combo, Combo);
+        FruitsSpawned--;
+    }
+
+    void Update()
+    {
+        LoseTimer.Tick(Time.deltaTime);
+        DropTimer.Tick(Time.deltaTime);
+        ComboTimer.Tick(Time.deltaTime);
+        if(HasLost || SettingsMenuOpen) {
+            return;
+        }
+
+        Vector2 mousePos = GetMousePosition();
+        Vector2 targetPos = GetDropPosition();
+
+        ToDrop.transform.position = targetPos;
+
+        UpdateDropPreview(targetPos);
+
+        if(Input.GetMouseButtonUp(0) && CanDrop(mousePos, targetPos)) {
+            DropFruit();
+            DropTimer.StartTimer();
+        }
+        if(Input.GetMouseButtonDown(1)) {
+            PressHold();
+        }
+
+        if(FruitsOutsideBox() > 0) {
+            if(!ComboTimer.IsRunning) {
+                LoseTimer.StartTimer();
+            } else {
+                LoseTimer.PauseTimer();
+            }
+        } else {
+            LoseTimer.StopTimer();
+        }
+    }
+
+    void UpdateDropPreview(Vector2 dropPos) {
+        RaycastHit2D[] hit = Physics2D.RaycastAll(dropPos, Vector2.down);
+        for(int i = 0; i < hit.Length; i++) {
+            if(hit[i].collider.gameObject == ToDrop.gameObject) continue;
+            if(hit[i].collider.isTrigger) continue;
+            if(hit[i].collider.gameObject.layer != 0) continue;
+
+            DropPreview.SetPosition(0, dropPos);
+            DropPreview.SetPosition(1, hit[i].point);
+            break;
+        }
+    }
+
+    void PressHold() {
+        MusicManager.Instance.PlaySFX(SoundEffectTypes.Hold);
+        if(HeldSize == -1) {
+            HeldSize = CurrentSize;
+            ToDrop.SetData(GetFruitDataFromSize(NextSize));
+            CurrentSize = NextSize;
+            NextSize = Random.Range(0, MaxDropSize);
+            return;
+        }
+
+        int newSize = HeldSize;
+        HeldSize = CurrentSize;
+        CurrentSize = newSize;
+
+        ToDrop.SetData(GetFruitDataFromSize(newSize));
+    }
+
+
+    Vector2 GetMousePosition() {
+        return Camera.main.ScreenToWorldPoint(Input.mousePosition);
+    }
+    Vector2 GetDropPosition() {
+        Vector2 targetPos = GetMousePosition();
+        FruitData newData = GetFruitDataFromSize(CurrentSize);
+        targetPos.x = Mathf.Clamp(targetPos.x, MapXMin + (newData.Scale / 2), MapXMax - (newData.Scale / 2));
+        targetPos.y = SpawnY;
+        return targetPos;
+    }
+
+    void LoseGame() {
+        HasLost = true;
+        if(Score > HighScore) {
+            HighScore = Score;
+            PlayerPrefs.SetInt("high_score", Score);
+            PlayerPrefs.Save();
+        }
+        Time.timeScale = 0;
+        LoseOverlay.SetActive(true);
+    }
+
+    void DropFruit() {
+        ToDrop.Drop();
+        OnDropPiece?.Invoke(CurrentSize);
+        SpawnFruit();
+        Score++;
+        FruitsSpawned++;
+        CurrentSize = NextSize;
+        NextSize = Random.Range(0, MaxDropSize);
+        OnDiscoverSize?.Invoke(NextSize);
+    }
+
+    void SpawnFruit() {
+        FruitData newData = GetFruitDataFromSize(NextSize);
+        OnDiscoverSize?.Invoke(NextSize);
+        ToDrop = Instantiate(FruitPrefab, GetDropPosition(), Quaternion.identity);
+        ToDrop.SetData(newData);
+    }
+    public int FruitsOutsideBox() {
+        return FruitsAboveLine(LoseY);
+    }
+
+    public int FruitsAboveMediumFill() {
+        return FruitsAboveLine(MediumFillLineY);
+    }
+    public int FruitsAboveHighFill() {
+        return FruitsAboveLine(HighFillLineY);
+    }
+
+    int FruitsAboveLine(float minY) {
+        Vector2 br = new Vector2(MapXMax, minY);
+        Vector2 tl = new Vector2(MapXMin, LoseY + 5);
+
+        Collider2D[] hits = Physics2D.OverlapAreaAll(br, tl);
+
+        int amt = 0;
+
+        for(int i = 0; i < hits.Length; i++) {
+            Fruit fruit = hits[i].transform.GetComponent<Fruit>();
+            if(!fruit) continue;
+            if(fruit.Ignore) continue;
+            amt++;
+        }
+        return amt;
+    }
+
+
+    public FruitData GetFruitDataFromSize(int size) {
+        Sprite sprite = FruitSprites[size % FruitSprites.Count];
+        Color color = SizeColors[size % SizeColors.Count];
+        float scale = (1 + size) * ScalePerSize + Mathf.Max(SmallFruitCutoff - size, 0) * SmallFruitScaleAdder;
+        float mass = (1 + size) * MassPerSize;
+        return new FruitData(size, scale, mass, sprite, color);
+    }
+
+    bool CanDrop(Vector2 mousePos, Vector2 targetPos) {
+        if(SettingsMenuOpen) return false;
+        if(DropTimer.IsRunning) return false;
+        if(Mathf.Abs(mousePos.x - targetPos.x) > DropBuffer) return false;
+        return true;
+    }
+
+    public void RestartButton() {
+        Time.timeScale = 1;
+        SceneManager.LoadScene("Gameplay");
+    }
+
+    public void QuitButton() {
+        Time.timeScale = 0;
+        //todo: popup with to menu or desktop
+        FadeManager.Instance.FadeToScene("MainMenu");
+    }
+
+    public void ToggleSettingsVisibility(bool visible) {
+        SettingsOverlay.SetActive(visible);
+        SettingsMenuOpen = visible;
+        if(!visible) {
+            SaveSettings();
+            DropTimer.StartTimer();
+        }
+    }
+
+    private void OnDrawGizmos() {
+        //Draw Map Edges
+        Gizmos.color = Color.blue;
+        Ray ray = new Ray(new Vector2(MapXMin, SpawnY), Vector2.down);
+        Gizmos.DrawRay(ray);
+        ray = new Ray(new Vector2(MapXMax, SpawnY), Vector2.down);
+        Gizmos.DrawRay(ray);
+
+        //Draw Lose Area
+        Gizmos.color = Color.red;
+        Vector2 r = new Vector2(MapXMax, LoseY);
+        Vector2 l = new Vector2(MapXMin, LoseY);
+        Gizmos.DrawLine(r, l);
+
+        //Draw Lose Area
+        Gizmos.color = Color.green;
+        r = new Vector2(MapXMax, MediumFillLineY);
+        l = new Vector2(MapXMin, MediumFillLineY);
+        Gizmos.DrawLine(r, l);
+
+        //Draw Lose Area
+        Gizmos.color = Color.yellow;
+        r = new Vector2(MapXMax, HighFillLineY);
+        l = new Vector2(MapXMin, HighFillLineY);
+        Gizmos.DrawLine(r, l);
+
+    }
+
+}
