@@ -16,8 +16,13 @@ public class ResolutionSettings : MonoBehaviour
 
     List<Vector2Int> ResolutionOptions;
     List<int> RefreshRateOptions;
-    int SelectedResolutionIndex;
-    int SelectedRefreshRateIndex;
+
+    int TargetResolutionIndex;
+    int CurrentResolutionIndex;
+
+    int TargetRefreshRateIndex;
+    int CurrentRefreshRateIndex;
+
     bool WantFullScreen;
 
     void Awake()
@@ -34,27 +39,30 @@ public class ResolutionSettings : MonoBehaviour
         ResolutionOptions = ResolutionOptions.Distinct().ToList();
         ScreenSettings curResolution = GetTargetScreenSettings();
         ResolutionOptions.Sort((a, b) => a.x.CompareTo(b.x));
-        SelectedResolutionIndex = ResolutionOptions.FindIndex((Vector2Int v) => { return v == curResolution.Resolution; });
-        if(SelectedResolutionIndex == -1) {
-            SelectedResolutionIndex = ResolutionOptions.Count - 1;
+        CurrentResolutionIndex = ResolutionOptions.FindIndex((Vector2Int v) => { return v == curResolution.Resolution; });
+        if(CurrentResolutionIndex == -1) {
+            CurrentResolutionIndex = ResolutionOptions.Count - 1;
             ApplyResolution();
         }
+        TargetResolutionIndex = CurrentRefreshRateIndex;
 
         RefreshRateOptions = RefreshRateOptions.Distinct().ToList();
         int curRefreshrate = DataManager.GetTargetFramerate();
         RefreshRateOptions.Sort();
-        SelectedRefreshRateIndex = RefreshRateOptions.FindIndex((int i) => { return i == curRefreshrate; });
-        if(SelectedRefreshRateIndex == -1) {
+        CurrentRefreshRateIndex = RefreshRateOptions.FindIndex((int i) => { return i == curRefreshrate; });
+        if(CurrentRefreshRateIndex == -1) {
             RefreshRateOptions.Add(curRefreshrate);
             RefreshRateOptions.Sort();
-            SelectedRefreshRateIndex = RefreshRateOptions.FindIndex((int i) => { return i == curRefreshrate; });
+            CurrentRefreshRateIndex = RefreshRateOptions.FindIndex((int i) => { return i == curRefreshrate; });
         }
+        TargetRefreshRateIndex = CurrentRefreshRateIndex;
+
         WantFullScreen = Screen.fullScreen;
     }
 
     private void Update() {
-        CurResolutionText.text = GetResolutionString(ResolutionOptions[SelectedResolutionIndex]);
-        CurRefreshRateText.text = GetRefreshRateString(RefreshRateOptions[SelectedRefreshRateIndex]);
+        CurResolutionText.text = GetResolutionString(ResolutionOptions[TargetResolutionIndex]);
+        CurRefreshRateText.text = GetRefreshRateString(RefreshRateOptions[TargetRefreshRateIndex]);
         FullScreenImage.sprite = WantFullScreen ? FSEnabledSprite : FSDisabledSprite;
     }
 
@@ -69,17 +77,17 @@ public class ResolutionSettings : MonoBehaviour
         return new ScreenSettings(Screen.width, Screen.height, Screen.fullScreen, Application.targetFrameRate);
     }
     public void CycleResolution(int amt) {
-        int newId = SelectedResolutionIndex + amt;
+        int newId = TargetResolutionIndex + amt;
         if(newId < 0)
             newId += ResolutionOptions.Count;
-        SelectedResolutionIndex = newId % ResolutionOptions.Count;
+        TargetResolutionIndex = newId % ResolutionOptions.Count;
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
     }
     public void CycleRefreshRate(int amt) {
-        int newId = SelectedRefreshRateIndex + amt;
+        int newId = TargetRefreshRateIndex + amt;
         if(newId < 0)
             newId += RefreshRateOptions.Count;
-        SelectedRefreshRateIndex = newId % RefreshRateOptions.Count;
+        TargetRefreshRateIndex = newId % RefreshRateOptions.Count;
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
     }
     public void ToggleFullScreen() {
@@ -88,15 +96,16 @@ public class ResolutionSettings : MonoBehaviour
     }
     public void UndoChanges() {
         WantFullScreen = Screen.fullScreen;
-
-        ScreenSettings curResolution = GetTargetScreenSettings();
-        SelectedResolutionIndex = ResolutionOptions.FindIndex((Vector2Int v) => { return v == curResolution.Resolution; });
-        SelectedRefreshRateIndex = RefreshRateOptions.FindIndex((int i) => { return i == Application.targetFrameRate; });
+        TargetRefreshRateIndex = CurrentRefreshRateIndex;
+        TargetResolutionIndex = CurrentRefreshRateIndex;
     }
     public void ApplyResolution() {
-        Vector2Int res = ResolutionOptions[SelectedResolutionIndex];
+        CurrentRefreshRateIndex = TargetRefreshRateIndex;
+        CurrentResolutionIndex = TargetResolutionIndex;
+
+        Vector2Int res = ResolutionOptions[CurrentResolutionIndex];
         Screen.SetResolution(res.x, res.y, WantFullScreen);
-        DataManager.SetTargetFramerate(RefreshRateOptions[SelectedRefreshRateIndex]);
+        DataManager.SetTargetFramerate(RefreshRateOptions[CurrentRefreshRateIndex]);
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
     }
 

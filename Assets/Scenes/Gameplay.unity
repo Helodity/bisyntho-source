@@ -3504,6 +3504,18 @@ PrefabInstance:
       propertyPath: m_AnchorMin.x
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 8213905087334318440, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1571857517}
+    - target: {fileID: 8213905087334318440, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: OnToggleSettingsButton
+      objectReference: {fileID: 0}
+    - target: {fileID: 8213905087334318440, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: GameplayManager, Assembly-CSharp
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
