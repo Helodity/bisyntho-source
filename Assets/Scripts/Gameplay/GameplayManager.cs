@@ -56,7 +56,6 @@ public class GameplayManager : MonoBehaviour
     bool SettingsMenuOpen = false;
     void Awake()
     {
-        Application.targetFrameRate = 60;
         Fruit.OnFruitMerge += Fruit_OnFruitMerge;
         Instance = this;
         LoseTimer = new Timer(5.5f, LoseGame);

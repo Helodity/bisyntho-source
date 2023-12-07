@@ -3,8 +3,8 @@ using UnityEngine;
 
 public static class DataManager
 {
+    #region HighScore
     static Dictionary<GameModes, int> HighScores;
-
     public static int GetHighScore(GameModes mode) {
         if(HighScores == null) {
             HighScores = new Dictionary<GameModes, int>();
@@ -30,11 +30,8 @@ public static class DataManager
     static string GetHighscoreID(GameModes mode) {
         return $"highscore_{mode}";
     }
-
-
+    #endregion
 }
-
-
 public enum GameModes {
     Classic
 }
