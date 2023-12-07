@@ -1,29 +1,16 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public static class DataManager
 {
     #region HighScore
-    static Dictionary<GameModes, int> HighScores;
     public static int GetHighScore(GameModes mode) {
-        if(HighScores == null) {
-            HighScores = new Dictionary<GameModes, int>();
-        }
-
-        if(HighScores.ContainsKey(mode)) {
-            return HighScores[mode];
-        }
-        int loadedScore = PlayerPrefs.GetInt(GetHighscoreID(mode));
-        HighScores.Add(mode, loadedScore);
-        return loadedScore;
+        return PlayerPrefs.GetInt(GetHighscoreID(mode));
     }
 
     public static void SetHighscore(GameModes mode, int score) {
         if(score < GetHighScore(mode)) {
             return;
         }
-
-        HighScores[mode] = score;
         PlayerPrefs.SetInt(GetHighscoreID(mode), score);
     }
 
@@ -31,16 +18,33 @@ public static class DataManager
         return $"highscore_{mode}";
     }
     #endregion
-
-    public static int GetTargetFramerate() {
-        return PlayerPrefs.GetInt("framerate", 60);
-    }
-    public static void SetTargetFramerate(int fps) {
-        PlayerPrefs.SetInt("framerate", fps);
-        Application.targetFrameRate = fps;
-    }
-
 }
+public static class DisplayData {
+    public static void SetScreenSize(Vector2Int size, bool fullscreen) {
+        PlayerPrefs.SetInt("game_res_x", size.x);
+        PlayerPrefs.SetInt("game_res_y", size.y);
+        PlayerPrefsWrapper.SetBool("game_fullscreen", fullscreen);
+        Screen.SetResolution(size.x, size.y, fullscreen);
+    }
+    public static void SetRefreshRate(int rate) {
+        PlayerPrefs.SetInt("game_refresh_rate", rate);
+        Application.targetFrameRate = rate;
+    }
+    public static Vector2Int GetTargetResolution() {
+        return new Vector2Int(
+            PlayerPrefs.GetInt("game_res_x", Screen.width),
+            PlayerPrefs.GetInt("game_res_y", Screen.height)
+        );
+    }
+
+    public static int GetTargetRefreshRate() {
+        return PlayerPrefs.GetInt("game_refresh_rate", 60);
+    }
+    public static bool GetFullscreen() {
+        return PlayerPrefsWrapper.GetBool("game_fullscreen");
+    }
+}
+
 public enum GameModes {
     Classic
 }

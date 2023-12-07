@@ -6,7 +6,6 @@ public static class AudioData
     static Dictionary<VolumeTypes, AudioVolumeSettings> VolumeSettings;
 
     public static AudioVolumeSettings GetAudioVolumeSettings(VolumeTypes type) {
-        string id = type.ToString();
         if(VolumeSettings == null) {
             VolumeSettings = new Dictionary<VolumeTypes, AudioVolumeSettings>();
         }
