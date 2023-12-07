@@ -31,6 +31,15 @@ public static class DataManager
         return $"highscore_{mode}";
     }
     #endregion
+
+    public static int GetTargetFramerate() {
+        return PlayerPrefs.GetInt("framerate", 60);
+    }
+    public static void SetTargetFramerate(int fps) {
+        PlayerPrefs.SetInt("framerate", fps);
+        Application.targetFrameRate = fps;
+    }
+
 }
 public enum GameModes {
     Classic
