@@ -187,7 +187,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.53333336, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.53333336, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.24313726, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -267,39 +267,39 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 8213905085706163501, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905085706163501, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905085706163501, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905085859963505, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905085859963505, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905086688939012, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905086688939012, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905086907660020, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905086907660020, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905087142947937, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_Pivot.x
@@ -395,27 +395,27 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8213905087260949170, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905087260949170, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905087260949170, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 0.5
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905087305843215, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905087305843215, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.y
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905087305843215, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 1
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8213905087334318440, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -453,7 +453,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 40e4c6b437673864185ee5dd7716301d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  LastInteractedSelectable: {fileID: 0}
 --- !u!4 &473114085
 Transform:
   m_ObjectHideFlags: 0
@@ -1803,7 +1802,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.53333336, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.53333336, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.24313726, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1
@@ -1937,7 +1936,7 @@ MonoBehaviour:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
     m_HighlightedColor: {r: 0.53333336, g: 0.9607843, b: 0.9607843, a: 1}
     m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.53333336, g: 0.9607843, b: 0.9607843, a: 1}
+    m_SelectedColor: {r: 0.24313726, g: 1, b: 1, a: 1}
     m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
     m_ColorMultiplier: 1
     m_FadeDuration: 0.1

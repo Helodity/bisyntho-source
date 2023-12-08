@@ -1,5 +1,3 @@
-Gamepad support (joystick /dpad moves, A to drop)
-    - Gameplay menus
 update slider navigation
     - navigate to buttons on top, selecting the button will select the slider allowing it to be edited. selecting the slider will select that button
     - Add Controller sensitivity slider
