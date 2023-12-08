@@ -1,3 +1,4 @@
+using TMPro;
 using UnityEngine;
 
 public class MainMenuManager : MonoBehaviour
@@ -5,6 +6,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] GameObject SettingsOverlay;
     [SerializeField] GameObject BaseOverlay;
     [SerializeField] GameObject CustomGameOverlay;
+    [SerializeField] TMP_Text ToolTip;
     [SerializeField] MenuController Menu;
     private void Start() {
         FadeManager.Instance.StartFadeIn();
@@ -29,6 +31,10 @@ public class MainMenuManager : MonoBehaviour
         SetMenuState(state);
     }
 
+    public void SetTooltipText(string text) {
+        ToolTip.text = text;
+    }
+
     void SetMenuState(int state) {
         MainMenuState newState = (MainMenuState)state;
         switch (newState) {
@@ -37,18 +43,21 @@ public class MainMenuManager : MonoBehaviour
                 BaseOverlay.SetActive(true);
                 SettingsOverlay.SetActive(false);
                 CustomGameOverlay.SetActive(false);
+                ToolTip.gameObject.SetActive(true);
                 break;
             case MainMenuState.Settings:
                 Menu.SelectTab(SettingsOverlay);
                 BaseOverlay.SetActive(false);
                 SettingsOverlay.SetActive(true);
                 CustomGameOverlay.SetActive(false);
+                ToolTip.gameObject.SetActive(false);
                 break;
             case MainMenuState.Custom:
                 Menu.SelectTab(CustomGameOverlay);
                 BaseOverlay.SetActive(false);
                 SettingsOverlay.SetActive(false);
                 CustomGameOverlay.SetActive(true);
+                ToolTip.gameObject.SetActive(true);
                 break;
         }
     }

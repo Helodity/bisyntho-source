@@ -3,11 +3,6 @@ Settings menu
         - navigate to buttons on top, selecting the button will select the slider allowing it to be edited. selecting the slider will select that button
     Add Controller sensitivity slider
     Add Tabs (video, audio, controller)
-Main menu   
-    When starting with a mouse, dont select a menu piece
-    tool tips
-        on highlight/on select, update with a description 
-        (ex: Chaos: Increased drop size)
 
 Gamemodes
     - Default (done)
@@ -68,6 +63,10 @@ Gamemodes
             Lightweight (halved mass per size)
             Heavy (doubled mass per size)
             Immovable (exponential mass growth)
+        Bounciness
+            Default
+            High
+            Low
             
 
 Unmergable
