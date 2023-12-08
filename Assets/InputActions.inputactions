@@ -198,7 +198,7 @@
                 {
                     "name": "Gamepad",
                     "id": "df90f75d-939b-4ddb-8853-6b4f9aa10b2b",
-                    "path": "2DVector",
+                    "path": "2DVector(mode=2)",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
