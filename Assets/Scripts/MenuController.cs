@@ -39,7 +39,6 @@ public class MenuController : MonoBehaviour
                 foundSelectables.Add(curSelectable);
             toSearch.RemoveAt(0);
         }
-        Debug.Log(foundSelectables.Count);
         MenuSelectables.Add(foundSelectables);
         MenuTabs.Add(tab);
     }
@@ -56,11 +55,9 @@ public class MenuController : MonoBehaviour
             if(MenuTabs[i] == tab) { 
                 enabled = true;
             }
-            Debug.Log(enabled);
             MenuSelectables[i].ForEach((Selectable s) => { s.interactable = enabled; });
             if(enabled) {
                 Selectable newSelected = MenuSelectables[i].FirstOrDefault();
-                Debug.Log(newSelected);
                 if(newSelected) {
                     LastInteractedSelectable = newSelected.gameObject;
                     if(CurrentControlScheme != "Keyboard&Mouse") {
@@ -72,7 +69,6 @@ public class MenuController : MonoBehaviour
     }
 
     public void OnControlsChanged(PlayerInput input) {
-        Debug.Log(input.currentControlScheme);
         CurrentControlScheme = input.currentControlScheme;
 
         if(input.currentControlScheme == "Keyboard&Mouse") {

@@ -294,7 +294,11 @@ public class GameplayManager : MonoBehaviour
         InputPos.x = Mathf.Clamp(InputPos.x, MapXMin, MapXMax);
     }
     public void OnInputPoint(CallbackContext ctx) {
-        InputPos = Camera.main.ScreenToWorldPoint(ctx.ReadValue<Vector2>());
+        Vector2 value = ctx.ReadValue<Vector2>();
+        //When switching devices this sends a zero, its one pixel so just ignore it
+        if(value == Vector2.zero)
+            return;
+        InputPos = Camera.main.ScreenToWorldPoint(value);
     }
     public void OnInputDrop(CallbackContext ctx) {
         if(ctx.phase != InputActionPhase.Started)
