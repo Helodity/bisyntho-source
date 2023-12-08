@@ -39,25 +39,25 @@ public class MainMenuManager : MonoBehaviour
         MainMenuState newState = (MainMenuState)state;
         switch (newState) {
             case MainMenuState.Main:
-                Menu.SelectTab(BaseOverlay);
                 BaseOverlay.SetActive(true);
                 SettingsOverlay.SetActive(false);
                 CustomGameOverlay.SetActive(false);
                 ToolTip.gameObject.SetActive(true);
+                Menu.SelectTab(BaseOverlay);
                 break;
             case MainMenuState.Settings:
-                Menu.SelectTab(SettingsOverlay);
                 BaseOverlay.SetActive(false);
                 SettingsOverlay.SetActive(true);
                 CustomGameOverlay.SetActive(false);
                 ToolTip.gameObject.SetActive(false);
+                Menu.SelectTab(SettingsOverlay);
                 break;
             case MainMenuState.Custom:
-                Menu.SelectTab(CustomGameOverlay);
                 BaseOverlay.SetActive(false);
                 SettingsOverlay.SetActive(false);
                 CustomGameOverlay.SetActive(true);
                 ToolTip.gameObject.SetActive(true);
+                Menu.SelectTab(CustomGameOverlay);
                 break;
         }
     }
