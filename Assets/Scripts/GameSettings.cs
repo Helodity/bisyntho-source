@@ -1,9 +1,12 @@
 public class GameSettings
 {
+    public GameMode GameMode;
+
     public int MaxDropSize;
     public int MinDropSize;
 
     public GameSettings(GameModifierSO modifiers) {
+        GameMode = modifiers.Gamemode;
         LoadDropSizeModifier(modifiers.DropSizeModifier);
     }
 

@@ -4,12 +4,14 @@ public class MainMenuManager : MonoBehaviour
 {
     [SerializeField] GameObject SettingsOverlay;
     [SerializeField] GameObject BaseOverlay;
+    [SerializeField] GameObject CustomGameOverlay;
     [SerializeField] MenuController Menu;
     private void Start() {
         FadeManager.Instance.StartFadeIn();
-        ToggleSettingsVisibility(false);
         Menu.RegisterTab(SettingsOverlay);
         Menu.RegisterTab(BaseOverlay);
+        Menu.RegisterTab(CustomGameOverlay);
+        SetMenuState((int)MainMenuState.Main);
         Menu.SelectTab(BaseOverlay);
     }
     public void OnPlayButtonPress(GameModifierSO gameSettings) {
@@ -21,14 +23,38 @@ public class MainMenuManager : MonoBehaviour
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
         Application.Quit();
     }
-    public void OnToggleSettingsButtonPress(bool enabled) {
+
+    public void PressMenuStateButton(int state) {
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
-        ToggleSettingsVisibility(enabled);
+        SetMenuState(state);
     }
 
-    void ToggleSettingsVisibility(bool enabled) {
-        SettingsOverlay.SetActive(enabled);
-
-        Menu.SelectTab(enabled ? SettingsOverlay : BaseOverlay);
+    void SetMenuState(int state) {
+        MainMenuState newState = (MainMenuState)state;
+        switch (newState) {
+            case MainMenuState.Main:
+                Menu.SelectTab(BaseOverlay);
+                BaseOverlay.SetActive(true);
+                SettingsOverlay.SetActive(false);
+                CustomGameOverlay.SetActive(false);
+                break;
+            case MainMenuState.Settings:
+                Menu.SelectTab(SettingsOverlay);
+                BaseOverlay.SetActive(false);
+                SettingsOverlay.SetActive(true);
+                CustomGameOverlay.SetActive(false);
+                break;
+            case MainMenuState.Custom:
+                Menu.SelectTab(CustomGameOverlay);
+                BaseOverlay.SetActive(false);
+                SettingsOverlay.SetActive(false);
+                CustomGameOverlay.SetActive(true);
+                break;
+        }
     }
+}
+public enum MainMenuState {
+    Main,
+    Settings,
+    Custom,
 }

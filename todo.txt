@@ -4,9 +4,10 @@ Settings menu
     Add Controller sensitivity slider
     Add Tabs (video, audio, controller)
 Main menu   
+    When starting with a mouse, dont select a menu piece
     tool tips
         on highlight/on select, update with a description 
-        (ex: Chaos: Increased
+        (ex: Chaos: Increased drop size)
 
 Gamemodes
     - Default (done)
@@ -15,7 +16,7 @@ Gamemodes
         Hold: Disabled
     - Random Shape
         Shapes: Circle, Triangle, Square
-    - Chaos
+    - Chaos (Done)
         Drop size: Chaos
     - Hardcore
         Hold: Disabled

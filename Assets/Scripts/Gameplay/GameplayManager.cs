@@ -70,6 +70,7 @@ public class GameplayManager : MonoBehaviour
         DropTimer = new Timer(DropDelay, null);
         ComboTimer = new Timer(1.0f, () => { Combo = 0; });
         LoseOverlay.SetActive(false);
+        CurrentMode = GameManager.Instance.CurrentGameSettings.GameMode;
     }
 
     private void Start() {
