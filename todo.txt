@@ -1,4 +1,60 @@
-update slider navigation
-    - navigate to buttons on top, selecting the button will select the slider allowing it to be edited. selecting the slider will select that button
-    - Add Controller sensitivity slider
-    - Add Tabs (video, audio, controller)
+Settings menu
+    update slider navigation
+        - navigate to buttons on top, selecting the button will select the slider allowing it to be edited. selecting the slider will select that button
+    Add Controller sensitivity slider
+    Add Tabs (video, audio, controller)
+    
+Gamemodes
+    - Default (done)
+        no modifiers
+    - Classic
+        Hold: Disabled
+    - Random Shape
+        Shapes: Circle, Triangle, Square
+    - Chaos
+        Drop size: Chaos
+    - Hardcore
+        Hold: Disabled
+        Next: Disabled
+        Drop size: Large
+    - Unblockable
+        - Unblockables: Uncommon
+    - Heavy
+        - Mass: Immovable
+    - Custom
+        Free pick of modifiers
+        Modifier List
+            Dropsize
+                Default (1 - 5)
+                Tiny (1 - 3)
+                Large (1 - 6)
+                Chaos (1 - 8)
+            Shape (Enable any)
+                Circle
+                Square
+                Triangle
+            Hold
+                Enabled
+                Disabled
+            Next
+                Enabled
+                Disabled
+            Unblockable
+                Off
+                Rare (every 15 drops)
+                Uncommon (every 10 drops)
+                Common (every 5 drops)
+                Overkill (every other drop)
+            Mass
+                Default
+                Lightweight (halved mass per size)
+                Heavy (doubled mass per size)
+                Immovable (exponential mass growth)
+
+Unmergable
+    Red sized
+    Can not merge
+    
+Possible refactors
+    Fruits will need to be represented with more than just a size. Replace those with fruitdata class?
+    
