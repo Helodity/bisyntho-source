@@ -3,18 +3,18 @@ using UnityEngine;
 public static class DataManager
 {
     #region HighScore
-    public static int GetHighScore(GameModes mode) {
+    public static int GetHighScore(GameMode mode) {
         return PlayerPrefs.GetInt(GetHighscoreID(mode));
     }
 
-    public static void SetHighscore(GameModes mode, int score) {
+    public static void SetHighscore(GameMode mode, int score) {
         if(score < GetHighScore(mode)) {
             return;
         }
         PlayerPrefs.SetInt(GetHighscoreID(mode), score);
     }
 
-    static string GetHighscoreID(GameModes mode) {
+    static string GetHighscoreID(GameMode mode) {
         return $"highscore_{mode}";
     }
     #endregion
@@ -45,7 +45,8 @@ public static class DisplayData {
     }
 }
 
-public enum GameModes {
-    Classic
+public enum GameMode {
+    Classic,
+    Chaos
 }
 

@@ -1959,10 +1959,10 @@ MonoBehaviour:
       - m_Target: {fileID: 801683215}
         m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
         m_MethodName: OnPlayButtonPress
-        m_Mode: 1
+        m_Mode: 2
         m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+          m_ObjectArgument: {fileID: 11400000, guid: aca5b70668c785f4d8bace6e480c467d, type: 2}
+          m_ObjectArgumentAssemblyTypeName: GameModifierSO, Assembly-CSharp
           m_IntArgument: 0
           m_FloatArgument: 0
           m_StringArgument: 

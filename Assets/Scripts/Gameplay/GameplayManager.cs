@@ -50,7 +50,7 @@ public class GameplayManager : MonoBehaviour
     [SerializeField] Vector2 InputPos;
 
     [Header("Game State")]
-    public GameModes CurrentMode = GameModes.Classic;
+    public GameMode CurrentMode = GameMode.Classic;
     public int Score;
     public int CurrentSize;
     public int NextSize;
@@ -149,7 +149,7 @@ public class GameplayManager : MonoBehaviour
             HeldSize = CurrentSize;
             ToDrop.SetData(GetFruitDataFromSize(NextSize));
             CurrentSize = NextSize;
-            NextSize = Random.Range(0, MaxDropSize);
+            NextSize = Random.Range(GameManager.Instance.CurrentGameSettings.MinDropSize, GameManager.Instance.CurrentGameSettings.MaxDropSize);
             return;
         }
 
@@ -185,7 +185,7 @@ public class GameplayManager : MonoBehaviour
         Score++;
         FruitsSpawned++;
         CurrentSize = NextSize;
-        NextSize = Random.Range(0, MaxDropSize);
+        NextSize = Random.Range(GameManager.Instance.CurrentGameSettings.MinDropSize, GameManager.Instance.CurrentGameSettings.MaxDropSize);
         OnDiscoverSize?.Invoke(NextSize);
     }
 

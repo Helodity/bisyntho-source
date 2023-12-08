@@ -12,8 +12,9 @@ public class MainMenuManager : MonoBehaviour
         Menu.RegisterTab(BaseOverlay);
         Menu.SelectTab(BaseOverlay);
     }
-    public void OnPlayButtonPress() {
+    public void OnPlayButtonPress(GameModifierSO gameSettings) {
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
+        GameManager.Instance.SetGameSettings(gameSettings);
         FadeManager.Instance.FadeToScene("Gameplay");
     }
     public void OnQuitButtonPress() {
