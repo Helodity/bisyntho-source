@@ -3,10 +3,14 @@ using UnityEngine;
 public class MainMenuManager : MonoBehaviour
 {
     [SerializeField] GameObject SettingsOverlay;
-
+    [SerializeField] GameObject BaseOverlay;
+    [SerializeField] MenuController Menu;
     private void Start() {
         FadeManager.Instance.StartFadeIn();
         ToggleSettingsVisibility(false);
+        Menu.RegisterTab(SettingsOverlay);
+        Menu.RegisterTab(BaseOverlay);
+        Menu.SelectTab(BaseOverlay);
     }
     public void OnPlayButtonPress() {
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
@@ -23,5 +27,7 @@ public class MainMenuManager : MonoBehaviour
 
     void ToggleSettingsVisibility(bool enabled) {
         SettingsOverlay.SetActive(enabled);
+
+        Menu.SelectTab(enabled ? SettingsOverlay : BaseOverlay);
     }
 }

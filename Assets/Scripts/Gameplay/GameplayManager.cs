@@ -1,6 +1,8 @@
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
+using static UnityEngine.InputSystem.InputAction;
 
 public class GameplayManager : MonoBehaviour
 {
@@ -31,16 +33,20 @@ public class GameplayManager : MonoBehaviour
     [SerializeField] GameObject LoseOverlay;
     [SerializeField] GameObject SettingsOverlay;
 
+
     [Header("Objects")]
     [SerializeField] LineRenderer DropPreview;
     [SerializeField] ComboText ComboPrefab;
     [SerializeField] GameplayMusicManager MusicManager;
-
     [SerializeField] float DropDelay;
- 
+
+    [Header("Gamepad")]
+    [SerializeField] float Sensitivity;
+
     public Fruit ToDrop { get; private set; }
     public int HeldSize = -1;
     public static GameplayManager Instance;
+    [SerializeField] Vector2 InputPos;
 
     [Header("Game State")]
     public GameModes CurrentMode = GameModes.Classic;
@@ -57,6 +63,7 @@ public class GameplayManager : MonoBehaviour
     void Awake()
     {
         Fruit.OnFruitMerge += Fruit_OnFruitMerge;
+
         Instance = this;
         LoseTimer = new Timer(5.5f, LoseGame);
         DropTimer = new Timer(DropDelay, null);
@@ -102,20 +109,12 @@ public class GameplayManager : MonoBehaviour
             return;
         }
 
-        Vector2 mousePos = GetMousePosition();
+       
         Vector2 targetPos = GetDropPosition();
 
         ToDrop.transform.position = targetPos;
 
         UpdateDropPreview(targetPos);
-
-        if(Input.GetMouseButtonUp(0) && CanDrop(mousePos, targetPos)) {
-            DropFruit();
-            DropTimer.StartTimer();
-        }
-        if(Input.GetMouseButtonDown(1)) {
-            PressHold();
-        }
 
         if(FruitsOutsideBox() > 0) {
             if(!ComboTimer.IsRunning) {
@@ -158,12 +157,8 @@ public class GameplayManager : MonoBehaviour
         ToDrop.SetData(GetFruitDataFromSize(newSize));
     }
 
-
-    Vector2 GetMousePosition() {
-        return Camera.main.ScreenToWorldPoint(Input.mousePosition);
-    }
     Vector2 GetDropPosition() {
-        Vector2 targetPos = GetMousePosition();
+        Vector2 targetPos = InputPos;
         FruitData newData = GetFruitDataFromSize(CurrentSize);
         targetPos.x = Mathf.Clamp(targetPos.x, MapXMin + (newData.Scale / 2), MapXMax - (newData.Scale / 2));
         targetPos.y = SpawnY;
@@ -234,12 +229,15 @@ public class GameplayManager : MonoBehaviour
         return new FruitData(size, scale, mass, sprite, color);
     }
 
-    bool CanDrop(Vector2 mousePos, Vector2 targetPos) {
+    bool CanDrop(Vector2 mousePos) {
+        Vector2 targetPos = GetDropPosition();
         if(SettingsMenuOpen) return false;
         if(DropTimer.IsRunning) return false;
         if(Mathf.Abs(mousePos.x - targetPos.x) > DropBuffer) return false;
         return true;
     }
+
+
 
     public void RestartButton() {
         Time.timeScale = 1;
@@ -264,6 +262,41 @@ public class GameplayManager : MonoBehaviour
         Time.timeScale = visible ? 0 : 1;
         SettingsOverlay.SetActive(visible);
         SettingsMenuOpen = visible;
+    }
+
+
+    public void OnInputMove(CallbackContext ctx) {
+        Vector2 moveAmt = ctx.ReadValue<Vector2>();
+        moveAmt *= Sensitivity;
+        moveAmt *= Time.fixedDeltaTime;
+
+        InputPos.y = SpawnY;
+
+        InputPos.x += moveAmt.x;
+        InputPos.x = Mathf.Clamp(InputPos.x, MapXMin, MapXMax);
+    }
+    public void OnInputPoint(CallbackContext ctx) {
+        InputPos = Camera.main.ScreenToWorldPoint(ctx.ReadValue<Vector2>());
+    }
+    public void OnInputDrop(CallbackContext ctx) {
+        if(ctx.phase != InputActionPhase.Started)
+            return;
+
+        if(CanDrop(InputPos)) {
+            DropFruit();
+            DropTimer.StartTimer();
+        }
+    }
+    public void OnInputHold(CallbackContext ctx) {
+        if(ctx.phase != InputActionPhase.Started)
+            return;
+        PressHold();
+    }
+    public void OnInputPause(CallbackContext ctx) {
+        if(ctx.phase != InputActionPhase.Started)
+            return;
+        //Todo: make pause menu
+        ToggleSettingsVisibility(!SettingsMenuOpen);
     }
 
     private void OnDrawGizmos() {
