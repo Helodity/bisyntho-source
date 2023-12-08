@@ -3,7 +3,11 @@ Settings menu
         - navigate to buttons on top, selecting the button will select the slider allowing it to be edited. selecting the slider will select that button
     Add Controller sensitivity slider
     Add Tabs (video, audio, controller)
-    
+Main menu   
+    tool tips
+        on highlight/on select, update with a description 
+        (ex: Chaos: Increased
+
 Gamemodes
     - Default (done)
         no modifiers
@@ -22,7 +26,9 @@ Gamemodes
     - Heavy
         - Mass: Immovable
     - Sprint
-        - 5 Minute timer
+        - Time limit: Short
+    - Autodrop
+        - Autodrop: Instant
     - Custom
         Free pick of modifiers
         No highscore
@@ -43,6 +49,13 @@ Gamemodes
         Next
             Enabled
             Disabled
+        Autodrop
+            Off
+            On (As soon as drop cooldown ends)
+        Time Limit
+            Off
+            Short (5 Minutes)
+            Long (10 Minutes)
         Unblockable
             Off
             Rare (every 15 drops)
