@@ -31,13 +31,14 @@ public class GameplayManager : MonoBehaviour
 
     [Header("Menus")]
     [SerializeField] GameObject LoseOverlay;
+    [SerializeField] GameObject PauseOverlay;
     [SerializeField] GameObject SettingsOverlay;
-
 
     [Header("Objects")]
     [SerializeField] LineRenderer DropPreview;
     [SerializeField] ComboText ComboPrefab;
     [SerializeField] GameplayMusicManager MusicManager;
+    [SerializeField] MenuController Menu;
     [SerializeField] float DropDelay;
 
     [Header("Gamepad")]
@@ -59,7 +60,7 @@ public class GameplayManager : MonoBehaviour
     public Timer DropTimer;
     public Timer ComboTimer;
     bool HasLost = false;
-    bool SettingsMenuOpen = false;
+    PauseMenuState CurMenuState = PauseMenuState.Closed;
     void Awake()
     {
         Fruit.OnFruitMerge += Fruit_OnFruitMerge;
@@ -69,20 +70,21 @@ public class GameplayManager : MonoBehaviour
         DropTimer = new Timer(DropDelay, null);
         ComboTimer = new Timer(1.0f, () => { Combo = 0; });
         LoseOverlay.SetActive(false);
-        ToggleSettingsVisibility(false);
     }
 
     private void Start() {
+        Menu.RegisterTab(LoseOverlay);
+        Menu.RegisterTab(PauseOverlay);
+        Menu.RegisterTab(SettingsOverlay);
+        PauseOverlay.SetActive(false);
+        SettingsOverlay.SetActive(false);
+        LoseOverlay.SetActive(false);
         FadeManager.Instance.StartFadeIn();
         SpawnFruit();
     }
 
     private void OnDisable() {
         Fruit.OnFruitMerge -= Fruit_OnFruitMerge;
-    }
-
-    void SaveSettings() {
-        PlayerPrefs.Save();
     }
 
     private void Fruit_OnFruitMerge(Fruit m1) {
@@ -102,14 +104,15 @@ public class GameplayManager : MonoBehaviour
 
     void Update()
     {
+        if(HasLost || CurMenuState != PauseMenuState.Closed) {
+            Time.timeScale = 0;
+            return;
+        }
+        Time.timeScale = 1;
         LoseTimer.Tick(Time.deltaTime);
         DropTimer.Tick(Time.deltaTime);
         ComboTimer.Tick(Time.deltaTime);
-        if(HasLost || SettingsMenuOpen) {
-            return;
-        }
 
-       
         Vector2 targetPos = GetDropPosition();
 
         ToDrop.transform.position = targetPos;
@@ -171,8 +174,8 @@ public class GameplayManager : MonoBehaviour
             DataManager.SetHighscore(CurrentMode, Score);
             PlayerPrefs.Save();
         }
-        Time.timeScale = 0;
         LoseOverlay.SetActive(true);
+        Menu.SelectTab(LoseOverlay);
     }
 
     void DropFruit() {
@@ -231,40 +234,55 @@ public class GameplayManager : MonoBehaviour
 
     bool CanDrop(Vector2 mousePos) {
         Vector2 targetPos = GetDropPosition();
-        if(SettingsMenuOpen) return false;
+        if(CurMenuState != PauseMenuState.Closed) return false;
         if(DropTimer.IsRunning) return false;
         if(Mathf.Abs(mousePos.x - targetPos.x) > DropBuffer) return false;
         return true;
     }
 
-
-
     public void RestartButton() {
-        Time.timeScale = 1;
         SceneManager.LoadScene("Gameplay");
     }
 
     public void QuitButton() {
-        Time.timeScale = 0;
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
         FadeManager.Instance.FadeToScene("MainMenu");
     }
-    public void OnToggleSettingsButton(bool visible) {
+
+    public void ToggleSettingsMenu() {
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
-        ToggleSettingsVisibility(visible);
-        if(!visible) {
-            SaveSettings();
-            DropTimer.StartTimer();
+        switch(CurMenuState) {
+            case PauseMenuState.Pause:
+                CurMenuState = PauseMenuState.Options;
+                Menu.SelectTab(SettingsOverlay);
+                PauseOverlay.SetActive(false);
+                SettingsOverlay.SetActive(true);
+                break;
+            case PauseMenuState.Options:
+                CurMenuState = PauseMenuState.Pause;
+                Menu.SelectTab(PauseOverlay);
+                PauseOverlay.SetActive(true);
+                SettingsOverlay.SetActive(false);
+                break;
+        }
+    }
+    public void TogglePauseMenu() {
+        SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
+        switch(CurMenuState) {
+            case PauseMenuState.Closed:
+                CurMenuState = PauseMenuState.Pause;
+                Menu.SelectTab(PauseOverlay);
+                PauseOverlay.SetActive(true);
+                break;
+            case PauseMenuState.Pause:
+                CurMenuState = PauseMenuState.Closed;
+                Menu.SelectTab(null);
+                PauseOverlay.SetActive(false);
+                break;
         }
     }
 
-    void ToggleSettingsVisibility(bool visible) {
-        Time.timeScale = visible ? 0 : 1;
-        SettingsOverlay.SetActive(visible);
-        SettingsMenuOpen = visible;
-    }
-
-
+    #region input
     public void OnInputMove(CallbackContext ctx) {
         Vector2 moveAmt = ctx.ReadValue<Vector2>();
         moveAmt *= Sensitivity;
@@ -295,9 +313,9 @@ public class GameplayManager : MonoBehaviour
     public void OnInputPause(CallbackContext ctx) {
         if(ctx.phase != InputActionPhase.Started)
             return;
-        //Todo: make pause menu
-        ToggleSettingsVisibility(!SettingsMenuOpen);
+        TogglePauseMenu();
     }
+    #endregion
 
     private void OnDrawGizmos() {
         //Draw Map Edges
@@ -326,5 +344,13 @@ public class GameplayManager : MonoBehaviour
         Gizmos.DrawLine(r, l);
 
     }
+}
 
+enum PauseMenuState {
+    //Not visible
+    Closed,
+    //Resume, options, quit
+    Pause,
+    //Settings menu
+    Options,
 }

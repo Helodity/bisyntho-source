@@ -1,4 +1,3 @@
-using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
@@ -11,8 +10,8 @@ public class MenuController : MonoBehaviour
     List<GameObject> MenuTabs;
 
     List<List<Selectable>> MenuSelectables;
-    [SerializeField] GameObject LastInteractedSelectable;
-
+    GameObject LastInteractedSelectable;
+    string CurrentControlScheme;
     public void Update() {
         if(EventSystem.current.currentSelectedGameObject)
             LastInteractedSelectable = EventSystem.current.currentSelectedGameObject;
@@ -62,19 +61,23 @@ public class MenuController : MonoBehaviour
             if(enabled) {
                 Selectable newSelected = MenuSelectables[i].FirstOrDefault();
                 Debug.Log(newSelected);
-                if(newSelected)
-                    EventSystem.current.SetSelectedGameObject(newSelected.gameObject);
+                if(newSelected) {
+                    LastInteractedSelectable = newSelected.gameObject;
+                    if(CurrentControlScheme != "Keyboard&Mouse") {
+                        EventSystem.current.SetSelectedGameObject(newSelected.gameObject);
+                    } 
+                }
             }
         }
     }
 
     public void OnControlsChanged(PlayerInput input) {
         Debug.Log(input.currentControlScheme);
+        CurrentControlScheme = input.currentControlScheme;
 
         if(input.currentControlScheme == "Keyboard&Mouse") {
             EventSystem.current.SetSelectedGameObject(null);
         }
-
         if(input.currentControlScheme == "Gamepad") {
             EventSystem.current.SetSelectedGameObject(LastInteractedSelectable);
         }
