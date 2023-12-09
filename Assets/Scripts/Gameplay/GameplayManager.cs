@@ -18,7 +18,10 @@ public class GameplayManager : MonoBehaviour
     [SerializeField] float MassPerSize;
     [SerializeField] Fruit FruitPrefab;
     public List<Color> SizeColors;
-    public List<Sprite> FruitSprites;
+    public List<Sprite> FaceSprites;
+    public Sprite CircleSprite;
+    public Sprite SquareSprite;
+    public Sprite TriangleSprite;
 
     [Header("Map")]
     [SerializeField] float MapXMin;
@@ -45,15 +48,15 @@ public class GameplayManager : MonoBehaviour
     [SerializeField] float Sensitivity;
 
     public Fruit ToDrop { get; private set; }
-    public int HeldSize = -1;
+    public FruitData HeldFruit;
+    public FruitData NextFruit;
+    public FruitData CurrentFruit;
     public static GameplayManager Instance;
     [SerializeField] Vector2 InputPos;
 
     [Header("Game State")]
     public GameMode CurrentMode = GameMode.Classic;
     public int Score;
-    public int CurrentSize;
-    public int NextSize;
     public int FruitsSpawned;
     public int Combo;
     public Timer LoseTimer;
@@ -74,6 +77,7 @@ public class GameplayManager : MonoBehaviour
     }
 
     private void Start() {
+        //Setup main menu
         Menu.RegisterTab(LoseOverlay);
         Menu.RegisterTab(PauseOverlay);
         Menu.RegisterTab(SettingsOverlay);
@@ -81,7 +85,10 @@ public class GameplayManager : MonoBehaviour
         SettingsOverlay.SetActive(false);
         LoseOverlay.SetActive(false);
         FadeManager.Instance.StartFadeIn();
-        SpawnFruit();
+        //
+        NextFruit = GenerateFruit(0);
+        SpawnNextFruit();
+        NextFruit = GenerateFruit();
     }
 
     private void OnDisable() {
@@ -114,7 +121,7 @@ public class GameplayManager : MonoBehaviour
         DropTimer.Tick(Time.deltaTime);
         ComboTimer.Tick(Time.deltaTime);
 
-        Vector2 targetPos = GetDropPosition();
+        Vector2 targetPos = GetDropPosition(CurrentFruit);
 
         ToDrop.transform.position = targetPos;
 
@@ -144,27 +151,34 @@ public class GameplayManager : MonoBehaviour
         }
     }
 
+    FruitData GenerateFruit(int size = -1) {
+        if(size == -1)
+            size = Random.Range(GameManager.Instance.CurrentGameSettings.MinDropSize, GameManager.Instance.CurrentGameSettings.MaxDropSize);
+        FruitShape shape = FruitShape.Circle;
+
+        return GetFruitData(size, shape);
+    }
+
     void PressHold() {
         SFXPlayer.PlaySFX(SoundEffectTypes.Hold);
-        if(HeldSize == -1) {
-            HeldSize = CurrentSize;
-            ToDrop.SetData(GetFruitDataFromSize(NextSize));
-            CurrentSize = NextSize;
-            NextSize = Random.Range(GameManager.Instance.CurrentGameSettings.MinDropSize, GameManager.Instance.CurrentGameSettings.MaxDropSize);
+        if(HeldFruit == null) {
+            HeldFruit = CurrentFruit;
+            ToDrop.SetData(NextFruit);
+            CurrentFruit = NextFruit;
+            NextFruit = GenerateFruit();
             return;
         }
 
-        int newSize = HeldSize;
-        HeldSize = CurrentSize;
-        CurrentSize = newSize;
+        FruitData newData = HeldFruit;
+        HeldFruit = CurrentFruit;
+        CurrentFruit = newData;
 
-        ToDrop.SetData(GetFruitDataFromSize(newSize));
+        ToDrop.SetData(newData);
     }
 
-    Vector2 GetDropPosition() {
+    Vector2 GetDropPosition(FruitData data) {
         Vector2 targetPos = InputPos;
-        FruitData newData = GetFruitDataFromSize(CurrentSize);
-        targetPos.x = Mathf.Clamp(targetPos.x, MapXMin + (newData.Scale / 2), MapXMax - (newData.Scale / 2));
+        targetPos.x = Mathf.Clamp(targetPos.x, MapXMin + (data.Scale / 2), MapXMax - (data.Scale / 2));
         targetPos.y = SpawnY;
         return targetPos;
     }
@@ -182,19 +196,20 @@ public class GameplayManager : MonoBehaviour
     void DropFruit() {
         SFXPlayer.PlaySFX(SoundEffectTypes.Drop);
         ToDrop.Drop();
-        SpawnFruit();
         Score++;
         FruitsSpawned++;
-        CurrentSize = NextSize;
-        NextSize = Random.Range(GameManager.Instance.CurrentGameSettings.MinDropSize, GameManager.Instance.CurrentGameSettings.MaxDropSize);
-        OnDiscoverSize?.Invoke(NextSize);
+        //Spawn the fruit in the next section
+        SpawnNextFruit();
+
+        //Create the new next fruit
+        NextFruit = GenerateFruit();
+        OnDiscoverSize?.Invoke(CurrentFruit.Size);
     }
 
-    void SpawnFruit() {
-        FruitData newData = GetFruitDataFromSize(NextSize);
-        OnDiscoverSize?.Invoke(NextSize);
-        ToDrop = Instantiate(FruitPrefab, GetDropPosition(), Quaternion.identity);
-        ToDrop.SetData(newData);
+    void SpawnNextFruit() {
+        ToDrop = Instantiate(FruitPrefab, GetDropPosition(NextFruit), Quaternion.identity);
+        ToDrop.SetData(NextFruit);
+        CurrentFruit = NextFruit;
     }
     public int FruitsOutsideBox() {
         return FruitsAboveLine(LoseY);
@@ -225,16 +240,16 @@ public class GameplayManager : MonoBehaviour
     }
 
 
-    public FruitData GetFruitDataFromSize(int size) {
-        Sprite sprite = FruitSprites[size % FruitSprites.Count];
+    public FruitData GetFruitData(int size, FruitShape shape = FruitShape.Circle) {
+        Sprite sprite = FaceSprites[size % FaceSprites.Count];
         Color color = SizeColors[size % SizeColors.Count];
         float scale = (1 + size) * ScalePerSize + Mathf.Max(SmallFruitCutoff - size, 0) * SmallFruitScaleAdder;
         float mass = (1 + size) * MassPerSize;
-        return new FruitData(size, scale, mass, sprite, color);
+        return new FruitData(size, scale, mass, sprite, color, shape);
     }
 
     bool CanDrop(Vector2 mousePos) {
-        Vector2 targetPos = GetDropPosition();
+        Vector2 targetPos = GetDropPosition(CurrentFruit);
         if(CurMenuState != PauseMenuState.Closed) return false;
         if(DropTimer.IsRunning) return false;
         if(Mathf.Abs(mousePos.x - targetPos.x) > DropBuffer) return false;
@@ -313,6 +328,7 @@ public class GameplayManager : MonoBehaviour
     public void OnInputHold(CallbackContext ctx) {
         if(ctx.phase != InputActionPhase.Started)
             return;
+        DropTimer.StartTimer(true);
         PressHold();
     }
     public void OnInputPause(CallbackContext ctx) {

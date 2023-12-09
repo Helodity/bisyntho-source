@@ -1,7 +1,8 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public class Fruit : MonoBehaviour {
+
+
     [Header("Merge Physics")]
     [SerializeField] float MergeSizeBounceScale;
     [SerializeField] float MergeConstantBounceScale;
@@ -20,8 +21,10 @@ public class Fruit : MonoBehaviour {
     Rigidbody2D Rigidbody;
     [SerializeField] Collider2D CollisionCollider;
     [SerializeField] Collider2D MergeCollider;
+    [SerializeField] SpriteRenderer FaceRenderer;
+
     [SerializeField] Color UndroppableColor;
-    SpriteRenderer SpriteRenderer;
+    SpriteRenderer MainRenderer;
 
     Vector3 targetScale;
     Vector3 lastScale;
@@ -29,20 +32,21 @@ public class Fruit : MonoBehaviour {
 
     private void Awake() {
         Rigidbody = GetComponent<Rigidbody2D>();
-        SpriteRenderer = GetComponent<SpriteRenderer>();
+        MainRenderer = GetComponent<SpriteRenderer>();
         Rigidbody.isKinematic = true;
         CollisionCollider.enabled = false;
         CollisionCollider.isTrigger = false;
         MergeCollider.enabled = false;
         MergeCollider.isTrigger = true;
-        SpriteRenderer.sortingOrder++;
+        MainRenderer.sortingOrder += 2;
+        FaceRenderer.sortingOrder += 2;
         Ignore = true;
     }
 
     private void Update() {
         bool undroppable = GameplayManager.Instance.ToDrop == this && GameplayManager.Instance.DropTimer.IsRunning;
         Color c = undroppable ? UndroppableColor : Data.SpriteColor;
-        SpriteRenderer.color = c;
+        MainRenderer.color = c;
 
         transform.localScale = Vector3.Lerp(lastScale, targetScale, Mathf.Clamp01(TimeSinceLastDataChange / GrowDuration));
         TimeSinceLastDataChange += Time.deltaTime;
@@ -52,20 +56,21 @@ public class Fruit : MonoBehaviour {
         Rigidbody.isKinematic = false;
         CollisionCollider.enabled = true;
         MergeCollider.enabled = true;
-        SpriteRenderer.sortingOrder--;
+        MainRenderer.sortingOrder -= 2;
+        FaceRenderer.sortingOrder -= 2;
     }
     public void SetData(FruitData data) {
         Data = data;
         lastScale = targetScale;
         targetScale = Vector3.one * data.Scale;
         Rigidbody.mass = data.Mass;
-        SpriteRenderer.sprite = data.Sprite;
-        SpriteRenderer.color = data.SpriteColor;
+        FaceRenderer.sprite = data.Sprite;
+        MainRenderer.color = data.SpriteColor;
         TimeSinceLastDataChange = 0;
     }
 
     void OnMerge(Vector2 otherPos) {
-        FruitData data = GameplayManager.Instance.GetFruitDataFromSize(Data.Size + 1);
+        FruitData data = GameplayManager.Instance.GetFruitData(Data.Size + 1);
         SetData(data);
         Vector2 dir = ((Vector2)transform.position - otherPos).normalized;
         float bounceScale = Mathf.Max(MinBounce, Data.Size * MergeSizeBounceScale + MergeConstantBounceScale);
@@ -128,4 +133,8 @@ public class Fruit : MonoBehaviour {
         OnFruitMerge?.Invoke(this);
     }
 
+}
+
+public enum FruitShape {
+    Circle
 }

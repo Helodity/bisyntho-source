@@ -1,24 +1,22 @@
 using UnityEngine;
-using UnityEngine.UI;
 
 public class FruitPreview : MonoBehaviour
 {
     [SerializeField] int StartingSize;
-    [SerializeField] SpriteRenderer PreviewSpriteRenderer;
-    [SerializeField] Image PreviewImage;
+    [SerializeField] SpriteRenderer ShapeRenderer;
+    [SerializeField] SpriteRenderer FaceRenderer;
 
     public void SetData(FruitData data) {
-        if(PreviewSpriteRenderer) {
-            PreviewSpriteRenderer.sprite = data.Sprite;
-            PreviewSpriteRenderer.color = data.SpriteColor;
+        FaceRenderer.sprite = data.Sprite;
+        switch(data.Shape) {
+            case FruitShape.Circle:
+                ShapeRenderer.sprite = GameplayManager.Instance.CircleSprite;
+                break;
         }
-        if(PreviewImage) {
-            PreviewImage.sprite = data.Sprite;
-            PreviewImage.color = data.SpriteColor;
-        }
+        ShapeRenderer.color = data.SpriteColor;
     }
     public void SetData(int size) {
-        FruitData data = GameplayManager.Instance.GetFruitDataFromSize(size);
+        FruitData data = GameplayManager.Instance.GetFruitData(size);
         SetData(data);
     }
 }

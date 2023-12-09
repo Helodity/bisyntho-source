@@ -6,6 +6,7 @@ public class GameModifierSO : ScriptableObject
     public GameMode Gamemode;
 
     public DropSizeModifier DropSizeModifier;
+    public HoldEnabledModifier HoldEnabledModifier;
 }
 
 public enum DropSizeModifier {
@@ -13,4 +14,8 @@ public enum DropSizeModifier {
     Tiny,
     Large,
     Chaos
+}
+public enum HoldEnabledModifier {
+    Enabled,
+    Disabled,
 }

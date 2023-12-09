@@ -5,6 +5,6 @@ public class NextUI : MonoBehaviour
     public FruitPreview PreviewObject;
 
     void Update() {
-        PreviewObject.SetData(GameplayManager.Instance.NextSize);
+        PreviewObject.SetData(GameplayManager.Instance.NextFruit);
     }
 }
