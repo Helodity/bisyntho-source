@@ -71,7 +71,7 @@ public class GameplayManager : MonoBehaviour
         Fruit.OnFruitMerge += Fruit_OnFruitMerge;
 
         Instance = this;
-        LoseTimer = new Timer(5.5f, LoseGame);
+        LoseTimer = new Timer(3.2f, LoseGame);
         DropTimer = new Timer(DropDelay, null);
         ComboTimer = new Timer(1.0f, () => { Combo = 0; });
         LoseOverlay.SetActive(false);
@@ -242,7 +242,8 @@ public class GameplayManager : MonoBehaviour
 
     int FruitsAboveLine(float minY) {
         Vector2 br = new Vector2(MapXMax, minY);
-        Vector2 tl = new Vector2(MapXMin, LoseY + 5);
+        //Literally some arbitrary number, surely noting gets above this
+        Vector2 tl = new Vector2(MapXMin, LoseY + 100);
 
         Collider2D[] hits = Physics2D.OverlapAreaAll(br, tl);
 

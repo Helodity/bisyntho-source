@@ -20,7 +20,7 @@ public class LoseUI : MonoBehaviour
     }
     void UpdateVisibility() {
         float time = GameplayManager.Instance.LoseTimer.GetTimeRemaining();
-        bool visible = time < 5;
+        bool visible = time < 3;
         textbox.alpha = visible ? 1 : 0;
     }
     void UpdateText() {
