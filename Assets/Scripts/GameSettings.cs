@@ -10,6 +10,7 @@ public class GameSettings
     public bool HoldEnabled;
     public BouncinessModifier BouncinessModifier;
     public MassModifier MassModifier;
+    public bool AutoDrop;
 
     public List<FruitShape> EnabledShapes;
     public GameSettings(GameModifierSO modifiers) {
@@ -20,6 +21,7 @@ public class GameSettings
         HoldEnabled = modifiers.HoldEnabledModifier == HoldEnabledModifier.Enabled;
         BouncinessModifier = modifiers.BouncinessModifier;
         MassModifier = modifiers.MassModifier;
+        AutoDrop = modifiers.AutoDropModifier == AutoDropModifier.Enabled;
     }
 
     void LoadDropSizeModifier(DropSizeModifier modifier) {

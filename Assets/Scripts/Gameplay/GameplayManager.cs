@@ -129,6 +129,11 @@ public class GameplayManager : MonoBehaviour
 
         UpdateDropPreview(targetPos);
 
+        if(GameManager.Instance.CurrentGameSettings.AutoDrop && !DropTimer.IsRunning) {
+            DropFruit();
+            DropTimer.StartTimer();
+        }
+
         if(FruitsOutsideBox() > 0) {
             if(!ComboTimer.IsRunning) {
                 LoseTimer.StartTimer();

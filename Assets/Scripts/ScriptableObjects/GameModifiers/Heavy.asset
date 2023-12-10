@@ -19,3 +19,4 @@ MonoBehaviour:
   ShapesEnabledModifier: 0
   BouncinessModifier: 1
   MassModifier: 2
+  AutoDropModifier: 1

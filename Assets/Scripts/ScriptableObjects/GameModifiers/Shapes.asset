@@ -19,3 +19,4 @@ MonoBehaviour:
   ShapesEnabledModifier: 2147483647
   BouncinessModifier: 0
   MassModifier: 0
+  AutoDropModifier: 1

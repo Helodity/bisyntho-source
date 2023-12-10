@@ -3,8 +3,10 @@ Fixes
 
 Detail
     Change position of sprite for triangle hold/next ui
-    Name custom gamemodes
+    Better custom gamemode names
     overflow line
+    animate falling pieces behind the main menu
+
 
 Settings menu
     update slider navigation
@@ -37,7 +39,7 @@ Gamemodes
         Drop size: Large
     - Unblockable
         - Unblockables: Uncommon
-    - Heavy
+    - Heavy (Done)
         - Mass: Immovable
     - Sprint
         - Time limit: Short
@@ -57,10 +59,10 @@ Gamemodes
             Circle
             Square
             Triangle
-        Hold
+        Hold (Done)
             Enabled
             Disabled
-        Next
+        Next (Done)
             Enabled
             Disabled
         Autodrop
@@ -76,12 +78,12 @@ Gamemodes
             Uncommon (10%)
             Common (20%)
             Overkill (50%)
-        Mass
+        Mass (Done)
             Default
             Lightweight (halved mass per size)
             Heavy (doubled mass per size)
             Immovable (exponential mass growth)
-        Bounciness
+        Bounciness (Done)
             Default
             High
             Low
