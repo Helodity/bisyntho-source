@@ -702,7 +702,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 760148245bd9d3e4fb28323629d52e9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  StartingSize: 0
+  DisabledSprite: {fileID: 21300000, guid: 552fbd1ef3e8fd74781ef33f0b8d7db2, type: 3}
+  DisabledSpriteColor: {r: 1, g: 0, b: 0, a: 1}
   ShapeRenderer: {fileID: 127753581}
   FaceRenderer: {fileID: 1514985999}
 --- !u!1 &129313301
@@ -3467,7 +3468,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PreviewObject: {fileID: 1375591836}
-  NoHoldSprite: {fileID: 0}
 --- !u!1 &1145585208
 GameObject:
   m_ObjectHideFlags: 0
@@ -4571,7 +4571,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 760148245bd9d3e4fb28323629d52e9e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  StartingSize: 0
+  DisabledSprite: {fileID: 21300000, guid: 552fbd1ef3e8fd74781ef33f0b8d7db2, type: 3}
+  DisabledSpriteColor: {r: 1, g: 0, b: 0, a: 1}
   ShapeRenderer: {fileID: 1375591837}
   FaceRenderer: {fileID: 280488057}
 --- !u!212 &1375591837

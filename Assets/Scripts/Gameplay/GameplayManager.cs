@@ -87,7 +87,7 @@ public class GameplayManager : MonoBehaviour
         SettingsOverlay.SetActive(false);
         LoseOverlay.SetActive(false);
         FadeManager.Instance.StartFadeIn();
-        //
+
         NextFruit = GenerateFruit(0);
         SpawnNextFruit();
         NextFruit = GenerateFruit();
@@ -344,6 +344,8 @@ public class GameplayManager : MonoBehaviour
         }
     }
     public void OnInputHold(CallbackContext ctx) {
+        if(!GameManager.Instance.CurrentGameSettings.HoldEnabled)
+            return;
         if(ctx.phase != InputActionPhase.Started)
             return;
         DropTimer.StartTimer(true);

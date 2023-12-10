@@ -4,7 +4,7 @@ Fixes
 Detail
     Change position of sprite for triangle hold/next ui
     Name custom gamemodes
-
+    overflow line
 
 Settings menu
     update slider navigation
@@ -28,9 +28,8 @@ Gamemodes
         Bounciness: High
         
     - Random Shape (Done)
-        Shapes: Circle, Triangle, Square
-        
-    - Large
+        Shapes: Circle, Triangle, Square       
+    - Large (Done)
         Drop size: Large
     - Hardcore
         Hold: Disabled

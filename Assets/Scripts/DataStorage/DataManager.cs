@@ -49,6 +49,7 @@ public enum GameMode {
     Classic,
     Large,
     Chaos,
-    Shapes
+    Shapes,
+    Hardcore
 }
 
