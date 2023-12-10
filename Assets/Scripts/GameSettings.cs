@@ -9,6 +9,7 @@ public class GameSettings
     public bool NextPreviewEnabled;
     public bool HoldEnabled;
     public BouncinessModifier BouncinessModifier;
+    public MassModifier MassModifier;
 
     public List<FruitShape> EnabledShapes;
     public GameSettings(GameModifierSO modifiers) {
@@ -18,6 +19,7 @@ public class GameSettings
         NextPreviewEnabled = modifiers.NextEnabledModifier == NextEnabledModifier.Enabled;
         HoldEnabled = modifiers.HoldEnabledModifier == HoldEnabledModifier.Enabled;
         BouncinessModifier = modifiers.BouncinessModifier;
+        MassModifier = modifiers.MassModifier;
     }
 
     void LoadDropSizeModifier(DropSizeModifier modifier) {

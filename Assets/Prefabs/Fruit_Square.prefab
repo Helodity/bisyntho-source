@@ -54,12 +54,12 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1385066163726025898, guid: 3d82dc6db2dccd542aded7242a5aec07, type: 3}
       propertyPath: m_Size.x
-      value: 1.0019531
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1385066163726025898, guid: 3d82dc6db2dccd542aded7242a5aec07, type: 3}
       propertyPath: m_Sprite
       value: 
-      objectReference: {fileID: -1676904637, guid: ae6da0fb0fc6f93448fdc6ceb8cf37bd, type: 3}
+      objectReference: {fileID: 21300000, guid: b776b764e4c44394990231044cc4853d, type: 3}
     - target: {fileID: 1385066163726025900, guid: 3d82dc6db2dccd542aded7242a5aec07, type: 3}
       propertyPath: m_Enabled
       value: 0
@@ -80,6 +80,10 @@ PrefabInstance:
       propertyPath: m_Enabled
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7847593681898558260, guid: 3d82dc6db2dccd542aded7242a5aec07, type: 3}
+      propertyPath: m_Materials.Array.data[0]
+      value: 
+      objectReference: {fileID: 2100000, guid: 9805d8c91ccde4148b1da6f47f8ed3c8, type: 2}
     m_RemovedComponents:
     - {fileID: 1385066163726025900, guid: 3d82dc6db2dccd542aded7242a5aec07, type: 3}
     - {fileID: 5866944883106753361, guid: 3d82dc6db2dccd542aded7242a5aec07, type: 3}
@@ -107,8 +111,8 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.0019531, y: 1}
-    newSize: {x: 1.0019531, y: 1}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0
@@ -133,8 +137,8 @@ BoxCollider2D:
   m_SpriteTilingProperty:
     border: {x: 0, y: 0, z: 0, w: 0}
     pivot: {x: 0.5, y: 0.5}
-    oldSize: {x: 1.0019531, y: 1}
-    newSize: {x: 1.0019531, y: 1}
+    oldSize: {x: 1, y: 1}
+    newSize: {x: 1, y: 1}
     adaptiveTilingThreshold: 0.5
     drawMode: 0
     adaptiveTiling: 0

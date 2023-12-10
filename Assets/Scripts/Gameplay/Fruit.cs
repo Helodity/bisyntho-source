@@ -93,11 +93,17 @@ public class Fruit : MonoBehaviour {
         float bounceScale = Mathf.Max(MinBounce, Data.Size * MergeSizeBounceScale + MergeConstantBounceScale);
         Vector2 newVelocity = dir * bounceScale;
         newVelocity.x = Mathf.Clamp(newVelocity.x, -MaxMergeXVelocity, MaxMergeXVelocity);
-        if(GameManager.Instance.CurrentGameSettings.BouncinessModifier == BouncinessModifier.High) {
-            Rigidbody.velocity += newVelocity;
-        } else {
-            Rigidbody.velocity = newVelocity;
+        switch(GameManager.Instance.CurrentGameSettings.BouncinessModifier) {
+            case BouncinessModifier.Low:
+                float newMagnitude = newVelocity.magnitude / 2;
+                newVelocity = newVelocity.normalized * newMagnitude;
+                break;
+            case BouncinessModifier.High:
+                newMagnitude = newVelocity.magnitude * 2;
+                newVelocity = newVelocity.normalized * newMagnitude;
+                break;
         }
+        Rigidbody.velocity = newVelocity;
         Rigidbody.angularVelocity = newVelocity.x * MergeAngularVelocityScale;
         TimeSinceLastDataChange = 0;
         var main = MergeParticles.main;

@@ -264,6 +264,17 @@ public class GameplayManager : MonoBehaviour
         Color color = SizeColors[size % SizeColors.Count];
         float scale = (1 + size) * ScalePerSize + Mathf.Max(SmallFruitCutoff - size, 0) * SmallFruitScaleAdder;
         float mass = (1 + size) * MassPerSize;
+        switch(GameManager.Instance.CurrentGameSettings.MassModifier) {
+            case MassModifier.Light:
+                mass = Mathf.Pow(mass, 0.3f);
+                break;
+            case MassModifier.Heavy:
+                mass = Mathf.Pow(mass, 2);
+                break;
+            case MassModifier.Immovable:
+                mass = Mathf.Pow(mass, 3);
+                break;
+        }
         return new FruitData(size, scale, mass, sprite, color, shape);
     }
 

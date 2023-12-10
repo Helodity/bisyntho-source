@@ -10,6 +10,7 @@ public class GameModifierSO : ScriptableObject
     public NextEnabledModifier NextEnabledModifier;
     public ShapesEnabledModifier ShapesEnabledModifier;
     public BouncinessModifier BouncinessModifier;
+    public MassModifier MassModifier;
 }
 
 public enum DropSizeModifier {
@@ -36,4 +37,11 @@ public enum ShapesEnabledModifier {
     Circle,
     Square,
     Triangle
+}
+
+public enum MassModifier {
+    Default,
+    Light,
+    Heavy,
+    Immovable
 }

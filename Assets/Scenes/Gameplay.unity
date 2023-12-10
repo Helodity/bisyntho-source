@@ -663,7 +663,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 1599201278, guid: ae6da0fb0fc6f93448fdc6ceb8cf37bd, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9252f7ebc5614fd43b07a5c1b937f7b8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -984,8 +984,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DefaultBouncinessMaterial: {fileID: 6200000, guid: 47794bdc824dc13469cb2fea09cd4d43, type: 2}
-  HighBouncinessMaterial: {fileID: 6200000, guid: 2c41ad613339d8f459b907da4aee21be, type: 2}
-  LowBouncinessMaterial: {fileID: 6200000, guid: cc8e4a210d2e39a4ab5147cffadfb62a, type: 2}
+  HighBouncinessMaterial: {fileID: 6200000, guid: cc8e4a210d2e39a4ab5147cffadfb62a, type: 2}
+  LowBouncinessMaterial: {fileID: 6200000, guid: 2c41ad613339d8f459b907da4aee21be, type: 2}
 --- !u!1 &215576920
 GameObject:
   m_ObjectHideFlags: 0
@@ -4107,8 +4107,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   DefaultBouncinessMaterial: {fileID: 6200000, guid: 47794bdc824dc13469cb2fea09cd4d43, type: 2}
-  HighBouncinessMaterial: {fileID: 6200000, guid: 2c41ad613339d8f459b907da4aee21be, type: 2}
-  LowBouncinessMaterial: {fileID: 6200000, guid: cc8e4a210d2e39a4ab5147cffadfb62a, type: 2}
+  HighBouncinessMaterial: {fileID: 6200000, guid: cc8e4a210d2e39a4ab5147cffadfb62a, type: 2}
+  LowBouncinessMaterial: {fileID: 6200000, guid: 2c41ad613339d8f459b907da4aee21be, type: 2}
 --- !u!1001 &1283812328
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4664,7 +4664,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 1
-  m_Sprite: {fileID: 1599201278, guid: ae6da0fb0fc6f93448fdc6ceb8cf37bd, type: 3}
+  m_Sprite: {fileID: 21300000, guid: 9252f7ebc5614fd43b07a5c1b937f7b8, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5524,7 +5524,7 @@ SpriteRenderer:
   m_SortingLayerID: 0
   m_SortingLayer: 0
   m_SortingOrder: 2
-  m_Sprite: {fileID: 0}
+  m_Sprite: {fileID: -1927583316, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -5532,7 +5532,7 @@ SpriteRenderer:
   m_Size: {x: 1, y: 1}
   m_AdaptiveModeThreshold: 0.5
   m_SpriteTileMode: 0
-  m_WasSpriteAssigned: 0
+  m_WasSpriteAssigned: 1
   m_MaskInteraction: 0
   m_SpriteSortPoint: 0
 --- !u!1 &1571857516
@@ -5600,9 +5600,9 @@ MonoBehaviour:
   - {fileID: -595290528, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
   - {fileID: 247081202, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
   - {fileID: -1120581907, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
-  CircleSprite: {fileID: 1599201278, guid: ae6da0fb0fc6f93448fdc6ceb8cf37bd, type: 3}
-  SquareSprite: {fileID: -1676904637, guid: ae6da0fb0fc6f93448fdc6ceb8cf37bd, type: 3}
-  TriangleSprite: {fileID: 1008915820, guid: ae6da0fb0fc6f93448fdc6ceb8cf37bd, type: 3}
+  CircleSprite: {fileID: 21300000, guid: 9252f7ebc5614fd43b07a5c1b937f7b8, type: 3}
+  SquareSprite: {fileID: 21300000, guid: b776b764e4c44394990231044cc4853d, type: 3}
+  TriangleSprite: {fileID: 21300000, guid: 681916838b91b954d9c1d2acc37f2d56, type: 3}
   MapXMin: -3.2
   MapXMax: 3.2
   SpawnY: 4.3

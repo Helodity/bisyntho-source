@@ -51,6 +51,7 @@ public enum GameMode {
     Chaos,
     Shapes,
     Hardcore,
-    Bouncy
+    Bouncy,
+    Heavy
 }
 

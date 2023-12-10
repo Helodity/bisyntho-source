@@ -21,8 +21,8 @@ Gamemodes
     - Classic
         Hold: Disabled
     - Chaos
-        Shapes: All
-        Dropsize: Chaos
+        Shapes: All (done)
+        Dropsize: Chaos (Done)
         Unblockable: Uncommon
         Mass: Lightweight
         Bounciness: High
@@ -31,7 +31,7 @@ Gamemodes
         Shapes: Circle, Triangle, Square       
     - Large (Done)
         Drop size: Large
-    - Hardcore
+    - Hardcore (Done)
         Hold: Disabled
         Next: Disabled
         Drop size: Large
@@ -72,10 +72,10 @@ Gamemodes
             Long (10 Minutes)
         Unblockable
             Off
-            Rare (every 15 drops)
-            Uncommon (every 10 drops)
-            Common (every 5 drops)
-            Overkill (every other drop)
+            Rare (5%)
+            Uncommon (10%)
+            Common (20%)
+            Overkill (50%)
         Mass
             Default
             Lightweight (halved mass per size)
