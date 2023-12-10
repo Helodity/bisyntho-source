@@ -12,9 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b30471b42b97ec64c878598ec72f8c64, type: 3}
   m_Name: Classic
   m_EditorClassIdentifier: 
-  Gamemode: 0
+  Gamemode: 8
   DropSizeModifier: 0
-  HoldEnabledModifier: 0
+  HoldEnabledModifier: 1
   NextEnabledModifier: 0
   ShapesEnabledModifier: 0
   BouncinessModifier: 0

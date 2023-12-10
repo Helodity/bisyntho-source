@@ -26,13 +26,13 @@ public class GameplayManager : MonoBehaviour
     public Sprite TriangleSprite;
 
     [Header("Map")]
-    [SerializeField] float MapXMin;
-    [SerializeField] float MapXMax;
-    [SerializeField] float SpawnY;
-    [SerializeField] float MediumFillLineY;
-    [SerializeField] float HighFillLineY;
-    [SerializeField] float LoseY;
-    [SerializeField] float DropBuffer;
+    public float MapXMin;
+    public float MapXMax;
+    public float SpawnY;
+    public float MediumFillLineY;
+    public float HighFillLineY;
+    public float LoseY;
+    public float DropBuffer;
 
     [Header("Menus")]
     [SerializeField] GameObject LoseOverlay;
@@ -57,7 +57,7 @@ public class GameplayManager : MonoBehaviour
     [SerializeField] Vector2 InputPos;
 
     [Header("Game State")]
-    public GameMode CurrentMode = GameMode.Classic;
+    public GameMode CurrentMode = GameMode.Regular;
     public int Score;
     public int FruitsSpawned;
     public int Combo;
@@ -129,7 +129,8 @@ public class GameplayManager : MonoBehaviour
 
         UpdateDropPreview(targetPos);
 
-        if(GameManager.Instance.CurrentGameSettings.AutoDrop && !DropTimer.IsRunning) {
+        //Score check so the player can wait before dropping the first piece
+        if(GameManager.Instance.CurrentGameSettings.AutoDrop && !DropTimer.IsRunning && Score > 0) {
             DropFruit();
             DropTimer.StartTimer();
         }
@@ -215,7 +216,7 @@ public class GameplayManager : MonoBehaviour
 
         //Create the new next fruit
         NextFruit = GenerateFruit();
-        OnDiscoverSize?.Invoke(CurrentFruit.Size);
+        OnDiscoverSize?.Invoke(NextFruit.Size);
     }
 
     void SpawnNextFruit() {
@@ -233,6 +234,7 @@ public class GameplayManager : MonoBehaviour
         }
         ToDrop.SetData(NextFruit);
         CurrentFruit = NextFruit;
+        OnDiscoverSize?.Invoke(CurrentFruit.Size);
     }
     public int FruitsOutsideBox() {
         return FruitsAboveLine(LoseY);

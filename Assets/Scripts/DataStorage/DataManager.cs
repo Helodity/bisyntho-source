@@ -46,12 +46,14 @@ public static class DisplayData {
 }
 
 public enum GameMode {
-    Classic,
+    Regular,
     Large,
     Chaos,
     Shapes,
     Hardcore,
     Bouncy,
-    Heavy
+    Heavy,
+    Autodrop,
+    Classic
 }
 
