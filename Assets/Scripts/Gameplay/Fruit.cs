@@ -2,6 +2,10 @@ using UnityEngine;
 
 public class Fruit : MonoBehaviour {
 
+    [Header("Physics")]
+    [SerializeField] PhysicsMaterial2D DefaultBouncinessMaterial;
+    [SerializeField] PhysicsMaterial2D HighBouncinessMaterial;
+    [SerializeField] PhysicsMaterial2D LowBouncinessMaterial;
 
     [Header("Merge Physics")]
     [SerializeField] float MergeAngularVelocityScale;
@@ -42,6 +46,18 @@ public class Fruit : MonoBehaviour {
         MainRenderer.sortingOrder += 2;
         FaceRenderer.sortingOrder += 2;
         Ignore = true;
+
+        switch(GameManager.Instance.CurrentGameSettings.BouncinessModifier) {
+            case BouncinessModifier.Default:
+                CollisionCollider.sharedMaterial = DefaultBouncinessMaterial;
+                break;
+            case BouncinessModifier.High:
+                CollisionCollider.sharedMaterial = HighBouncinessMaterial;
+                break;
+            case BouncinessModifier.Low:
+                CollisionCollider.sharedMaterial = LowBouncinessMaterial;
+                break;
+        }
     }
 
     private void Update() {
@@ -77,7 +93,11 @@ public class Fruit : MonoBehaviour {
         float bounceScale = Mathf.Max(MinBounce, Data.Size * MergeSizeBounceScale + MergeConstantBounceScale);
         Vector2 newVelocity = dir * bounceScale;
         newVelocity.x = Mathf.Clamp(newVelocity.x, -MaxMergeXVelocity, MaxMergeXVelocity);
-        Rigidbody.velocity = newVelocity;
+        if(GameManager.Instance.CurrentGameSettings.BouncinessModifier == BouncinessModifier.High) {
+            Rigidbody.velocity += newVelocity;
+        } else {
+            Rigidbody.velocity = newVelocity;
+        }
         Rigidbody.angularVelocity = newVelocity.x * MergeAngularVelocityScale;
         TimeSinceLastDataChange = 0;
         var main = MergeParticles.main;
