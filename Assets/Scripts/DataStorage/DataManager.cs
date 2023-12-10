@@ -47,6 +47,8 @@ public static class DisplayData {
 
 public enum GameMode {
     Classic,
-    Chaos
+    Large,
+    Chaos,
+    Shapes
 }
 

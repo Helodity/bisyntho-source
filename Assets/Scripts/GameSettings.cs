@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+
 public class GameSettings
 {
     public GameMode GameMode;
@@ -5,9 +7,11 @@ public class GameSettings
     public int MaxDropSize;
     public int MinDropSize;
 
+    public List<FruitShape> EnabledShapes;
     public GameSettings(GameModifierSO modifiers) {
         GameMode = modifiers.Gamemode;
         LoadDropSizeModifier(modifiers.DropSizeModifier);
+        LoadEnabledShapesModifier(modifiers.ShapesEnabledModifier);
     }
 
     void LoadDropSizeModifier(DropSizeModifier modifier) {
@@ -27,6 +31,14 @@ public class GameSettings
         }
         MinDropSize = 0;
     }
-
+    void LoadEnabledShapesModifier(ShapesEnabledModifier modifier) { 
+        EnabledShapes = new List<FruitShape>();
+        if(modifier.HasFlag(ShapesEnabledModifier.Circle))
+            EnabledShapes.Add(FruitShape.Circle);
+        if(modifier.HasFlag(ShapesEnabledModifier.Square))
+            EnabledShapes.Add(FruitShape.Square);
+        if(modifier.HasFlag(ShapesEnabledModifier.Triangle))
+            EnabledShapes.Add(FruitShape.Triangle);
+    }
 
 }

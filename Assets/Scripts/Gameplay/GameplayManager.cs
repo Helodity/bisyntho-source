@@ -16,7 +16,9 @@ public class GameplayManager : MonoBehaviour
     [SerializeField] float SmallFruitScaleAdder;
     [SerializeField] int SmallFruitCutoff;
     [SerializeField] float MassPerSize;
-    [SerializeField] Fruit FruitPrefab;
+    [SerializeField] Fruit CirclePrefab;
+    [SerializeField] Fruit SquarePrefab;
+    [SerializeField] Fruit TrianglePrefab;
     public List<Color> SizeColors;
     public List<Sprite> FaceSprites;
     public Sprite CircleSprite;
@@ -48,7 +50,7 @@ public class GameplayManager : MonoBehaviour
     [SerializeField] float Sensitivity;
 
     public Fruit ToDrop { get; private set; }
-    public FruitData HeldFruit;
+    public Fruit HeldFruit;
     public FruitData NextFruit;
     public FruitData CurrentFruit;
     public static GameplayManager Instance;
@@ -154,7 +156,9 @@ public class GameplayManager : MonoBehaviour
     FruitData GenerateFruit(int size = -1) {
         if(size == -1)
             size = Random.Range(GameManager.Instance.CurrentGameSettings.MinDropSize, GameManager.Instance.CurrentGameSettings.MaxDropSize);
-        FruitShape shape = FruitShape.Circle;
+
+        int fruitIndex = Random.Range(0, GameManager.Instance.CurrentGameSettings.EnabledShapes.Count);
+        FruitShape shape = GameManager.Instance.CurrentGameSettings.EnabledShapes[fruitIndex];
 
         return GetFruitData(size, shape);
     }
@@ -162,18 +166,21 @@ public class GameplayManager : MonoBehaviour
     void PressHold() {
         SFXPlayer.PlaySFX(SoundEffectTypes.Hold);
         if(HeldFruit == null) {
-            HeldFruit = CurrentFruit;
+            HeldFruit = ToDrop;
+            HeldFruit.gameObject.SetActive(false);
+            SpawnNextFruit();
             ToDrop.SetData(NextFruit);
             CurrentFruit = NextFruit;
             NextFruit = GenerateFruit();
             return;
         }
 
-        FruitData newData = HeldFruit;
-        HeldFruit = CurrentFruit;
-        CurrentFruit = newData;
+        Fruit newData = HeldFruit;
+        HeldFruit = ToDrop;
+        ToDrop = newData;
 
-        ToDrop.SetData(newData);
+        HeldFruit.gameObject.SetActive(false);
+        ToDrop.gameObject.SetActive(true);
     }
 
     Vector2 GetDropPosition(FruitData data) {
@@ -207,7 +214,18 @@ public class GameplayManager : MonoBehaviour
     }
 
     void SpawnNextFruit() {
-        ToDrop = Instantiate(FruitPrefab, GetDropPosition(NextFruit), Quaternion.identity);
+        switch(NextFruit.Shape) {
+            case FruitShape.Circle:
+                ToDrop = Instantiate(CirclePrefab, GetDropPosition(NextFruit), Quaternion.identity);
+                break;
+            case FruitShape.Square:
+                ToDrop = Instantiate(SquarePrefab, GetDropPosition(NextFruit), Quaternion.identity);
+                break;
+            case FruitShape.Triangle:
+                ToDrop = Instantiate(TrianglePrefab, GetDropPosition(NextFruit), Quaternion.identity);
+                break;
+
+        }
         ToDrop.SetData(NextFruit);
         CurrentFruit = NextFruit;
     }

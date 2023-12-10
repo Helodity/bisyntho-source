@@ -38,5 +38,6 @@ public class VolumeSlider : MonoBehaviour {
     public void Init(AudioVolumeSettings settings) {
         VolumeSettings = settings;
         SliderObject.value = settings.Volume;
+        MuteImage.sprite = settings.IsMuted ? MutedSprite : UnmutedSprite;
     }
 }

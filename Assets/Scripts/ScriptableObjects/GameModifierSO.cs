@@ -7,6 +7,7 @@ public class GameModifierSO : ScriptableObject
 
     public DropSizeModifier DropSizeModifier;
     public HoldEnabledModifier HoldEnabledModifier;
+    public ShapesEnabledModifier ShapesEnabledModifier;
 }
 
 public enum DropSizeModifier {
@@ -18,4 +19,10 @@ public enum DropSizeModifier {
 public enum HoldEnabledModifier {
     Enabled,
     Disabled,
+}
+[System.Flags]
+public enum ShapesEnabledModifier {
+    Circle,
+    Square,
+    Triangle
 }

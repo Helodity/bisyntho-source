@@ -1,7 +1,10 @@
 Fixes
-    Evowheel, HoldUI, and NextUI only have face sprites
-    Hold/Next: use stored shape
-    Evo: default to circle
+    Hold not smooth
+
+Detail
+    Change position of sprite for triangle hold/next ui
+    Name custom gamemodes
+
 
 Settings menu
     update slider navigation
@@ -17,10 +20,18 @@ Gamemodes
         no modifiers
     - Classic
         Hold: Disabled
-    - Random Shape
+    - Chaos
+        Shapes: All
+        Dropsize: Chaos
+        Unblockable: Uncommon
+        Mass: Lightweight
+        Bounciness: High
+        
+    - Random Shape (Done)
         Shapes: Circle, Triangle, Square
-    - Chaos (Done)
-        Drop size: Chaos
+        
+    - Large
+        Drop size: Large
     - Hardcore
         Hold: Disabled
         Next: Disabled
@@ -43,7 +54,7 @@ Gamemodes
             Tiny (1 - 3)
             Large (1 - 6)
             Chaos (1 - 8)
-        Shape (Enable any)
+        Shape (Enable any) (Done)
             Circle
             Square
             Triangle

@@ -4,6 +4,7 @@ public class Fruit : MonoBehaviour {
 
 
     [Header("Merge Physics")]
+    [SerializeField] float MergeAngularVelocityScale;
     [SerializeField] float MergeSizeBounceScale;
     [SerializeField] float MergeConstantBounceScale;
     [SerializeField] float MaxMergeXVelocity;
@@ -17,7 +18,7 @@ public class Fruit : MonoBehaviour {
 
     public bool Ignore;
 
-    FruitData Data;
+    public FruitData Data;
     Rigidbody2D Rigidbody;
     [SerializeField] Collider2D CollisionCollider;
     [SerializeField] Collider2D MergeCollider;
@@ -77,7 +78,7 @@ public class Fruit : MonoBehaviour {
         Vector2 newVelocity = dir * bounceScale;
         newVelocity.x = Mathf.Clamp(newVelocity.x, -MaxMergeXVelocity, MaxMergeXVelocity);
         Rigidbody.velocity = newVelocity;
-        Rigidbody.angularVelocity = 0;
+        Rigidbody.angularVelocity = newVelocity.x * MergeAngularVelocityScale;
         TimeSinceLastDataChange = 0;
         var main = MergeParticles.main;
         main.startColor = data.SpriteColor;
@@ -136,5 +137,7 @@ public class Fruit : MonoBehaviour {
 }
 
 public enum FruitShape {
-    Circle
+    Circle,
+    Square,
+    Triangle
 }

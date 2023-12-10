@@ -5522,7 +5522,9 @@ MonoBehaviour:
   SmallFruitScaleAdder: 0.1
   SmallFruitCutoff: 3
   MassPerSize: 2
-  FruitPrefab: {fileID: 1916877511828398227, guid: 3d82dc6db2dccd542aded7242a5aec07, type: 3}
+  CirclePrefab: {fileID: 1916877511828398227, guid: 3d82dc6db2dccd542aded7242a5aec07, type: 3}
+  SquarePrefab: {fileID: 1831537359873857590, guid: 08d299df68a7cda4cb285566ff0a1595, type: 3}
+  TrianglePrefab: {fileID: 1831537359873857590, guid: c2869f74ad51a0d4fa5953ea094f430f, type: 3}
   SizeColors:
   - {r: 1, g: 0, b: 0, a: 1}
   - {r: 1, g: 0.4745098, b: 0, a: 1}
@@ -5568,6 +5570,7 @@ MonoBehaviour:
   Menu: {fileID: 1895292572}
   DropDelay: 0.8
   Sensitivity: 3
+  HeldFruit: {fileID: 0}
   InputPos: {x: 0, y: 0}
   CurrentMode: 0
   Score: 0

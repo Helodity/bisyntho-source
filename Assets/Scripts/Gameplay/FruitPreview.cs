@@ -12,6 +12,12 @@ public class FruitPreview : MonoBehaviour
             case FruitShape.Circle:
                 ShapeRenderer.sprite = GameplayManager.Instance.CircleSprite;
                 break;
+            case FruitShape.Triangle:
+                ShapeRenderer.sprite = GameplayManager.Instance.TriangleSprite;
+                break;
+            case FruitShape.Square:
+                ShapeRenderer.sprite = GameplayManager.Instance.SquareSprite;
+                break;
         }
         ShapeRenderer.color = data.SpriteColor;
     }

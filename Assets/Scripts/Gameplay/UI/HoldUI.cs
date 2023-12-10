@@ -1,5 +1,3 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class HoldUI : MonoBehaviour
@@ -10,6 +8,6 @@ public class HoldUI : MonoBehaviour
         if(GameplayManager.Instance.HeldFruit == null) {
             return;
         }
-        PreviewObject.SetData(GameplayManager.Instance.HeldFruit);
+        PreviewObject.SetData(GameplayManager.Instance.HeldFruit.Data);
     }
 }
