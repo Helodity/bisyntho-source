@@ -57,7 +57,6 @@ public class GameplayManager : MonoBehaviour
     [SerializeField] Vector2 InputPos;
 
     [Header("Game State")]
-    public GameMode CurrentMode = GameMode.Regular;
     public int Score;
     public int FruitsSpawned;
     public int Combo;
@@ -75,7 +74,6 @@ public class GameplayManager : MonoBehaviour
         DropTimer = new Timer(DropDelay, null);
         ComboTimer = new Timer(1.0f, () => { Combo = 0; });
         LoseOverlay.SetActive(false);
-        CurrentMode = GameManager.Instance.CurrentGameSettings.GameMode;
     }
 
     private void Start() {
@@ -198,8 +196,8 @@ public class GameplayManager : MonoBehaviour
 
     void LoseGame() {
         HasLost = true;
-        if(Score > DataManager.GetHighScore(CurrentMode)) {
-            DataManager.SetHighscore(CurrentMode, Score);
+        if(Score > DataManager.GetHighScore()) {
+            DataManager.SetHighscore(GameManager.Instance.CurrentGameSettings.GameMode, Score);
             PlayerPrefs.Save();
         }
         LoseOverlay.SetActive(true);

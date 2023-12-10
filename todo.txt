@@ -4,7 +4,10 @@ Fixes
 Detail
     Change position of sprite for triangle hold/next ui
     Better custom gamemode names
-    animate falling pieces behind the main menu
+    animate falling pieces behind the main menu (needs refactor)
+    intro animation
+        Altering post processing's lens distortion scale helps
+    Update SFX player for more effects at once
 
 Other
     More ways to make "hardcore" harder compared to classic
@@ -18,7 +21,11 @@ Settings menu
     Add tooltip?
 Pause menu
     Add tooltip?
-
+   
+Possible refactors
+    Move fruit data to gamemanager instead of gameplaymanager
+        i really need to rename these classes man
+        
 Gamemodes
     - Default (done)
         no modifiers
@@ -94,12 +101,4 @@ Gamemodes
 Unmergable
     Red sized
     Can not merge
-    
-Possible refactors
-    Fruits will need to be represented with more than just a size. Replace those with fruitdata class?
-    Split face sprites from object shape
-        This could allow reactive faces
-    Persistant singleton class
-    Move fruit data to gamemanager instead of gameplaymanager
-        i really need to rename these classes man
     

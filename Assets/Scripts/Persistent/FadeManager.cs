@@ -1,27 +1,12 @@
-using System;
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
-public class FadeManager : MonoBehaviour
+public class FadeManager : PersistentSingleton<FadeManager>
 {
-    public static FadeManager Instance { get; private set; }
-
     [SerializeField] float FadeDuration;
     Timer FadeTimer;
     [SerializeField] CanvasGroup FadeOverlay;
     bool FadingOut;
-
-    public void Awake() {
-        if(Instance != null) {
-            Destroy(this);
-            return;
-        }
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
-    }
 
     private void Update() {
         if(FadeTimer == null) {

@@ -1,22 +1,12 @@
 using UnityEngine;
 
-public class SFXPlayer : MonoBehaviour
+public class SFXPlayer : PersistentSingleton<SFXPlayer>
 {
     [SerializeField] AudioSource Source;
     [SerializeField] AudioClip ComboSFX;
     [SerializeField] AudioClip HoldSFX;
     [SerializeField] AudioClip DropSFX;
     [SerializeField] AudioClip ClickSFX;
-
-    static SFXPlayer Instance;
-    public void Awake() {
-        if(Instance != null) {
-            Destroy(this);
-            return;
-        }
-        Instance = this;
-        DontDestroyOnLoad(gameObject);
-    }
 
     private void Update() {
         Source.volume = AudioData.GetTotalVolume(VolumeTypes.SFX);

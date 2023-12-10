@@ -141,7 +141,7 @@ MonoBehaviour:
     overrideState: 0
     value: 0
   scale:
-    overrideState: 1
+    overrideState: 0
     value: 1
 --- !u!114 &3604797014320237068
 MonoBehaviour:
