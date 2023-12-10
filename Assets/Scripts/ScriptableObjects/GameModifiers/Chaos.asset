@@ -15,4 +15,6 @@ MonoBehaviour:
   Gamemode: 1
   DropSizeModifier: 3
   HoldEnabledModifier: 0
+  NextEnabledModifier: 0
   ShapesEnabledModifier: 2147483647
+  BouncinessModifier: 2

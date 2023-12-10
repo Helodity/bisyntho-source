@@ -9,6 +9,7 @@ public class GameModifierSO : ScriptableObject
     public HoldEnabledModifier HoldEnabledModifier;
     public NextEnabledModifier NextEnabledModifier;
     public ShapesEnabledModifier ShapesEnabledModifier;
+    public BouncinessModifier BouncinessModifier;
 }
 
 public enum DropSizeModifier {
@@ -24,6 +25,11 @@ public enum HoldEnabledModifier {
 public enum NextEnabledModifier {
     Enabled,
     Disabled,
+}
+public enum BouncinessModifier {
+    Default,
+    Low,
+    High,
 }
 [System.Flags]
 public enum ShapesEnabledModifier {

@@ -50,6 +50,7 @@ public enum GameMode {
     Large,
     Chaos,
     Shapes,
-    Hardcore
+    Hardcore,
+    Bouncy
 }
 

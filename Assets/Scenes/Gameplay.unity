@@ -870,6 +870,7 @@ GameObject:
   - component: {fileID: 159406849}
   - component: {fileID: 159406848}
   - component: {fileID: 159406847}
+  - component: {fileID: 159406850}
   m_Layer: 0
   m_Name: LeftWall
   m_TagString: Untagged
@@ -970,6 +971,21 @@ Transform:
   m_Father: {fileID: 54285247}
   m_RootOrder: -2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &159406850
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 159406846}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 335d24b177b3e6f428ed1efa1571d636, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultBouncinessMaterial: {fileID: 6200000, guid: 47794bdc824dc13469cb2fea09cd4d43, type: 2}
+  HighBouncinessMaterial: {fileID: 6200000, guid: 2c41ad613339d8f459b907da4aee21be, type: 2}
+  LowBouncinessMaterial: {fileID: 6200000, guid: cc8e4a210d2e39a4ab5147cffadfb62a, type: 2}
 --- !u!1 &215576920
 GameObject:
   m_ObjectHideFlags: 0
@@ -3977,6 +3993,7 @@ GameObject:
   - component: {fileID: 1271497145}
   - component: {fileID: 1271497144}
   - component: {fileID: 1271497143}
+  - component: {fileID: 1271497146}
   m_Layer: 0
   m_Name: RightWall
   m_TagString: Untagged
@@ -4077,6 +4094,21 @@ Transform:
   m_Father: {fileID: 54285247}
   m_RootOrder: -2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1271497146
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1271497142}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 335d24b177b3e6f428ed1efa1571d636, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultBouncinessMaterial: {fileID: 6200000, guid: 47794bdc824dc13469cb2fea09cd4d43, type: 2}
+  HighBouncinessMaterial: {fileID: 6200000, guid: 2c41ad613339d8f459b907da4aee21be, type: 2}
+  LowBouncinessMaterial: {fileID: 6200000, guid: cc8e4a210d2e39a4ab5147cffadfb62a, type: 2}
 --- !u!1001 &1283812328
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -4425,6 +4457,7 @@ GameObject:
   - component: {fileID: 1348030268}
   - component: {fileID: 1348030267}
   - component: {fileID: 1348030266}
+  - component: {fileID: 1348030269}
   m_Layer: 0
   m_Name: Floor
   m_TagString: Untagged
@@ -4525,6 +4558,21 @@ Transform:
   m_Father: {fileID: 54285247}
   m_RootOrder: -2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1348030269
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1348030265}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 335d24b177b3e6f428ed1efa1571d636, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  DefaultBouncinessMaterial: {fileID: 6200000, guid: 5a15795c7f162cf4bbec41b4250ac7f4, type: 2}
+  HighBouncinessMaterial: {fileID: 6200000, guid: e05c2ec256ec2954c8a3b3e2f524f81b, type: 2}
+  LowBouncinessMaterial: {fileID: 6200000, guid: b8ec1605820329b40ab13ea3245000c6, type: 2}
 --- !u!1 &1375591834
 GameObject:
   m_ObjectHideFlags: 0
