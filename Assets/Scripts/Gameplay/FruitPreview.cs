@@ -46,7 +46,7 @@ public class FruitPreview : MonoBehaviour
     }
 
     public void SetData(int size) {
-        FruitData data = GameplayManager.Instance.GetFruitData(size);
+        FruitData data = GameManager.Instance.GetFruitData(size);
         SetData(data);
     }
 }

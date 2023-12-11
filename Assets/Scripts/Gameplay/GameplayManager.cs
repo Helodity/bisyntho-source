@@ -11,19 +11,14 @@ public class GameplayManager : MonoBehaviour
     public static event FruitSizeDelegate OnDiscoverSize;
 
     [Header("Fruits")]
-    [SerializeField] int MaxDropSize;
-    [SerializeField] float ScalePerSize;
-    [SerializeField] float SmallFruitScaleAdder;
-    [SerializeField] int SmallFruitCutoff;
-    [SerializeField] float MassPerSize;
     [SerializeField] Fruit CirclePrefab;
     [SerializeField] Fruit SquarePrefab;
     [SerializeField] Fruit TrianglePrefab;
-    public List<Color> SizeColors;
-    public List<Sprite> FaceSprites;
     public Sprite CircleSprite;
     public Sprite SquareSprite;
     public Sprite TriangleSprite;
+
+    int MaxDropSize;
 
     [Header("Map")]
     public float MapXMin;
@@ -164,7 +159,13 @@ public class GameplayManager : MonoBehaviour
         int fruitIndex = Random.Range(0, GameManager.Instance.CurrentGameSettings.EnabledShapes.Count);
         FruitShape shape = GameManager.Instance.CurrentGameSettings.EnabledShapes[fruitIndex];
 
-        return GetFruitData(size, shape);
+        float rng = Random.Range(0, 1f);
+        bool unblockable = rng < GameManager.Instance.CurrentGameSettings.UnblockableDropChance;
+        if(unblockable) {
+            return GameManager.Instance.GetUnmergableFruit(shape);
+        } else {
+            return GameManager.Instance.GetFruitData(size, shape);
+        }
     }
 
     void PressHold() {
@@ -261,26 +262,6 @@ public class GameplayManager : MonoBehaviour
             amt++;
         }
         return amt;
-    }
-
-
-    public FruitData GetFruitData(int size, FruitShape shape = FruitShape.Circle) {
-        Sprite sprite = FaceSprites[size % FaceSprites.Count];
-        Color color = SizeColors[size % SizeColors.Count];
-        float scale = (1 + size) * ScalePerSize + Mathf.Max(SmallFruitCutoff - size, 0) * SmallFruitScaleAdder;
-        float mass = (1 + size) * MassPerSize;
-        switch(GameManager.Instance.CurrentGameSettings.MassModifier) {
-            case MassModifier.Light:
-                mass = Mathf.Pow(mass, 0.3f);
-                break;
-            case MassModifier.Heavy:
-                mass = Mathf.Pow(mass, 2);
-                break;
-            case MassModifier.Immovable:
-                mass = Mathf.Pow(mass, 3);
-                break;
-        }
-        return new FruitData(size, scale, mass, sprite, color, shape);
     }
 
     bool CanDrop(Vector2 mousePos) {

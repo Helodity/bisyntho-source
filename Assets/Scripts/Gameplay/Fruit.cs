@@ -86,8 +86,8 @@ public class Fruit : MonoBehaviour {
         TimeSinceLastDataChange = 0;
     }
 
-    void OnMerge(Vector2 otherPos) {
-        FruitData data = GameplayManager.Instance.GetFruitData(Data.Size + 1);
+    void PostMergeEffects(Vector2 otherPos) {
+        FruitData data = GameManager.Instance.GetFruitData(Data.Size + 1);
         SetData(data);
         Vector2 dir = ((Vector2)transform.position - otherPos).normalized;
         float bounceScale = Mathf.Max(MinBounce, Data.Size * MergeSizeBounceScale + MergeConstantBounceScale);
@@ -120,27 +120,20 @@ public class Fruit : MonoBehaviour {
     }
     private void OnTriggerEnter2D(Collider2D collision) {
         Fruit other = collision.gameObject.GetComponent<Fruit>();
-        if(!other)
-            return;
-        Merge(other);
-        Ignore = false;
+        TryMerge(other);
     }
     private void OnTriggerStay2D(Collider2D collision) {
         Fruit other = collision.gameObject.GetComponent<Fruit>();
-        if(!other)
+        TryMerge(other);
+    }
+
+    void TryMerge(Fruit other) {
+        if(!CanMerge(other))
             return;
         Merge(other);
         Ignore = false;
     }
     void Merge(Fruit other) {
-        if(!other) {
-            return;
-        }
-
-        if(other.GetSize() != Data.Size) {
-            return;
-        }
-
         if(other.transform.position.y > transform.position.y) {
             other.Merge(this);
             return;
@@ -156,10 +149,20 @@ public class Fruit : MonoBehaviour {
 
         Vector2 otherPos = other.transform.position;
         Destroy(other.gameObject);
-        OnMerge(otherPos);
+        PostMergeEffects(otherPos);
         OnFruitMerge?.Invoke(this);
     }
 
+    bool CanMerge(Fruit other) {
+        if(!other)
+            return false;
+        if(!Data.Mergable || !other.Data.Mergable)
+            return false;
+        if(Data.Size != other.Data.Size)
+            return false;
+
+        return true;
+    }
 }
 
 public enum FruitShape {

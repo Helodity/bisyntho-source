@@ -8,13 +8,15 @@ public class FruitData
     public Color SpriteColor;
     public Sprite Sprite;
     public FruitShape Shape;
+    public bool Mergable;
 
-    public FruitData(int size, float scale, float mass, Sprite sprite, Color color, FruitShape shape) {
+    public FruitData(int size, float scale, float mass, Sprite sprite, Color color, FruitShape shape, bool mergable = true) {
         Size = size;
         Scale = scale;
         Mass = mass;
         Sprite = sprite;
         SpriteColor = color;
         Shape = shape;
+        Mergable = mergable;
     }
 }

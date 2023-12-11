@@ -600,6 +600,37 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8580c8c6bf509c47b5ae585e3421789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  SizeColors:
+  - {r: 1, g: 0, b: 0, a: 1}
+  - {r: 1, g: 0.4745098, b: 0, a: 1}
+  - {r: 1, g: 1, b: 0, a: 1}
+  - {r: 0, g: 1, b: 0, a: 1}
+  - {r: 0, g: 0.62352943, b: 1, a: 1}
+  - {r: 0.5529412, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.4764151, b: 0.9670787, a: 1}
+  - {r: 0, g: 1, b: 0.7300215, a: 1}
+  - {r: 0.6364434, g: 0.47899607, b: 0.8679245, a: 1}
+  - {r: 1, g: 0.33490568, b: 0.4583756, a: 1}
+  - {r: 0.5362796, g: 0.9150943, b: 0.22877358, a: 1}
+  - {r: 0.02300641, g: 0.4433962, b: 0.026265247, a: 1}
+  FaceSprites:
+  - {fileID: -1927583316, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1526096192, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: 1622028868, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: 569482876, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -738488555, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1381992431, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: 950029828, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1908831603, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1984515911, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -595290528, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: 247081202, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1120581907, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  UnmergableColor: {r: 0.5943396, g: 0.5943396, b: 0.5943396, a: 1}
+  ScalePerSize: 0.25
+  SmallFruitScaleAdder: 0.1
+  SmallFruitCutoff: 3
+  MassPerSize: 2
 --- !u!4 &1826522153
 Transform:
   m_ObjectHideFlags: 0

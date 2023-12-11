@@ -1,5 +1,6 @@
 Fixes
     Hold not smooth
+        how???
 
 Detail
     Change position of sprite for triangle hold/next ui
@@ -8,6 +9,7 @@ Detail
     intro animation
         Altering post processing's lens distortion scale helps
     Update SFX player for more effects at once
+    when music needs to constantly fade in and out, doesnt happen smoothly
 
 Other
     More ways to make "hardcore" harder compared to classic
@@ -23,82 +25,18 @@ Pause menu
     Add tooltip?
    
 Possible refactors
-    Move fruit data to gamemanager instead of gameplaymanager
-        i really need to rename these classes man
         
 Gamemodes
-    - Default (done)
-        no modifiers
-    - Classic (Done)
-        Hold: Disabled
-    - Chaos
-        Shapes: All (done)
-        Dropsize: Chaos (Done)
-        Unblockable: Uncommon
-        Mass: Lightweight
-        Bounciness: High
-        
-    - Random Shape (Done)
-        Shapes: Circle, Triangle, Square       
-    - Large (Done)
-        Drop size: Large
-    - Hardcore (Done)
-        Hold: Disabled
-        Next: Disabled
-        Drop size: Large
-    - Unblockable
-        - Unblockables: Uncommon
-    - Heavy (Done)
-        - Mass: Immovable
     - Sprint
         - Time limit: Short
-    - Autodrop (Done)
-        - Autodrop: Instant
+        
     - Custom
+        Prolly post release update
         Free pick of modifiers
         No highscore
         
     Modifier List
-        Dropsize - DONE
-            Default (1 - 5)
-            Tiny (1 - 3)
-            Large (1 - 6)
-            Chaos (1 - 8)
-        Shape (Enable any) (Done)
-            Circle
-            Square
-            Triangle
-        Hold (Done)
-            Enabled
-            Disabled
-        Next (Done)
-            Enabled
-            Disabled
-        Autodrop (done)
-            Off
-            On (As soon as drop cooldown ends)
         Time Limit
             Off
             Short (5 Minutes)
             Long (10 Minutes)
-        Unblockable
-            Off
-            Rare (5%)
-            Uncommon (10%)
-            Common (20%)
-            Overkill (50%)
-        Mass (Done)
-            Default
-            Lightweight (halved mass per size)
-            Heavy (doubled mass per size)
-            Immovable (exponential mass growth)
-        Bounciness (Done)
-            Default
-            High
-            Low
-            
-
-Unmergable
-    Red sized
-    Can not merge
-    
