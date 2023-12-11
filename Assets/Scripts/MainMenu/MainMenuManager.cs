@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Rendering.PostProcessing;
 
 public class MainMenuManager : MonoBehaviour
 {
@@ -8,8 +9,15 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] GameObject CustomGameOverlay;
     [SerializeField] TMP_Text ToolTip;
     [SerializeField] MenuController Menu;
+
+    [SerializeField] PostProcessVolume PostProcessVolume;
+    [SerializeField] float MinLensScale;
+    [SerializeField] float MaxLensScale;
+    [SerializeField] float LensScaleEffectDuration;
+    [SerializeField] AnimationCurve LensScaleCurve;
+
     private void Start() {
-        FadeManager.Instance.StartFadeIn();
+        FadeManager.Instance.StartFadeIn(0.1f);
         Menu.RegisterTab(SettingsOverlay);
         Menu.RegisterTab(BaseOverlay);
         Menu.RegisterTab(CustomGameOverlay);
@@ -21,6 +29,14 @@ public class MainMenuManager : MonoBehaviour
         GameManager.Instance.SetGameSettings(gameSettings);
         FadeManager.Instance.FadeToScene("Gameplay");
     }
+
+    private void Update() {
+        LensDistortion d;
+        PostProcessVolume.profile.TryGetSettings(out d);
+        if(d != null)
+            d.scale.value = Mathf.LerpUnclamped(MinLensScale, MaxLensScale, LensScaleCurve.Evaluate(Time.timeSinceLevelLoad / LensScaleEffectDuration));
+    }
+
     public void OnQuitButtonPress() {
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
         Application.Quit();

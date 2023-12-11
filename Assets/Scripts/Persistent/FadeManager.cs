@@ -3,7 +3,7 @@ using UnityEngine.SceneManagement;
 
 public class FadeManager : PersistentSingleton<FadeManager>
 {
-    [SerializeField] float FadeDuration;
+    [SerializeField] float DefaultFadeDuration;
     Timer FadeTimer;
     [SerializeField] CanvasGroup FadeOverlay;
     bool FadingOut;
@@ -20,26 +20,29 @@ public class FadeManager : PersistentSingleton<FadeManager>
         FadeOverlay.interactable = FadeOverlay.alpha > 0.1f;
         FadeOverlay.blocksRaycasts = FadeOverlay.alpha > 0.1f;
     }
-
-    public void StartFadeIn() {
+    public void StartFadeIn(float duration = -1) {
+        if(duration == -1)
+            duration = DefaultFadeDuration;
         FadingOut = false;
         if(FadeTimer != null)
             FadeTimer.StopTimer();
-        FadeTimer = new Timer(FadeDuration, null);
+        FadeTimer = new Timer(duration, null);
         FadeTimer.StartTimer();
     }
-    public void StartFadeOut() {
+    public void StartFadeOut(float duration = -1) {
+        if(duration == -1)
+            duration = DefaultFadeDuration;
         FadingOut = true;
         if(FadeTimer != null)
             FadeTimer.StopTimer();
-        FadeTimer = new Timer(FadeDuration, null);
+        FadeTimer = new Timer(duration, null);
         FadeTimer.StartTimer();
     }
-    public void FadeToScene(string sceneName) {
-        StartFadeOut();
+    public void FadeToScene(string sceneName, float duration = -1) {
+        StartFadeOut(duration);
         if(FadeTimer != null)
             FadeTimer.StopTimer();
-        FadeTimer = new Timer(FadeDuration, () => {
+        FadeTimer = new Timer(DefaultFadeDuration, () => {
             SceneManager.LoadScene(sceneName);
         });
         FadeTimer.StartTimer();

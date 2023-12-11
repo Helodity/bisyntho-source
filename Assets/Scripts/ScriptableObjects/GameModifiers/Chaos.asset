@@ -20,4 +20,4 @@ MonoBehaviour:
   BouncinessModifier: 2
   MassModifier: 1
   AutoDropModifier: 1
-  UnblockableFrequencyModifier: 2
+  UnmergableFrequencyModifier: 2

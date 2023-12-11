@@ -6,10 +6,9 @@ Detail
     Change position of sprite for triangle hold/next ui
     Better custom gamemode names
     animate falling pieces behind the main menu (needs refactor)
-    intro animation
-        Altering post processing's lens distortion scale helps
     Update SFX player for more effects at once
     when music needs to constantly fade in and out, doesnt happen smoothly
+    Custom button sprites
 
 Settings menu
     update slider navigation
