@@ -11,10 +11,6 @@ Detail
     Update SFX player for more effects at once
     when music needs to constantly fade in and out, doesnt happen smoothly
 
-Other
-    More ways to make "hardcore" harder compared to classic
-        - needs to be fair
-
 Settings menu
     update slider navigation
         - navigate to buttons on top, selecting the button will select the slider allowing it to be edited. selecting the slider will select that button
@@ -25,18 +21,21 @@ Pause menu
     Add tooltip?
    
 Possible refactors
-        
-Gamemodes
+            
+===== Post release ======
+
+New custom games
     - Sprint
         - Time limit: Short
+        include in first release?
         
     - Custom
         Prolly post release update
         Free pick of modifiers
         No highscore
         
-    Modifier List
-        Time Limit
-            Off
-            Short (5 Minutes)
-            Long (10 Minutes)
+New modifiers
+    Time Limit
+        Off
+        Short (5 Minutes)
+        Long (10 Minutes)

@@ -18,7 +18,7 @@ public class GameSettings
         GameMode = modifiers.Gamemode;
         LoadDropSizeModifier(modifiers.DropSizeModifier);
         LoadEnabledShapesModifier(modifiers.ShapesEnabledModifier);
-        LoadUnblockableChanceModifier(modifiers.UnblockableFrequencyModifier);
+        LoadUnblockableChanceModifier(modifiers.UnmergableFrequencyModifier);
         NextPreviewEnabled = modifiers.NextEnabledModifier == NextEnabledModifier.Enabled;
         HoldEnabled = modifiers.HoldEnabledModifier == HoldEnabledModifier.Enabled;
         BouncinessModifier = modifiers.BouncinessModifier;
@@ -52,21 +52,21 @@ public class GameSettings
         if(modifier.HasFlag(ShapesEnabledModifier.Triangle))
             EnabledShapes.Add(FruitShape.Triangle);
     }
-    void LoadUnblockableChanceModifier(UnblockableFrequencyModifier modifier) {
+    void LoadUnblockableChanceModifier(UnmergableFrequencyModifier modifier) {
         switch(modifier) {
-            case UnblockableFrequencyModifier.None:
+            case UnmergableFrequencyModifier.None:
                 UnblockableDropChance = 0;
                 break;
-            case UnblockableFrequencyModifier.Rare:
+            case UnmergableFrequencyModifier.Rare:
                 UnblockableDropChance = 0.1f;
                 break;
-            case UnblockableFrequencyModifier.Uncommon:
+            case UnmergableFrequencyModifier.Uncommon:
                 UnblockableDropChance = 0.25f;
                 break;
-            case UnblockableFrequencyModifier.Common:
+            case UnmergableFrequencyModifier.Common:
                 UnblockableDropChance = 0.5f;
                 break;
-            case UnblockableFrequencyModifier.Overkill:
+            case UnmergableFrequencyModifier.Overkill:
                 UnblockableDropChance = 0.66f;
                 break;
         }

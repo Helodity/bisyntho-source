@@ -12,7 +12,7 @@ public class GameModifierSO : ScriptableObject
     public BouncinessModifier BouncinessModifier;
     public MassModifier MassModifier;
     public AutoDropModifier AutoDropModifier;
-    public UnblockableFrequencyModifier UnblockableFrequencyModifier;
+    public UnmergableFrequencyModifier UnmergableFrequencyModifier;
 }
 
 public enum DropSizeModifier {
@@ -52,7 +52,7 @@ public enum AutoDropModifier {
     Enabled,
     Disabled
 }
-public enum UnblockableFrequencyModifier {
+public enum UnmergableFrequencyModifier {
     None,
     Rare,
     Uncommon,
