@@ -5,12 +5,16 @@ Fixes
 Detail
     Change position of sprite for triangle hold/next ui
     Better custom gamemode names
-    animate falling pieces behind the main menu (needs refactor)
+    animate falling pieces behind the main menu
     Update SFX player for more effects at once
     when music needs to constantly fade in and out, doesnt happen smoothly
-    Custom button sprites
+    Apply color to button text???
 
 Settings menu
+    Option to disable post processing
+        - Lens thing
+        - Bloom      
+        
     update slider navigation
         - navigate to buttons on top, selecting the button will select the slider allowing it to be edited. selecting the slider will select that button
     Add Controller sensitivity slider
@@ -21,7 +25,34 @@ Pause menu
    
 Possible refactors
             
+            
+            
+===== Trailer =========
+Bass layer playing
+Zoom into the an orb, follow it falling into a pile of other orbs
+Zoom out to full screen as the rest of the layers fall in
+
+Simple concept: combine identical shapes
+
+Skill based gameplay
+- Multiply your score with combos
+- hold button
+- bounce physics 
+
+Text: Satisfying combos
+hit a big combo
+
+Text: Tons of gammodes
+Cut between shapes, unblockable, and hardcore
+
+Cut to title screen
+
+
+
 ===== Post release ======
+
+Detail
+    Top three scores?
 
 New custom games
     - Sprint
@@ -38,3 +69,9 @@ New modifiers
         Off
         Short (5 Minutes)
         Long (10 Minutes)
+        
+Steam integration
+    Achievements
+    Tradings Cards
+        
+Better custom gamemode menu
