@@ -44,6 +44,7 @@ public class FadeManager : PersistentSingleton<FadeManager>
             FadeTimer.StopTimer();
         FadeTimer = new Timer(DefaultFadeDuration, () => {
             SceneManager.LoadScene(sceneName);
+            Time.timeScale = 1;
         });
         FadeTimer.StartTimer();
     }

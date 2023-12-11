@@ -17,6 +17,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] AnimationCurve LensScaleCurve;
 
     private void Start() {
+        Time.timeScale = 1;
         FadeManager.Instance.StartFadeIn(0.1f);
         Menu.RegisterTab(SettingsOverlay);
         Menu.RegisterTab(BaseOverlay);

@@ -679,7 +679,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d56f9c74e2417024fb9d096d0b48d31d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  FadeDuration: 0.5
+  DefaultFadeDuration: 0.4
   FadeOverlay: {fileID: 2019828748}
 --- !u!114 &2019828744
 MonoBehaviour:
