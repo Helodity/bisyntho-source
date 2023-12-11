@@ -14,10 +14,6 @@ public class GameplayManager : MonoBehaviour
     [SerializeField] Fruit CirclePrefab;
     [SerializeField] Fruit SquarePrefab;
     [SerializeField] Fruit TrianglePrefab;
-    public Sprite CircleSprite;
-    public Sprite SquareSprite;
-    public Sprite TriangleSprite;
-
     int MaxDropSize;
 
     [Header("Map")]

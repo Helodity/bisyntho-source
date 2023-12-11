@@ -5,6 +5,9 @@ public class GameManager : PersistentSingleton<GameManager> {
     public GameSettings CurrentGameSettings { get; private set; }
 
     [Header("Fruit Visuals")]
+    public Sprite CircleSprite;
+    public Sprite SquareSprite;
+    public Sprite TriangleSprite;
     public List<Color> SizeColors;
     public List<Sprite> FaceSprites;
     public Color UnmergableColor;
@@ -22,7 +25,13 @@ public class GameManager : PersistentSingleton<GameManager> {
         GameSettings settings = new GameSettings(newGameSettings);
         CurrentGameSettings = settings;
     }
-
+    public FruitData GetMainMenuFruitData(int size) {
+        Sprite sprite = FaceSprites[size % FaceSprites.Count];
+        Color color = SizeColors[size % SizeColors.Count];
+        float scale = GetFruitScale(size);
+        float mass = 1;
+        return new FruitData(size, scale, mass, sprite, color, FruitShape.Circle);
+    }
     public FruitData GetFruitData(int size, FruitShape shape = FruitShape.Circle) {
         Sprite sprite = FaceSprites[size % FaceSprites.Count];
         Color color = SizeColors[size % SizeColors.Count];

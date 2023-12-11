@@ -600,6 +600,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d8580c8c6bf509c47b5ae585e3421789, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  CircleSprite: {fileID: 21300000, guid: 9252f7ebc5614fd43b07a5c1b937f7b8, type: 3}
+  SquareSprite: {fileID: 21300000, guid: b776b764e4c44394990231044cc4853d, type: 3}
+  TriangleSprite: {fileID: 21300000, guid: 681916838b91b954d9c1d2acc37f2d56, type: 3}
   SizeColors:
   - {r: 1, g: 0, b: 0, a: 1}
   - {r: 1, g: 0.4745098, b: 0, a: 1}
