@@ -1,63 +1,36 @@
-using System.Collections.Generic;
 using UnityEngine;
 
 public static class AudioData
 {
-    static Dictionary<VolumeTypes, AudioVolumeSettings> VolumeSettings;
-
-    public static AudioVolumeSettings GetAudioVolumeSettings(VolumeTypes type) {
-        if(VolumeSettings == null) {
-            VolumeSettings = new Dictionary<VolumeTypes, AudioVolumeSettings>();
-        }
-
-        if(VolumeSettings.ContainsKey(type)) {
-            return VolumeSettings[type];
-        }
-        AudioVolumeSettings newSettings = new AudioVolumeSettings();
-        newSettings.Load(type);
-        VolumeSettings.Add(type, newSettings);
-        return newSettings;
-    }
-
     public static float GetTotalVolume(VolumeTypes type) {
-        AudioVolumeSettings settings = GetAudioVolumeSettings(type);
-        float volume = settings.Volume;
-        if(settings.IsMuted) {
-            volume *= 0;
-        }
+        bool muted = GetMuted(type);
+
+        float volume = muted ? 0 : GetVolume(type);
         if(type != VolumeTypes.Master) {
-            volume *= GetAudioVolumeSettings(VolumeTypes.Master).Volume;
+            volume *= GetVolume(VolumeTypes.Master);
+            volume *= GetMuted(VolumeTypes.Master) ? 0 : 1;
         }
-
         return volume;
-
     }
 
-}
-
-public class AudioVolumeSettings {
-    public float Volume;
-    public bool IsMuted;
-    VolumeTypes SettingsType = VolumeTypes.None;
-    string GetVolumeID() {
-        return $"music_{SettingsType}_volume";
+    public static float GetVolume(VolumeTypes volumeType) {
+        return PlayerPrefs.GetFloat(GetVolumeID(volumeType), 0.5f);
     }
-    string GetMutedID() {
-        return $"music_{SettingsType}_muted";
+    public static void SetVolume(VolumeTypes volumeType, float value) {
+        PlayerPrefs.SetFloat(GetVolumeID(volumeType), value);
     }
 
-    public void Load(VolumeTypes type) {
-        if(type == VolumeTypes.None)
-            return;
-        SettingsType = type;
-        IsMuted = PlayerPrefsWrapper.GetBool(GetMutedID());     
-        Volume = PlayerPrefs.GetFloat(GetVolumeID(), 0.5f);
+    public static bool GetMuted(VolumeTypes volumeType) {
+        return PlayerPrefsWrapper.GetBool(GetMutedID(volumeType), false);
+    }
+    public static void SetMuted(VolumeTypes volumeType, bool value) {
+        PlayerPrefsWrapper.SetBool(GetMutedID(volumeType), value);
     }
 
-    public void UpdatePlayerPrefs() {
-        if(SettingsType == VolumeTypes.None)
-            return;
-        PlayerPrefs.SetFloat(GetVolumeID(), Volume);
-        PlayerPrefsWrapper.SetBool(GetMutedID(), IsMuted);
+    static string GetVolumeID(VolumeTypes volumeType) {
+        return $"music_{volumeType}_volume";
+    }
+    static string GetMutedID(VolumeTypes volumeType) {
+        return $"music_{volumeType}_muted";
     }
 }
