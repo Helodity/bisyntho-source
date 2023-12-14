@@ -6,7 +6,6 @@ Detail
     Change position of sprite for triangle hold/next ui
     Better custom gamemode names
     Update SFX player for more effects at once
-    when music needs to constantly fade in and out, doesnt happen smoothly
     Apply color to button text???
 
 Settings menu
