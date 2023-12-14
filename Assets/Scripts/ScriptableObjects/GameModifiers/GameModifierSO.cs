@@ -14,7 +14,17 @@ public class GameModifierSO : ScriptableObject
     public AutoDropModifier AutoDropModifier;
     public UnmergableFrequencyModifier UnmergableFrequencyModifier;
 }
-
+public enum GameMode {
+    Regular,
+    Large,
+    Chaos,
+    Shapes,
+    Hardcore,
+    Bouncy,
+    Heavy,
+    Autodrop,
+    Classic
+}
 public enum DropSizeModifier {
     Default,
     Tiny,

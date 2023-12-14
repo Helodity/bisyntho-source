@@ -9,3 +9,9 @@ public static class PlayerPrefsWrapper
         return PlayerPrefs.GetInt(key, defaultValue ? 1 : 0) == 1 ? true : false;
     }
 }
+
+public static class PlayerPrefsGetter {
+    public static string GetPostProcessString(PostProcessEffect effect) {
+        return $"post_process_{effect}";
+    }
+}

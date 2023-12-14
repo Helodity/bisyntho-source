@@ -13,7 +13,7 @@ public class ScoreUI : MonoBehaviour
     }
 
     void Update() {
-        int targetScore = scoreType == ScoreType.Score ? GameplayManager.Instance.Score : DataManager.GetHighScore();
+        int targetScore = scoreType == ScoreType.Score ? GameplayManager.Instance.Score : HighScoreManager.GetHighScore();
         float difference = Mathf.Ceil(targetScore - CurScore);
         float toChange = Mathf.Sign(difference) * Mathf.Abs(difference) * ValueChangeSpeed * Time.unscaledDeltaTime;
         toChange = Mathf.Clamp(toChange, -difference, difference);

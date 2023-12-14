@@ -24,7 +24,7 @@ public class ResolutionList : SettingsList<Vector2Int>
     }
 
     protected override int GetStartingIndex() {
-        int startingIndex = Options.FindIndex((Vector2Int i) => { return i == DisplayData.GetTargetResolution(); });
+        int startingIndex = Options.FindIndex((Vector2Int i) => { return i == new Vector2Int(Screen.width, Screen.height); });
 
         if(startingIndex == -1) {
             startingIndex = 0;

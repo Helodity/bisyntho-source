@@ -10,7 +10,6 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] TMP_Text ToolTip;
     [SerializeField] MenuController Menu;
 
-    [SerializeField] PostProcessVolume PostProcessVolume;
     [SerializeField] float MinLensScale;
     [SerializeField] float MaxLensScale;
     [SerializeField] float LensScaleEffectDuration;
@@ -33,7 +32,7 @@ public class MainMenuManager : MonoBehaviour
 
     private void Update() {
         LensDistortion d;
-        PostProcessVolume.profile.TryGetSettings(out d);
+        PostProcessManager.Instance.Volume.profile.TryGetSettings(out d);
         if(d != null)
             d.scale.value = Mathf.LerpUnclamped(MinLensScale, MaxLensScale, LensScaleCurve.Evaluate(Time.timeSinceLevelLoad / LensScaleEffectDuration));
     }

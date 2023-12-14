@@ -193,8 +193,8 @@ public class GameplayManager : MonoBehaviour
 
     void LoseGame() {
         HasLost = true;
-        if(Score > DataManager.GetHighScore()) {
-            DataManager.SetHighscore(GameManager.Instance.CurrentGameSettings.GameMode, Score);
+        if(Score > HighScoreManager.GetHighScore()) {
+            HighScoreManager.SetHighscore(GameManager.Instance.CurrentGameSettings.GameMode, Score);
             PlayerPrefs.Save();
         }
         LoseOverlay.SetActive(true);
