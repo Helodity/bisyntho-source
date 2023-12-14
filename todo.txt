@@ -1,3 +1,24 @@
+Top priorities
+1) Trailer
+2) Buttons also color text
+3) Better Steam integration
+    - Achievements
+        - Achieve a max shape (size 11) on each gamemode (one achievement per mode)
+        - 5K points in any mode
+        - 10K points in any mode
+        - 100 Merges
+        - 1000 Merges
+        - 10k Merges
+        
+    - Trading Cards
+    
+3) SFX player improvement
+4) Better custom game menu
+    Difficulty preview?
+    Tabs? 
+6) Code Cleanup
+    Timer Manager
+    
 Fixes
     Hold not smooth
         how???
@@ -50,7 +71,6 @@ Detail
 New custom games
     - Sprint
         - Time limit: Short
-        include in first release?
         
     - Custom
         Prolly post release update
