@@ -1,6 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
-
+//Todo: use SettingsSlider
 public class VolumeSlider : MonoBehaviour {
     [SerializeField] Slider SliderObject;
 

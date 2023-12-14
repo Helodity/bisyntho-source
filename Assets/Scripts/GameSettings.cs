@@ -19,11 +19,11 @@ public class GameSettings
         LoadDropSizeModifier(modifiers.DropSizeModifier);
         LoadEnabledShapesModifier(modifiers.ShapesEnabledModifier);
         LoadUnblockableChanceModifier(modifiers.UnmergableFrequencyModifier);
-        NextPreviewEnabled = modifiers.NextEnabledModifier == NextEnabledModifier.Enabled;
-        HoldEnabled = modifiers.HoldEnabledModifier == HoldEnabledModifier.Enabled;
+        NextPreviewEnabled = modifiers.NextEnabledModifier == EnabledModifer.Enabled;
+        HoldEnabled = modifiers.HoldEnabledModifier == EnabledModifer.Enabled;
         BouncinessModifier = modifiers.BouncinessModifier;
         MassModifier = modifiers.MassModifier;
-        AutoDrop = modifiers.AutoDropModifier == AutoDropModifier.Enabled;
+        AutoDrop = modifiers.AutoDropModifier == EnabledModifer.Enabled;
     }
 
     void LoadDropSizeModifier(DropSizeModifier modifier) {

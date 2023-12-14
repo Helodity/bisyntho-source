@@ -193,8 +193,8 @@ public class GameplayManager : MonoBehaviour
 
     void LoseGame() {
         HasLost = true;
-        if(Score > HighScoreManager.GetHighScore()) {
-            HighScoreManager.SetHighscore(GameManager.Instance.CurrentGameSettings.GameMode, Score);
+        if(Score > HighscoreData.GetHighScore()) {
+            HighscoreData.SetHighscore(GameManager.Instance.CurrentGameSettings.GameMode, Score);
             PlayerPrefs.Save();
         }
         LoseOverlay.SetActive(true);
@@ -379,13 +379,4 @@ public class GameplayManager : MonoBehaviour
         Gizmos.DrawLine(r, l);
 
     }
-}
-
-enum PauseMenuState {
-    //Not visible
-    Closed,
-    //Resume, options, quit
-    Pause,
-    //Settings menu
-    Options,
 }

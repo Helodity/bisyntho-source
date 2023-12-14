@@ -21,9 +21,7 @@ public class PostProcessManager : PersistentSingleton<PostProcessManager>
     }
 
     private void UpdateLensDistortionEffect() {
-        bool lensDistortionEnabled = PlayerPrefsWrapper.GetBool(
-                    PlayerPrefsGetter.GetPostProcessString(PostProcessEffect.LensDistortion), true
-                );
+        bool lensDistortionEnabled = PostProcessData.GetPostProcessEffectEnabled(PostProcessEffect.LensDistortion);
         Volume.profile.TryGetSettings(out LensDistortion d);
         //Only set intensity since we use the scale for transitions
         if(d)
@@ -31,24 +29,14 @@ public class PostProcessManager : PersistentSingleton<PostProcessManager>
     }
 
     private void UpdateBloomEffect() {
-        bool bloomEnabled = PlayerPrefsWrapper.GetBool(
-                    PlayerPrefsGetter.GetPostProcessString(PostProcessEffect.Bloom), true
-                );
+        bool bloomEnabled = PostProcessData.GetPostProcessEffectEnabled(PostProcessEffect.Bloom);
         Volume.profile.TryGetSettings(out Bloom b);
         if(b)
             b.active = bloomEnabled;
     }
 
     private void UpdateVHSEffect() {
-        bool vhsEnabled = 
-            PlayerPrefsWrapper.GetBool(
-                PlayerPrefsGetter.GetPostProcessString(PostProcessEffect.VHS), true
-            );
+        bool vhsEnabled = PostProcessData.GetPostProcessEffectEnabled(PostProcessEffect.VHS);
         VHSEffect.enabled = vhsEnabled;
     }
-}
-public enum PostProcessEffect {
-    VHS,
-    Bloom,
-    LensDistortion
 }

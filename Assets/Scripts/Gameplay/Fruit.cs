@@ -164,9 +164,3 @@ public class Fruit : MonoBehaviour {
         return true;
     }
 }
-
-public enum FruitShape {
-    Circle,
-    Square,
-    Triangle
-}

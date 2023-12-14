@@ -50,9 +50,3 @@ public class SFXPlayer : PersistentSingleton<SFXPlayer>
         Source.Play();
     }
 }
-public enum SoundEffectTypes {
-    Combo,
-    Hold,
-    Drop,
-    ButtonClick
-}

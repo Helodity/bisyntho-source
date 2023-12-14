@@ -10,14 +10,10 @@ Detail
     Apply color to button text???
 
 Settings menu
-    Option to disable post processing
-        - Lens thing
-        - Bloom      
-        
     update slider navigation
         - navigate to buttons on top, selecting the button will select the slider allowing it to be edited. selecting the slider will select that button
     Add Controller sensitivity slider
-    Add Tabs (video, audio, controller)
+    
     Add tooltip?
 Pause menu
     Add tooltip?

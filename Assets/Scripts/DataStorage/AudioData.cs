@@ -34,12 +34,6 @@ public static class AudioData
     }
 
 }
-public enum VolumeTypes {
-    None,
-    Master,
-    Music,
-    SFX
-}
 
 public class AudioVolumeSettings {
     public float Volume;

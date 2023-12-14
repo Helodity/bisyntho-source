@@ -44,9 +44,3 @@ public class SettingsMenuManager : MonoBehaviour
         }
     }
 }
-
-public enum SettingsSections {
-    Audio,
-    Video,
-    Controller
-}

@@ -78,8 +78,3 @@ public class MainMenuManager : MonoBehaviour
         }
     }
 }
-public enum MainMenuState {
-    Main,
-    Settings,
-    Custom,
-}

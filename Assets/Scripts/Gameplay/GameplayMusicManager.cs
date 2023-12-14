@@ -47,10 +47,3 @@ public class GameplayMusicManager : MonoBehaviour
         OnMusicSegmentEnd?.Invoke();
     }
 }
-
-public enum MusicLayers {
-    Bass,
-    Lead,
-    Percussion,
-    Alarm
-}

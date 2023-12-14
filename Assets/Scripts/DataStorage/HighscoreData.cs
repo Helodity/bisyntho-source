@@ -1,8 +1,7 @@
 using UnityEngine;
 
-public static class HighScoreManager
+public static class HighscoreData
 {
-    #region HighScore
     public static int GetHighScore(GameMode mode) {
         return PlayerPrefs.GetInt(GetHighscoreID(mode));
     }
@@ -19,6 +18,5 @@ public static class HighScoreManager
     static string GetHighscoreID(GameMode mode) {
         return $"highscore_{mode}";
     }
-    #endregion
 }
 
