@@ -5567,7 +5567,7 @@ MonoBehaviour:
   MusicManager: {fileID: 1498409696}
   Menu: {fileID: 1895292572}
   DropDelay: 0.8
-  Sensitivity: 3
+  BaseSensitivity: 3
   HeldFruit: {fileID: 0}
   InputPos: {x: 0, y: 0}
   Score: 0

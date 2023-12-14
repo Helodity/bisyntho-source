@@ -6,7 +6,6 @@ using static UnityEngine.InputSystem.InputAction;
 
 public class GameplayManager : MonoBehaviour
 {
-
     public delegate void FruitSizeDelegate(int size);
     public static event FruitSizeDelegate OnDiscoverSize;
 
@@ -14,7 +13,6 @@ public class GameplayManager : MonoBehaviour
     [SerializeField] Fruit CirclePrefab;
     [SerializeField] Fruit SquarePrefab;
     [SerializeField] Fruit TrianglePrefab;
-    int MaxDropSize;
 
     [Header("Map")]
     public float MapXMin;
@@ -38,7 +36,7 @@ public class GameplayManager : MonoBehaviour
     [SerializeField] float DropDelay;
 
     [Header("Gamepad")]
-    [SerializeField] float Sensitivity;
+    [SerializeField] float BaseSensitivity;
 
     public Fruit ToDrop { get; private set; }
     public Fruit HeldFruit;
@@ -313,7 +311,9 @@ public class GameplayManager : MonoBehaviour
     #region input
     public void OnInputMove(CallbackContext ctx) {
         Vector2 moveAmt = ctx.ReadValue<Vector2>();
-        moveAmt *= Sensitivity;
+        float sensitivity = BaseSensitivity * ControllerData.GetSensitivity();
+        Debug.Log(sensitivity);
+        moveAmt *= sensitivity;
         moveAmt *= Time.fixedDeltaTime;
 
         InputPos.y = SpawnY;

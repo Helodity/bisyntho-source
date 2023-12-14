@@ -19,6 +19,7 @@ public class SettingsMenuManager : MonoBehaviour
 
     public void OpenSettingsMenu() {
         Controller.SelectTab(SectionTabs);
+        ShowSectionTab(SettingsSections.Audio);
     }
 
     public void OnSectionTabPress(int idx) {

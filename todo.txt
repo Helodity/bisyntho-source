@@ -12,7 +12,6 @@ Detail
 Settings menu
     update slider navigation
         - navigate to buttons on top, selecting the button will select the slider allowing it to be edited. selecting the slider will select that button
-    Add Controller sensitivity slider
     
     Add tooltip?
 Pause menu
@@ -20,7 +19,6 @@ Pause menu
    
 Possible refactors
     Auto tick timers
-    Add to playerprefs getter
             
             
 ===== Trailer =========
