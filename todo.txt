@@ -1,6 +1,8 @@
 Fixes
     Hold not smooth
         how???
+    Clean up video settings (jesus this is messy)
+        deadass remove the apply button
 
 Detail
     Change position of sprite for triangle hold/next ui

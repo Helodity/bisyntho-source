@@ -1,10 +1,7 @@
-using System.Collections;
-using System.Collections.Generic;
 using UnityEngine;
 
 public class VolumeSettings : MonoBehaviour
 {
-
     [SerializeField] VolumeSlider MasterVolumeSlider;
     [SerializeField] VolumeSlider MusicVolumeSlider;
     [SerializeField] VolumeSlider SFXVolumeSlider;

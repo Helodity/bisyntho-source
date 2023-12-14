@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.Rendering.PostProcessing;
 
 public static class DataManager
 {
@@ -22,16 +23,6 @@ public static class DataManager
     #endregion
 }
 public static class DisplayData {
-    public static void SetScreenSize(Vector2Int size, bool fullscreen) {
-        PlayerPrefs.SetInt("game_res_x", size.x);
-        PlayerPrefs.SetInt("game_res_y", size.y);
-        PlayerPrefsWrapper.SetBool("game_fullscreen", fullscreen);
-        Screen.SetResolution(size.x, size.y, fullscreen);
-    }
-    public static void SetRefreshRate(int rate) {
-        PlayerPrefs.SetInt("game_refresh_rate", rate);
-        Application.targetFrameRate = rate;
-    }
     public static Vector2Int GetTargetResolution() {
         return new Vector2Int(
             PlayerPrefs.GetInt("game_res_x", Screen.width),
@@ -45,8 +36,18 @@ public static class DisplayData {
     public static bool GetFullscreen() {
         return PlayerPrefsWrapper.GetBool("game_fullscreen");
     }
+    public static void SetPostProcessEffect(PostProcessEffect effect, bool enabled) {
+        PlayerPrefsWrapper.SetBool($"pp_{effect}_enabled", enabled);
+    }
+    public static bool GetPostProcessEffect(PostProcessEffect effect) {
+        return PlayerPrefsWrapper.GetBool($"pp_{effect}_enabled");
+    }
 }
-
+public enum PostProcessEffect {
+    VHS,
+    Bloom,
+    LensDistortion
+}
 public enum GameMode {
     Regular,
     Large,

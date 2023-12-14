@@ -9,9 +9,6 @@ public class VolumeSlider : MonoBehaviour {
     [SerializeField] Sprite UnmutedSprite;
     [SerializeField] Sprite MutedSprite;
 
-    public delegate void VolumeChangeDelegate(VolumeSlider obj);
-    public static event VolumeChangeDelegate OnVolumeChange;
-
     public AudioVolumeSettings VolumeSettings;
 
     public void ToggleMute() {
@@ -28,7 +25,6 @@ public class VolumeSlider : MonoBehaviour {
 
     void OnChangeSettings() {
         VolumeSettings.UpdatePlayerPrefs();
-        OnVolumeChange?.Invoke(this);
     }
 
     public void Init(VolumeTypes type) {

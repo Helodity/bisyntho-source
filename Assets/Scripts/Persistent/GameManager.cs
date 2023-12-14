@@ -18,6 +18,7 @@ public class GameManager : PersistentSingleton<GameManager> {
     [SerializeField] int SmallFruitCutoff;
     [SerializeField] float MassPerSize;
 
+    #region GameSettings
     public void SetGameSettings(GameSettings newGameSettings) {
         CurrentGameSettings = newGameSettings;
     }
@@ -25,6 +26,9 @@ public class GameManager : PersistentSingleton<GameManager> {
         GameSettings settings = new GameSettings(newGameSettings);
         CurrentGameSettings = settings;
     }
+    #endregion
+
+    #region FruitData
     public FruitData GetMainMenuFruitData(int size) {
         Sprite sprite = FaceSprites[size % FaceSprites.Count];
         Color color = SizeColors[size % SizeColors.Count];
@@ -65,5 +69,20 @@ public class GameManager : PersistentSingleton<GameManager> {
         }
         return mass;
     }
+    #endregion
 
+    #region Resolution
+    public static void SetScreenSize(Vector2Int size, bool fullscreen) {
+        Screen.SetResolution(size.x, size.y, fullscreen);
+    }
+    public static void SetScreenSize(Vector2Int size) {
+        SetScreenSize(size, Screen.fullScreen);
+    }
+    public static void SetFullscreen(bool fullscreen) {
+        Screen.fullScreen = fullscreen;
+    }
+    public static void SetRefreshRate(int rate) {
+        Application.targetFrameRate = rate;
+    }
+    #endregion
 }
