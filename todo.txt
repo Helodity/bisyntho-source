@@ -11,11 +11,10 @@ Top priorities
         
     - Trading Cards
     
-3) SFX player improvement
-4) Better custom game menu
+3) Better custom game menu
     Difficulty preview?
     Tabs? 
-6) Code Cleanup
+4) Code Cleanup
     Timer Manager
     
 Fixes
@@ -25,7 +24,6 @@ Fixes
 Detail
     Change position of sprite for triangle hold/next ui
     Better custom gamemode names
-    Update SFX player for more effects at once
 
 Settings menu
     update slider navigation

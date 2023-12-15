@@ -1,52 +1,72 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SFXPlayer : PersistentSingleton<SFXPlayer>
 {
-    [SerializeField] AudioSource Source;
     [SerializeField] AudioClip ComboSFX;
     [SerializeField] AudioClip HoldSFX;
     [SerializeField] AudioClip DropSFX;
     [SerializeField] AudioClip ClickSFX;
 
-    private void Update() {
-        Source.volume = AudioData.GetTotalVolume(VolumeTypes.SFX);
+    List<AudioSource> SourceBank;
+
+    private void Start() {
+        SourceBank = new List<AudioSource>();
     }
 
+    private void Update() {
+        float volume = AudioData.GetTotalVolume(VolumeTypes.SFX);
+        for(int i = 0; i < SourceBank.Count; i++) {
+            SourceBank[i].volume = volume;
+        }
+    }
     public static void PlaySFX(SoundEffectTypes type, int data = 0) {
-
+        Instance.Play(type, data);
+    }
+    void Play(SoundEffectTypes type, int data = 0) {
+        AudioSource source = GetAvailableSource();
         switch(type) {
             case SoundEffectTypes.Combo:
-                Instance.PlayComboSFX(data);
+                PlayComboSFX(source, data);
                 break;
             case SoundEffectTypes.Hold:
-                Instance.PlayHoldSFX();
+                PlayHoldSFX(source);
                 break;
             case SoundEffectTypes.Drop:
-                Instance.PlayDropSFX();
+                PlayDropSFX(source);
                 break;
             case SoundEffectTypes.ButtonClick:
-                Instance.PlayButtonClickSFX();
+                PlayButtonClickSFX(source);
                 break;
         }
     }
-    void PlayComboSFX(int combo) {
-        Source.pitch = 0.5f + combo * 0.5f;
-        Source.clip = ComboSFX;
-        Source.Play();
+    AudioSource GetAvailableSource() {
+        for(int i = 0; i < SourceBank.Count; i++) {
+            if(!SourceBank[i].isPlaying)
+                return SourceBank[i];
+        }
+        AudioSource newSource = gameObject.AddComponent<AudioSource>();
+        SourceBank.Add(newSource);
+        return newSource;
     }
-    void PlayHoldSFX() {
-        Source.pitch = 1;
-        Source.clip = HoldSFX;
-        Source.Play();
+    void PlayComboSFX(AudioSource source, int combo) {
+        source.pitch = 0.5f + combo * 0.5f;
+        source.clip = ComboSFX;
+        source.Play();
     }
-    void PlayDropSFX() {
-        Source.pitch = 1;
-        Source.clip = DropSFX;
-        Source.Play();
+    void PlayHoldSFX(AudioSource source) {
+        source.pitch = 1;
+        source.clip = HoldSFX;
+        source.Play();
     }
-    void PlayButtonClickSFX() {
-        Source.pitch = 1;
-        Source.clip = ClickSFX;
-        Source.Play();
+    void PlayDropSFX(AudioSource source) {
+        source.pitch = 1;
+        source.clip = DropSFX;
+        source.Play();
+    }
+    void PlayButtonClickSFX(AudioSource source) {
+        source.pitch = 1;
+        source.clip = ClickSFX;
+        source.Play();
     }
 }
