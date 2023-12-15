@@ -41,7 +41,6 @@ public class GameplayManager : MonoBehaviour
     public Fruit ToDrop { get; private set; }
     public Fruit HeldFruit;
     public FruitData NextFruit;
-    public FruitData CurrentFruit;
     public static GameplayManager Instance;
     [SerializeField] Vector2 InputPos;
 
@@ -110,7 +109,7 @@ public class GameplayManager : MonoBehaviour
         DropTimer.Tick(Time.deltaTime);
         ComboTimer.Tick(Time.deltaTime);
 
-        Vector2 targetPos = GetDropPosition(CurrentFruit);
+        Vector2 targetPos = GetDropPosition(ToDrop.Data);
 
         ToDrop.transform.position = targetPos;
 
@@ -169,7 +168,6 @@ public class GameplayManager : MonoBehaviour
             HeldFruit.gameObject.SetActive(false);
             SpawnNextFruit();
             ToDrop.SetData(NextFruit);
-            CurrentFruit = NextFruit;
             NextFruit = GenerateFruit();
             return;
         }
@@ -226,8 +224,7 @@ public class GameplayManager : MonoBehaviour
 
         }
         ToDrop.SetData(NextFruit);
-        CurrentFruit = NextFruit;
-        OnDiscoverSize?.Invoke(CurrentFruit.Size);
+        OnDiscoverSize?.Invoke(NextFruit.Size);
     }
     public int FruitsOutsideBox() {
         return FruitsAboveLine(LoseY);
@@ -259,7 +256,7 @@ public class GameplayManager : MonoBehaviour
     }
 
     bool CanDrop(Vector2 mousePos) {
-        Vector2 targetPos = GetDropPosition(CurrentFruit);
+        Vector2 targetPos = GetDropPosition(ToDrop.Data);
         if(CurMenuState != PauseMenuState.Closed) return false;
         if(DropTimer.IsRunning) return false;
         if(Mathf.Abs(mousePos.x - targetPos.x) > DropBuffer) return false;
