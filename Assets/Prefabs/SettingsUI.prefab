@@ -281,7 +281,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &2417636896639843897
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1632,7 +1632,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 3221725874327688107}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 0779bd1c0bc163341b443838b9135c10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -1667,6 +1667,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  ExtraTints:
+  - {fileID: 8666385781381112844}
 --- !u!114 &5342711730700326787
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2190,7 +2192,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4198987403575405786}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 0779bd1c0bc163341b443838b9135c10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -2225,6 +2227,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  ExtraTints:
+  - {fileID: 541596043916003266}
 --- !u!114 &8824932947409758101
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2500,7 +2504,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 4371853463762359696}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 0779bd1c0bc163341b443838b9135c10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -2547,6 +2551,8 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 0
         m_CallState: 2
+  ExtraTints:
+  - {fileID: 6166096357287300245}
 --- !u!1 &4380899302906312632
 GameObject:
   m_ObjectHideFlags: 0
@@ -4479,7 +4485,7 @@ MonoBehaviour:
   m_GameObject: {fileID: 7635048306569379557}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Script: {fileID: 11500000, guid: 0779bd1c0bc163341b443838b9135c10, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
   m_Navigation:
@@ -4514,6 +4520,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls: []
+  ExtraTints:
+  - {fileID: 5928302092845413440}
 --- !u!114 &1503283793366438693
 MonoBehaviour:
   m_ObjectHideFlags: 0

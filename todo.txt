@@ -1,7 +1,6 @@
 Top priorities
-1) Trailer
-2) Buttons also color text
-3) Better Steam integration
+1) Trailer (Done except for game name)
+2) Better Steam integration
     - Achievements
         - Achieve a max shape (size 11) on each gamemode (one achievement per mode)
         - 5K points in any mode
@@ -27,7 +26,6 @@ Detail
     Change position of sprite for triangle hold/next ui
     Better custom gamemode names
     Update SFX player for more effects at once
-    Apply color to button text???
 
 Settings menu
     update slider navigation
