@@ -1159,7 +1159,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &255830291
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2794,7 +2794,6 @@ GameObject:
   - component: {fileID: 980026907}
   - component: {fileID: 980026905}
   - component: {fileID: 980026904}
-  - component: {fileID: 980026906}
   m_Layer: 5
   m_Name: Resume Button
   m_TagString: Untagged
@@ -2914,20 +2913,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &980026906
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 980026903}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e51bdd0e411e4747b40098b5bc8f5f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Amplitude: 0.02
-  Frequency: 1
 --- !u!222 &980026907
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -3074,7 +3059,6 @@ GameObject:
   - component: {fileID: 999473279}
   - component: {fileID: 999473278}
   - component: {fileID: 999473277}
-  - component: {fileID: 999473276}
   m_Layer: 5
   m_Name: RestartButton
   m_TagString: Untagged
@@ -3103,20 +3087,6 @@ RectTransform:
   m_AnchoredPosition: {x: 173, y: -379}
   m_SizeDelta: {x: 300, y: 120}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &999473276
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 999473274}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e51bdd0e411e4747b40098b5bc8f5f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Amplitude: 0.02
-  Frequency: 1
 --- !u!114 &999473277
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3775,6 +3745,7 @@ GameObject:
   - component: {fileID: 1203196395}
   - component: {fileID: 1203196397}
   - component: {fileID: 1203196396}
+  - component: {fileID: 1203196398}
   m_Layer: 5
   m_Name: You Lose
   m_TagString: Untagged
@@ -3899,6 +3870,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1203196394}
   m_CullTransparentMesh: 1
+--- !u!114 &1203196398
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1203196394}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e51bdd0e411e4747b40098b5bc8f5f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Amplitude: 0.02
+  Frequency: 1
 --- !u!1 &1214878549
 GameObject:
   m_ObjectHideFlags: 0
@@ -4997,7 +4982,6 @@ GameObject:
   - component: {fileID: 1444189755}
   - component: {fileID: 1444189753}
   - component: {fileID: 1444189752}
-  - component: {fileID: 1444189754}
   m_Layer: 5
   m_Name: Quit Button
   m_TagString: Untagged
@@ -5093,20 +5077,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1444189754
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1444189751}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e51bdd0e411e4747b40098b5bc8f5f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Amplitude: 0.02
-  Frequency: 1
 --- !u!222 &1444189755
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -6539,7 +6509,6 @@ GameObject:
   - component: {fileID: 1936270090}
   - component: {fileID: 1936270088}
   - component: {fileID: 1936270087}
-  - component: {fileID: 1936270089}
   m_Layer: 5
   m_Name: Options Button
   m_TagString: Untagged
@@ -6635,20 +6604,6 @@ MonoBehaviour:
   m_FillOrigin: 0
   m_UseSpriteMesh: 0
   m_PixelsPerUnitMultiplier: 1
---- !u!114 &1936270089
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1936270086}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e51bdd0e411e4747b40098b5bc8f5f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Amplitude: 0.02
-  Frequency: 1
 --- !u!222 &1936270090
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -6689,7 +6644,7 @@ GameObject:
   - component: {fileID: 2088351529}
   - component: {fileID: 2088351532}
   - component: {fileID: 2088351531}
-  - component: {fileID: 2088351530}
+  - component: {fileID: 2088351533}
   m_Layer: 5
   m_Name: Text (TMP)
   m_TagString: Untagged
@@ -6717,20 +6672,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 307.28}
   m_SizeDelta: {x: 600, y: 144.56}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &2088351530
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2088351528}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 2e51bdd0e411e4747b40098b5bc8f5f1, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  Amplitude: 0.02
-  Frequency: 1
 --- !u!114 &2088351531
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -6830,3 +6771,17 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2088351528}
   m_CullTransparentMesh: 1
+--- !u!114 &2088351533
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2088351528}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e51bdd0e411e4747b40098b5bc8f5f1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Amplitude: 0.02
+  Frequency: 1
