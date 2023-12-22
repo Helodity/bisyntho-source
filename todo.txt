@@ -36,29 +36,7 @@ Pause menu
    
 Possible refactors
     Auto tick timers
-            
-            
-===== Trailer =========
-Bass layer playing
-Zoom into the an orb, follow it falling into a pile of other orbs
-Zoom out to full screen as the rest of the layers fall in
-
-Simple concept: combine identical shapes
-
-Skill based gameplay
-- Multiply your score with combos
-- hold button
-- bounce physics 
-
-Text: Satisfying combos
-hit a big combo
-
-Text: Tons of gammodes
-Cut between shapes, unblockable, and hardcore
-
-Cut to title screen
-
-
+          
 
 ===== Post release ======
 
@@ -79,9 +57,5 @@ New modifiers
         Off
         Short (5 Minutes)
         Long (10 Minutes)
-        
-Steam integration
-    Achievements
-    Tradings Cards
         
 Better custom gamemode menu
