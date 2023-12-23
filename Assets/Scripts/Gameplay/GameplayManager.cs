@@ -309,7 +309,6 @@ public class GameplayManager : MonoBehaviour
     public void OnInputMove(CallbackContext ctx) {
         Vector2 moveAmt = ctx.ReadValue<Vector2>();
         float sensitivity = BaseSensitivity * ControllerData.GetSensitivity();
-        Debug.Log(sensitivity);
         moveAmt *= sensitivity;
         moveAmt *= Time.fixedDeltaTime;
 

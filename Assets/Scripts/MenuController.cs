@@ -74,7 +74,7 @@ public class MenuController : MonoBehaviour
         if(input.currentControlScheme == "Keyboard&Mouse") {
             EventSystem.current.SetSelectedGameObject(null);
         }
-        if(input.currentControlScheme == "Gamepad") {
+        if(input.currentControlScheme == "PS" || input.currentControlScheme == "XInput") {
             EventSystem.current.SetSelectedGameObject(LastInteractedSelectable);
         }
     }
