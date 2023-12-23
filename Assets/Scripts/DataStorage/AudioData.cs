@@ -1,5 +1,3 @@
-using UnityEngine;
-
 public static class AudioData
 {
     public static float GetTotalVolume(VolumeTypes type) {
@@ -14,17 +12,17 @@ public static class AudioData
     }
 
     public static float GetVolume(VolumeTypes volumeType) {
-        return PlayerPrefs.GetFloat(GetVolumeID(volumeType), 0.5f);
+        return SaveManager.GetFloat(GetVolumeID(volumeType), 0.5f);
     }
     public static void SetVolume(VolumeTypes volumeType, float value) {
-        PlayerPrefs.SetFloat(GetVolumeID(volumeType), value);
+        SaveManager.SetFloat(GetVolumeID(volumeType), value);
     }
 
     public static bool GetMuted(VolumeTypes volumeType) {
-        return PlayerPrefsWrapper.GetBool(GetMutedID(volumeType), false);
+        return SaveManager.GetBool(GetMutedID(volumeType), false);
     }
     public static void SetMuted(VolumeTypes volumeType, bool value) {
-        PlayerPrefsWrapper.SetBool(GetMutedID(volumeType), value);
+        SaveManager.SetBool(GetMutedID(volumeType), value);
     }
 
     static string GetVolumeID(VolumeTypes volumeType) {

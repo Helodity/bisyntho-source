@@ -4,7 +4,7 @@ public class ControllerSensitivitySlider : SettingsSlider
         return ControllerData.GetSensitivity();
     }
 
-    protected override void UpdatePlayerPrefs() {
+    protected override void UpdateSave() {
         ControllerData.SetSensitivity(Value);
     }
 }

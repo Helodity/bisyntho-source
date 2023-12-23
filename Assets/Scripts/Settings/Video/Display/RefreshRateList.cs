@@ -31,8 +31,8 @@ public class RefreshRateList : SettingsList<int>
         return startingIndex;
     }
 
-    protected override void UpdatePlayerPrefs() {
-        PlayerPrefs.SetInt("game_refresh_rate", Options[CurrentIndex]);
+    protected override void UpdateSave() {
+        SaveManager.SetInt("game_refresh_rate", Options[CurrentIndex]);
         Application.targetFrameRate = Options[CurrentIndex];
     }
 }

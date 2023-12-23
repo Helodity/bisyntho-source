@@ -1,4 +1,3 @@
-using UnityEngine;
 public class VolumeSlider : SettingsSlider {
 
     public VolumeTypes Type;
@@ -7,7 +6,7 @@ public class VolumeSlider : SettingsSlider {
         return AudioData.GetVolume(Type);
     }
 
-    protected override void UpdatePlayerPrefs() {
+    protected override void UpdateSave() {
         AudioData.SetVolume(Type, Value);
     }
 }

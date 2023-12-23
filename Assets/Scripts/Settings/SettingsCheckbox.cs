@@ -25,14 +25,14 @@ public abstract class SettingsCheckbox : MonoBehaviour
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
         CheckboxEnabled = !CheckboxEnabled;
         UpdateSprite();
-        UpdatePlayerPrefs();
+        UpdateSave();
         OnValueChanged?.Invoke(CheckboxEnabled);
     }
     public void SetState(bool state) {
         bool fireEv = state != CheckboxEnabled;
         CheckboxEnabled = state;
         UpdateSprite();
-        UpdatePlayerPrefs();
+        UpdateSave();
         if(fireEv)
             OnValueChanged?.Invoke(CheckboxEnabled);
     }
@@ -40,5 +40,5 @@ public abstract class SettingsCheckbox : MonoBehaviour
     void UpdateSprite() {
         CheckboxObject.sprite = CheckboxEnabled ? EnabledSprite : DisabledSprite;
     }
-    protected abstract void UpdatePlayerPrefs();
+    protected abstract void UpdateSave();
 }

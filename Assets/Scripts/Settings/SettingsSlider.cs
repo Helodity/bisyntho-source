@@ -12,10 +12,10 @@ public abstract class SettingsSlider : MonoBehaviour
     }
 
     protected abstract float GetStartingValue();
-    protected abstract void UpdatePlayerPrefs();
+    protected abstract void UpdateSave();
 
     public void UseSlider() {
         Value = SliderObject.value;
-        UpdatePlayerPrefs();
+        UpdateSave();
     }
 }

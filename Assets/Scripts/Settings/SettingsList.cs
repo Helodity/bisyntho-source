@@ -36,7 +36,7 @@ public abstract class SettingsList<T> : MonoBehaviour
         CurrentIndex = newId % Options.Count;
         OnValueChange?.Invoke();
         UpdateText();
-        UpdatePlayerPrefs();
+        UpdateSave();
     }
-    protected abstract void UpdatePlayerPrefs();
+    protected abstract void UpdateSave();
 }

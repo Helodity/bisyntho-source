@@ -32,9 +32,9 @@ public class ResolutionList : SettingsList<Vector2Int>
         return startingIndex;
     }
 
-    protected override void UpdatePlayerPrefs() {
-        PlayerPrefs.SetInt("game_res_x", Options[CurrentIndex].x);
-        PlayerPrefs.SetInt("game_res_y", Options[CurrentIndex].y);
+    protected override void UpdateSave() {
+        SaveManager.SetInt("game_res_x", Options[CurrentIndex].x);
+        SaveManager.SetInt("game_res_y", Options[CurrentIndex].y);
         Screen.SetResolution(Options[CurrentIndex].x, Options[CurrentIndex].y, Screen.fullScreen);
     }
 }

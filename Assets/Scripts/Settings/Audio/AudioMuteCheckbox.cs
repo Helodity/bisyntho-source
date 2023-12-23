@@ -8,7 +8,7 @@ public class AudioMuteCheckbox : SettingsCheckbox
         return AudioData.GetMuted(Type);
     }
 
-    protected override void UpdatePlayerPrefs() {
+    protected override void UpdateSave() {
         AudioData.SetMuted(Type, CheckboxEnabled);
     }
 }

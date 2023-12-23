@@ -1,9 +1,7 @@
-using UnityEngine;
-
 public static class HighscoreData
 {
     public static int GetHighScore(GameMode mode) {
-        return PlayerPrefs.GetInt(GetHighscoreID(mode));
+        return SaveManager.GetInt(GetHighscoreID(mode));
     }
     public static int GetHighScore() {
         return GetHighScore(GameManager.Instance.CurrentGameSettings.GameMode);
@@ -12,7 +10,7 @@ public static class HighscoreData
         if(score < GetHighScore(mode)) {
             return;
         }
-        PlayerPrefs.SetInt(GetHighscoreID(mode), score);
+        SaveManager.SetInt(GetHighscoreID(mode), score);
     }
 
     static string GetHighscoreID(GameMode mode) {
