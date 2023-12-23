@@ -84,7 +84,6 @@ public class GameplayManager : MonoBehaviour
     }
 
     private void Fruit_OnFruitMerge(Fruit m1) {
-
         int size = m1.GetSize();
         OnDiscoverSize?.Invoke(size);
         Combo++;
@@ -189,12 +188,16 @@ public class GameplayManager : MonoBehaviour
 
     void LoseGame() {
         HasLost = true;
+        SaveHighscore();
+        LoseOverlay.SetActive(true);
+        Menu.SelectTab(LoseOverlay);
+    }
+
+    void SaveHighscore() {
         if(Score > HighscoreData.GetHighScore()) {
             HighscoreData.SetHighscore(GameManager.Instance.CurrentGameSettings.GameMode, Score);
             SaveManager.Save();
         }
-        LoseOverlay.SetActive(true);
-        Menu.SelectTab(LoseOverlay);
     }
 
     void DropFruit() {
@@ -264,10 +267,12 @@ public class GameplayManager : MonoBehaviour
     }
 
     public void RestartButton() {
+        SaveHighscore();
         SceneManager.LoadScene("Gameplay");
     }
 
     public void QuitButton() {
+        SaveHighscore();
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
         FadeManager.Instance.FadeToScene("MainMenu");
     }

@@ -1,63 +1,34 @@
-Steam shit
-Achievements
-Avatars
+===== Post release ======
 
-
-
-Top priorities
-1) Game instructions
-2) Better Steam integration
-    - Achievements
-        - Achieve a max shape (size 11) on each gamemode (one achievement per mode)
-        - 5K points in any mode
-        - 10K points in any mode
-        - 100 Merges
-        - 1000 Merges
-        - 10k Merges
-        
-    - Trading Cards
-    
-4) Better custom game menu
-    Difficulty preview?
-    Tabs? 
-5) Code Cleanup
-    Timer Manager
-    
 Fixes
     Hold not smooth
         how???
-
-Detail
-    Change position of sprite for triangle hold/next ui
-    Better custom gamemode names
-
-Settings menu
-    update slider navigation
-        - navigate to buttons on top, selecting the button will select the slider allowing it to be edited. selecting the slider will select that button
-    
-    Add tooltip?
-Pause menu
-    Add tooltip?
-   
-Possible refactors
-    Auto tick timers
-          
-
-===== Post release ======
+    Hold/Next ui Face not centered on triangles
 
 More languages
+    Just start going down the list?
 
 Detail
-    Top three scores?
+    Custom Game Menu
+        Difficulty preview?
+        Tabs / Screens
+    Highscore
+        Store top 3?
+    
+    
+update slider navigation
+    - navigate to buttons on top, selecting the button will select the slider allowing it to be edited. selecting the slider will select that button
 
-New custom games
+Custom Modes
     - Sprint
         - Time limit: Short
         
     - Custom
-        Prolly post release update
         Free pick of modifiers
-        No highscore
+        save highscore of settings
+            get score id just by converting modifiers to ints
+            only save non default values? otherwise we might lose data between updates
+            would we run into a steam cloud issue?
         
 New modifiers
     Time Limit
@@ -65,4 +36,12 @@ New modifiers
         Short (5 Minutes)
         Long (10 Minutes)
         
+        
+        
 Better custom gamemode menu
+
+
+===== When available ========
+Trading cards
+Emoticons
+Avatars

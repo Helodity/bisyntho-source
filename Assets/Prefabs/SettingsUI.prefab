@@ -95,7 +95,7 @@ MonoBehaviour:
     m_SelectOnUp: {fileID: 6017398532998496460}
     m_SelectOnDown: {fileID: 8392868228534330388}
     m_SelectOnLeft: {fileID: 1155817538}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnRight: {fileID: 1707419147753336145}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
@@ -281,7 +281,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &2417636896639843897
 RectTransform:
   m_ObjectHideFlags: 0
@@ -622,7 +622,7 @@ GameObject:
   - component: {fileID: 8818580362496446383}
   - component: {fileID: 7605761109788006422}
   m_Layer: 5
-  m_Name: FullScreenButton
+  m_Name: BloomButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -701,9 +701,9 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 8392868228534330388}
+    m_SelectOnUp: {fileID: 1707419147753336145}
     m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnLeft: {fileID: 8392868228534330388}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
@@ -755,7 +755,7 @@ GameObject:
   - component: {fileID: 89563954079154091}
   - component: {fileID: 1707419147753336145}
   m_Layer: 5
-  m_Name: FullScreenButton
+  m_Name: VHSButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -834,9 +834,9 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 8392868228534330388}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnUp: {fileID: 6017398532998496460}
+    m_SelectOnDown: {fileID: 7605761109788006422}
+    m_SelectOnLeft: {fileID: 65023046}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
@@ -3129,7 +3129,7 @@ MonoBehaviour:
     m_SelectOnUp: {fileID: 65023046}
     m_SelectOnDown: {fileID: 8202765759926036106}
     m_SelectOnLeft: {fileID: 3327696165983692068}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnRight: {fileID: 7605761109788006422}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
@@ -3569,7 +3569,7 @@ GameObject:
   - component: {fileID: 7135129927976967932}
   - component: {fileID: 4339272339415510805}
   m_Layer: 5
-  m_Name: FullScreenButton
+  m_Name: LensDistortionButton
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3648,9 +3648,9 @@ MonoBehaviour:
   m_Navigation:
     m_Mode: 4
     m_WrapAround: 0
-    m_SelectOnUp: {fileID: 8392868228534330388}
+    m_SelectOnUp: {fileID: 7605761109788006422}
     m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnLeft: {fileID: 8202765759926036106}
     m_SelectOnRight: {fileID: 0}
   m_Transition: 1
   m_Colors:
@@ -3784,7 +3784,7 @@ MonoBehaviour:
     m_SelectOnUp: {fileID: 8392868228534330388}
     m_SelectOnDown: {fileID: 0}
     m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
+    m_SelectOnRight: {fileID: 4339272339415510805}
   m_Transition: 1
   m_Colors:
     m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
