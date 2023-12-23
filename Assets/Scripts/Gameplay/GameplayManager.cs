@@ -42,7 +42,8 @@ public class GameplayManager : MonoBehaviour
     public Fruit HeldFruit;
     public FruitData NextFruit;
     public static GameplayManager Instance;
-    [SerializeField] Vector2 InputPos;
+    Vector2 MoveAmt;
+    Vector2 InputPos;
 
     [Header("Game State")]
     public int Score;
@@ -56,7 +57,7 @@ public class GameplayManager : MonoBehaviour
     void Awake()
     {
         Fruit.OnFruitMerge += Fruit_OnFruitMerge;
-
+        AddInputEvents();
         Instance = this;
         LoseTimer = new Timer(3.2f, LoseGame);
         DropTimer = new Timer(DropDelay, null);
@@ -64,6 +65,31 @@ public class GameplayManager : MonoBehaviour
         LoseOverlay.SetActive(false);
     }
 
+    private void AddInputEvents() {
+        InputActionMap map = InputManager.Instance.CurrentInputSystem.actions.FindActionMap("Player");
+        map.FindAction("Move").performed += OnInputMove;
+        map.FindAction("Move").canceled += OnInputMove;
+        map.FindAction("Point").performed += OnInputPoint;
+        map.FindAction("Drop").performed += OnInputDrop;
+        map.FindAction("Hold").performed += OnInputHold;
+        map.FindAction("Pause").performed += OnInputPause;
+
+        if(map.FindAction("Move") == map.FindAction("Point")) {
+            Debug.LogError("mother fucker");
+        }
+
+    }
+    private void RemoveInputEvents() {
+        if(!InputManager.Instance.CurrentInputSystem)
+            return;
+        InputActionMap map = InputManager.Instance.CurrentInputSystem.actions.FindActionMap("Player");
+        map.FindAction("Move").performed -= OnInputMove;
+        map.FindAction("Move").canceled -= OnInputMove;
+        map.FindAction("Point").performed -= OnInputPoint;
+        map.FindAction("Drop").performed -= OnInputDrop;
+        map.FindAction("Hold").performed -= OnInputHold;
+        map.FindAction("Pause").performed -= OnInputPause;
+    }
     private void Start() {
         //Setup main menu
         Menu.RegisterTab(LoseOverlay);
@@ -81,6 +107,7 @@ public class GameplayManager : MonoBehaviour
 
     private void OnDisable() {
         Fruit.OnFruitMerge -= Fruit_OnFruitMerge;
+        RemoveInputEvents();
     }
 
     private void Fruit_OnFruitMerge(Fruit m1) {
@@ -108,6 +135,7 @@ public class GameplayManager : MonoBehaviour
         DropTimer.Tick(Time.deltaTime);
         ComboTimer.Tick(Time.deltaTime);
 
+        UpdateTargetPos();
         Vector2 targetPos = GetDropPosition(ToDrop.Data);
 
         ToDrop.transform.position = targetPos;
@@ -129,6 +157,12 @@ public class GameplayManager : MonoBehaviour
         } else {
             LoseTimer.StopTimer();
         }
+    }
+
+    private void UpdateTargetPos() {
+        InputPos.x = Mathf.Clamp(InputPos.x, MapXMin, MapXMax);
+        InputPos.y = SpawnY;
+        InputPos.x += MoveAmt.x * Time.deltaTime;
     }
 
     void UpdateDropPreview(Vector2 dropPos) {
@@ -258,11 +292,11 @@ public class GameplayManager : MonoBehaviour
         return amt;
     }
 
-    bool CanDrop(Vector2 mousePos) {
-        Vector2 targetPos = GetDropPosition(ToDrop.Data);
+    bool CanDrop(Vector2 targetPos) {
+        Vector2 dropPos = GetDropPosition(ToDrop.Data);
         if(CurMenuState != PauseMenuState.Closed) return false;
         if(DropTimer.IsRunning) return false;
-        if(Mathf.Abs(mousePos.x - targetPos.x) > DropBuffer) return false;
+        if(Mathf.Abs(targetPos.x - dropPos.x) > DropBuffer) return false;
         return true;
     }
 
@@ -282,15 +316,15 @@ public class GameplayManager : MonoBehaviour
         switch(CurMenuState) {
             case PauseMenuState.Pause:
                 CurMenuState = PauseMenuState.Options;
-                Menu.SelectTab(SettingsOverlay);
                 PauseOverlay.SetActive(false);
                 SettingsOverlay.SetActive(true);
+                Menu.SelectTab(SettingsOverlay);
                 break;
             case PauseMenuState.Options:
                 CurMenuState = PauseMenuState.Pause;
-                Menu.SelectTab(PauseOverlay);
                 PauseOverlay.SetActive(true);
                 SettingsOverlay.SetActive(false);
+                Menu.SelectTab(PauseOverlay);
                 break;
         }
     }
@@ -299,40 +333,31 @@ public class GameplayManager : MonoBehaviour
         switch(CurMenuState) {
             case PauseMenuState.Closed:
                 CurMenuState = PauseMenuState.Pause;
-                Menu.SelectTab(PauseOverlay);
                 PauseOverlay.SetActive(true);
+                Menu.SelectTab(PauseOverlay);
                 break;
             case PauseMenuState.Pause:
                 CurMenuState = PauseMenuState.Closed;
-                Menu.SelectTab(null);
                 PauseOverlay.SetActive(false);
+                Menu.SelectTab(null);
                 break;
         }
     }
 
     #region input
     public void OnInputMove(CallbackContext ctx) {
-        Vector2 moveAmt = ctx.ReadValue<Vector2>();
+        MoveAmt = ctx.ReadValue<Vector2>();
         float sensitivity = BaseSensitivity * ControllerData.GetSensitivity();
-        moveAmt *= sensitivity;
-        moveAmt *= Time.fixedDeltaTime;
-
-        InputPos.y = SpawnY;
-
-        InputPos.x += moveAmt.x;
-        InputPos.x = Mathf.Clamp(InputPos.x, MapXMin, MapXMax);
+        MoveAmt *= sensitivity;
     }
     public void OnInputPoint(CallbackContext ctx) {
+        MoveAmt = Vector2.zero;
         Vector2 value = ctx.ReadValue<Vector2>();
-        //When switching devices this sends a zero, its one pixel so just ignore it
         if(value == Vector2.zero)
             return;
         InputPos = Camera.main.ScreenToWorldPoint(value);
     }
     public void OnInputDrop(CallbackContext ctx) {
-        if(ctx.phase != InputActionPhase.Started)
-            return;
-
         if(CanDrop(InputPos)) {
             DropFruit();
             DropTimer.StartTimer();
@@ -341,14 +366,10 @@ public class GameplayManager : MonoBehaviour
     public void OnInputHold(CallbackContext ctx) {
         if(!GameManager.Instance.CurrentGameSettings.HoldEnabled)
             return;
-        if(ctx.phase != InputActionPhase.Started)
-            return;
         DropTimer.StartTimer(true);
         PressHold();
     }
     public void OnInputPause(CallbackContext ctx) {
-        if(ctx.phase != InputActionPhase.Started)
-            return;
         TogglePauseMenu();
     }
     #endregion

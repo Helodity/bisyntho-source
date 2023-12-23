@@ -11,17 +11,20 @@ public class MenuController : MonoBehaviour
 
     List<List<Selectable>> MenuSelectables;
     GameObject LastInteractedSelectable;
-    string CurrentControlScheme;
+    private void Awake() {
+        MenuTabs = new List<GameObject>();
+        MenuSelectables = new List<List<Selectable>>();
+        InputManager.Instance.CurrentInputSystem.onControlsChanged += OnControlsChanged;
+        SetControlScheme(InputManager.Instance.CurrentInputSystem.currentControlScheme);
+    }
     public void Update() {
         if(EventSystem.current.currentSelectedGameObject)
             LastInteractedSelectable = EventSystem.current.currentSelectedGameObject;
     }
 
-    private void Awake() {
-        MenuTabs = new List<GameObject>();
-        MenuSelectables = new List<List<Selectable>>();
+    private void OnDisable() {
+        InputManager.Instance.CurrentInputSystem.onControlsChanged -= OnControlsChanged;
     }
-
     public void RegisterTab(GameObject tab) {
         //Check if already registered
         if(MenuTabs.Contains(tab))
@@ -60,7 +63,7 @@ public class MenuController : MonoBehaviour
                 Selectable newSelected = MenuSelectables[i].FirstOrDefault();
                 if(newSelected) {
                     LastInteractedSelectable = newSelected.gameObject;
-                    if(CurrentControlScheme != "Keyboard&Mouse") {
+                    if(InputManager.Instance.CurrentInputSystem.currentControlScheme != "Keyboard&Mouse") {
                         EventSystem.current.SetSelectedGameObject(newSelected.gameObject);
                     } 
                 }
@@ -69,13 +72,16 @@ public class MenuController : MonoBehaviour
     }
 
     public void OnControlsChanged(PlayerInput input) {
-        CurrentControlScheme = input.currentControlScheme;
+        SetControlScheme(input.currentControlScheme);
+    }
 
-        if(input.currentControlScheme == "Keyboard&Mouse") {
+    void SetControlScheme(string controlScheme) {
+        if(controlScheme == "Keyboard&Mouse") {
             EventSystem.current.SetSelectedGameObject(null);
         }
-        if(input.currentControlScheme == "PS" || input.currentControlScheme == "XInput") {
+        if(controlScheme == "PS" || controlScheme == "XInput") {
             EventSystem.current.SetSelectedGameObject(LastInteractedSelectable);
         }
     }
+
 }

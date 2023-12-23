@@ -1,3 +1,7 @@
+Bug fixes
+    - Drop buffer not applying
+
+
 ===== Post release ======
 
 Fixes
@@ -14,7 +18,8 @@ Detail
         Tabs / Screens
     Highscore
         Store top 3?
-    
+    Menu transitions
+        like the
     
 update slider navigation
     - navigate to buttons on top, selecting the button will select the slider allowing it to be edited. selecting the slider will select that button
@@ -25,10 +30,11 @@ Custom Modes
         
     - Custom
         Free pick of modifiers
-        save highscore of settings
+        Save highscore based on settings
             get score id just by converting modifiers to ints
             only save non default values? otherwise we might lose data between updates
             would we run into a steam cloud issue?
+        User presets?
         
 New modifiers
     Time Limit
@@ -36,9 +42,13 @@ New modifiers
         Short (5 Minutes)
         Long (10 Minutes)
         
+    Map size?
+        This would fuck with the ui a good bit :/
         
-        
-Better custom gamemode menu
+        Alternative: Raising platform
+            Make matches to lower it
+    Barricades
+        Immovable objects inside the bin that shapes fall around
 
 
 ===== When available ========

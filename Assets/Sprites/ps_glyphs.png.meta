@@ -119,96 +119,12 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: ps_glyphs_x
-      rect:
-        serializedVersion: 2
-        x: 0
-        y: 657
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: cc66d434f24be7443b14c189bf298f01
-      internalID: -1508191121
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ps_glyphs_circle
-      rect:
-        serializedVersion: 2
-        x: 524
-        y: 657
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 9ad9b8c125db4664d982324ad81a90ba
-      internalID: 2129464899
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ps_glyphs_square
-      rect:
-        serializedVersion: 2
-        x: 1048
-        y: 657
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 51cfea4893c34234098fddabe61a3d8d
-      internalID: 94765142
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: ps_glyphs_triangle
-      rect:
-        serializedVersion: 2
-        x: 1572
-        y: 657
-        width: 512
-        height: 512
-      alignment: 0
-      pivot: {x: 0, y: 0}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: 58f446bb017602945a553f48ec6fcb25
-      internalID: 379722262
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
       name: ps_glyphs_r1
       rect:
         serializedVersion: 2
         x: 0
-        y: 387
-        width: 512
+        y: 255
+        width: 513
         height: 258
       alignment: 0
       pivot: {x: 0, y: 0}
@@ -217,8 +133,29 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f49b9aeec5f5e2c409821cfb53290684
-      internalID: 1568224978
+      spriteID: d03cfe155dd48e14e8e8102f0fd53902
+      internalID: -559155798
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ps_glyphs_x
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 523
+        width: 513
+        height: 513
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: e9b13a2dab636454f9a7ff6634298926
+      internalID: -953169356
       vertices: []
       indices: 
       edges: []
@@ -229,8 +166,8 @@ TextureImporter:
         serializedVersion: 2
         x: 522
         y: 0
-        width: 516
-        height: 645
+        width: 260
+        height: 513
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -238,8 +175,71 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 020dba79c3d86534083a43965a62e554
-      internalID: -1401807911
+      spriteID: 592ee7c76aae1d94fb41cd412e26ed0b
+      internalID: -1040631034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ps_glyphs_o
+      rect:
+        serializedVersion: 2
+        x: 523
+        y: 523
+        width: 514
+        height: 513
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 12b17bf91afce374f90142b4ad15f541
+      internalID: 29046013
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ps_glyphs_square
+      rect:
+        serializedVersion: 2
+        x: 1047
+        y: 523
+        width: 514
+        height: 513
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 4d86d6f0c0138d04f9d12d28d3eb1564
+      internalID: 333692918
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: ps_glyphs_tri
+      rect:
+        serializedVersion: 2
+        x: 1571
+        y: 523
+        width: 513
+        height: 513
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: 2dc453a19f4bf5444a2462eda2f7f940
+      internalID: -745264291
       vertices: []
       indices: 
       edges: []
@@ -255,13 +255,12 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     nameFileIdTable:
-      ps_glyphs_options: -1401807911
-      ps_glyphs_square: 94765142
-      ps_glyphs_r1: 1568224978
-      ps_glyphs_circle: 2129464899
-      ps_glyphs_triangle: 379722262
-      ps_glyphs_x: -1508191121
-      ps_glyphs_6: 1975365643
+      ps_glyphs_options: -1040631034
+      ps_glyphs_square: 333692918
+      ps_glyphs_o: 29046013
+      ps_glyphs_r1: -559155798
+      ps_glyphs_tri: -745264291
+      ps_glyphs_x: -953169356
   spritePackingTag: 
   pSDRemoveMatte: 0
   userData: 

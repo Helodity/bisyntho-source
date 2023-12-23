@@ -7,7 +7,6 @@ using UnityEngine;
 public class SaveManager : PersistentSingleton<SaveManager>
 {
     #region static
-    const string FILENAME = "/GameSave.sav";
     static bool HasLoadedFile = false;
     static GameSave CurSave;
 
@@ -72,10 +71,9 @@ public class SaveManager : PersistentSingleton<SaveManager>
     }
 
     public static void LoadGameSave() {
-        Debug.Log($"Loading from {Application.persistentDataPath + FILENAME}");
-        if(File.Exists(Application.persistentDataPath + FILENAME)) {
+        if(File.Exists(GetFilePath())) {
             BinaryFormatter bf = new BinaryFormatter();
-            FileStream stream = new FileStream(Application.persistentDataPath + FILENAME, FileMode.Open);
+            FileStream stream = new FileStream(GetFilePath(), FileMode.Open);
 
             CurSave = (GameSave)bf.Deserialize(stream);
             stream.Close();
@@ -89,10 +87,13 @@ public class SaveManager : PersistentSingleton<SaveManager>
         if(!HasLoadedFile)
             return;
         BinaryFormatter bf = new BinaryFormatter();
-        FileStream stream = new FileStream(Application.persistentDataPath + FILENAME, FileMode.Create);
+        FileStream stream = new FileStream(GetFilePath(), FileMode.Create);
 
         bf.Serialize(stream, CurSave);
         stream.Close();
+    }
+    static string GetFilePath() {
+        return Application.persistentDataPath + "/GameSave.sav";
     }
     #endregion
 

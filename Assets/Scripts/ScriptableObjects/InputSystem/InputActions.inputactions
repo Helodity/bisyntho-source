@@ -76,11 +76,22 @@
                 },
                 {
                     "name": "",
+                    "id": "bc0db74a-ac44-4ad0-84c2-3255b3bb0123",
+                    "path": "<Keyboard>/e",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Hold",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "48576d7a-44bb-42a2-800d-0eab5b302ad8",
                     "path": "<Keyboard>/escape",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": "Keyboard&Mouse",
                     "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -91,7 +102,7 @@
                     "path": "<Gamepad>/start",
                     "interactions": "",
                     "processors": "",
-                    "groups": "",
+                    "groups": "PS;XInput",
                     "action": "Pause",
                     "isComposite": false,
                     "isPartOfComposite": false
@@ -417,6 +428,17 @@
                 },
                 {
                     "name": "",
+                    "id": "7cc53701-11b8-442c-8871-289f6a8834dd",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "Keyboard&Mouse",
+                    "action": "Drop",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
                     "id": "f746fbe9-48cb-4117-aba1-5bec97606e25",
                     "path": "<Mouse>/position",
                     "interactions": "",
@@ -445,6 +467,17 @@
                     "processors": "",
                     "groups": "Touch",
                     "action": "Point",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "a7799980-ff89-4e44-bd9c-4e278c3ce4ec",
+                    "path": "<Gamepad>/dpad",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "XInput;PS",
+                    "action": "Move",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }
@@ -817,6 +850,17 @@
                     "interactions": "",
                     "processors": "",
                     "groups": "Keyboard&Mouse;XInput;Touch;Joystick;XR;PS",
+                    "action": "Submit",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "dbd0bb29-c6dc-4273-891f-5fa2cbfa3e35",
+                    "path": "<Keyboard>/space",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
                     "action": "Submit",
                     "isComposite": false,
                     "isPartOfComposite": false
