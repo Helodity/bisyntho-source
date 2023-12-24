@@ -66,23 +66,18 @@ public class GameplayManager : MonoBehaviour
     }
 
     private void AddInputEvents() {
-        InputActionMap map = InputManager.Instance.CurrentInputSystem.actions.FindActionMap("Player");
+        InputActionMap map = InputManager.CurrentInputSystem.actions.FindActionMap("Player");
         map.FindAction("Move").performed += OnInputMove;
         map.FindAction("Move").canceled += OnInputMove;
         map.FindAction("Point").performed += OnInputPoint;
         map.FindAction("Drop").performed += OnInputDrop;
         map.FindAction("Hold").performed += OnInputHold;
         map.FindAction("Pause").performed += OnInputPause;
-
-        if(map.FindAction("Move") == map.FindAction("Point")) {
-            Debug.LogError("mother fucker");
-        }
-
     }
     private void RemoveInputEvents() {
-        if(!InputManager.Instance.CurrentInputSystem)
+        if(!InputManager.CurrentInputSystem)
             return;
-        InputActionMap map = InputManager.Instance.CurrentInputSystem.actions.FindActionMap("Player");
+        InputActionMap map = InputManager.CurrentInputSystem.actions.FindActionMap("Player");
         map.FindAction("Move").performed -= OnInputMove;
         map.FindAction("Move").canceled -= OnInputMove;
         map.FindAction("Point").performed -= OnInputPoint;
@@ -212,8 +207,8 @@ public class GameplayManager : MonoBehaviour
         HeldFruit.gameObject.SetActive(false);
         ToDrop.gameObject.SetActive(true);
     }
-
-    Vector2 GetDropPosition(FruitData data) {
+    
+    public Vector2 GetDropPosition(FruitData data) {
         Vector2 targetPos = InputPos;
         targetPos.x = Mathf.Clamp(targetPos.x, MapXMin + (data.Scale / 2), MapXMax - (data.Scale / 2));
         targetPos.y = SpawnY;

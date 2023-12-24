@@ -256,7 +256,7 @@ RectTransform:
   m_GameObject: {fileID: 21374564}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.01722, y: 0.01722, z: 0.00926}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 888865294}
@@ -264,8 +264,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0.4, y: -0.2}
-  m_SizeDelta: {x: 40, y: 40}
+  m_AnchoredPosition: {x: 40, y: -40}
+  m_SizeDelta: {x: 60, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &21374566
 MonoBehaviour:
@@ -317,11 +317,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e42a075f555729d43b945904124edad1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PCGlyph: {fileID: 21300000, guid: bf2ca8d9f68a49c42a66c3166df21356, type: 3}
-  PSGlyph: {fileID: -953169356, guid: 49b6f184291ae7c49ae789413c827f70, type: 3}
-  XGlyph: {fileID: -1760889916, guid: 263f383b8b33df447926c2f822bf4374, type: 3}
+  KeyboardGlyph: {fileID: -1886726448, guid: 8f2e0c1e61c0aeb408028f293162b839, type: 3}
+  MouseGlyph: {fileID: 2016650940, guid: e7136092a1deb594aa7fd62db285e06d, type: 3}
+  DualshockGlyph: {fileID: -953169356, guid: 49b6f184291ae7c49ae789413c827f70, type: 3}
+  XInputGlyph: {fileID: -1760889916, guid: 263f383b8b33df447926c2f822bf4374, type: 3}
   Width: 1
-  TargetSize: 40
+  TargetSize: 60
 --- !u!1 &23885343
 GameObject:
   m_ObjectHideFlags: 0
@@ -3033,7 +3034,7 @@ RectTransform:
   m_GameObject: {fileID: 888865293}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 108, y: 108, z: 108}
+  m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 21374565}
@@ -3042,7 +3043,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 500}
   m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &888865295
@@ -4679,7 +4680,16 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
-    m_RemovedComponents: []
+    - target: {fileID: 8471053401964056407, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1283812333}
+    - target: {fileID: 8471053401964056407, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Toggle
+      objectReference: {fileID: 0}
+    m_RemovedComponents:
+    - {fileID: 3250753028878867458, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
     m_AddedGameObjects: []
   m_SourcePrefab: {fileID: 100100000, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
 --- !u!224 &1283812329 stripped
@@ -4692,6 +4702,40 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 8213905087142947938, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
   m_PrefabInstance: {fileID: 1283812328}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1283812331 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 1359849023871299341, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+  m_PrefabInstance: {fileID: 1283812328}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!1 &1283812332 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8436510252061568260, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+  m_PrefabInstance: {fileID: 1283812328}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1283812333
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1283812332}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 36aadbefad6d4514a91ff7eac9a22f00, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  EnabledSprite: {fileID: 288991184, guid: 92db2a233a8494846ad88473fae7fcbf, type: 3}
+  DisabledSprite: {fileID: -1037407939, guid: 92db2a233a8494846ad88473fae7fcbf, type: 3}
+  CheckboxObject: {fileID: 1283812331}
+  OnValueChanged:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &1302344945
 GameObject:
   m_ObjectHideFlags: 0
@@ -5519,7 +5563,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: -200, y: 80}
-  m_SizeDelta: {x: 50, y: 100}
+  m_SizeDelta: {x: 100, y: 100}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1454907794
 MonoBehaviour:
@@ -5533,9 +5577,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e42a075f555729d43b945904124edad1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PCGlyph: {fileID: 21300000, guid: bf2ca8d9f68a49c42a66c3166df21356, type: 3}
-  PSGlyph: {fileID: -1040631034, guid: 49b6f184291ae7c49ae789413c827f70, type: 3}
-  XGlyph: {fileID: 1102519876, guid: 263f383b8b33df447926c2f822bf4374, type: 3}
+  KeyboardGlyph: {fileID: 652339127, guid: 8f2e0c1e61c0aeb408028f293162b839, type: 3}
+  MouseGlyph: {fileID: 21300000, guid: bf2ca8d9f68a49c42a66c3166df21356, type: 3}
+  DualshockGlyph: {fileID: -1040631034, guid: 49b6f184291ae7c49ae789413c827f70, type: 3}
+  XInputGlyph: {fileID: 1102519876, guid: 263f383b8b33df447926c2f822bf4374, type: 3}
   Width: 0
   TargetSize: 100
 --- !u!114 &1454907795
@@ -5558,7 +5603,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -1040631034, guid: 49b6f184291ae7c49ae789413c827f70, type: 3}
+  m_Sprite: {fileID: 652339127, guid: 8f2e0c1e61c0aeb408028f293162b839, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6727,8 +6772,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 102.27661, y: 36.829453}
-  m_SizeDelta: {x: 70, y: 35}
+  m_AnchoredPosition: {x: 95, y: 30}
+  m_SizeDelta: {x: 40, y: 40}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &1749806912
 MonoBehaviour:
@@ -6750,7 +6795,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: -559155798, guid: 49b6f184291ae7c49ae789413c827f70, type: 3}
+  m_Sprite: {fileID: 1750763833, guid: 8f2e0c1e61c0aeb408028f293162b839, type: 3}
   m_Type: 0
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -6780,11 +6825,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: e42a075f555729d43b945904124edad1, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  PCGlyph: {fileID: 21300000, guid: bf2ca8d9f68a49c42a66c3166df21356, type: 3}
-  PSGlyph: {fileID: -559155798, guid: 49b6f184291ae7c49ae789413c827f70, type: 3}
-  XGlyph: {fileID: -1166114859, guid: 263f383b8b33df447926c2f822bf4374, type: 3}
-  Width: 1
-  TargetSize: 70
+  KeyboardGlyph: {fileID: 1750763833, guid: 8f2e0c1e61c0aeb408028f293162b839, type: 3}
+  MouseGlyph: {fileID: 464305586, guid: e7136092a1deb594aa7fd62db285e06d, type: 3}
+  DualshockGlyph: {fileID: -559155798, guid: 49b6f184291ae7c49ae789413c827f70, type: 3}
+  XInputGlyph: {fileID: -1166114859, guid: 263f383b8b33df447926c2f822bf4374, type: 3}
+  Width: 0
+  TargetSize: 40
 --- !u!1 &1895292571
 GameObject:
   m_ObjectHideFlags: 0

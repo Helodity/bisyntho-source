@@ -4,9 +4,10 @@ using UnityEngine.UI;
 
 public class GlyphPreview : MonoBehaviour
 {
-    [SerializeField] Sprite PCGlyph;
-    [SerializeField] Sprite PSGlyph;
-    [SerializeField] Sprite XGlyph;
+    [SerializeField] Sprite KeyboardGlyph;
+    [SerializeField] Sprite MouseGlyph;
+    [SerializeField] Sprite DualshockGlyph;
+    [SerializeField] Sprite XInputGlyph;
     [SerializeField] bool Width;
     [SerializeField] float TargetSize;
     Image GlyphImg;
@@ -17,29 +18,40 @@ public class GlyphPreview : MonoBehaviour
         GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, GlyphImg.sprite.bounds.extents.y * GetScaleFactor());
     }
     private void Start() {
-        InputManager.Instance.CurrentInputSystem.onControlsChanged += OnControlsChanged;
-        ShowGlyph(InputManager.Instance.CurrentInputSystem.currentControlScheme);
+        InputManager.CurrentInputSystem.onControlsChanged += OnControlsChanged;
+        ShowGlyph(InputManager.GetCurrentInputMode());
     }
+
+    private void Update() {
+        GlyphImg.enabled = ControllerData.GetGlyphsEnabled();
+    }
+
     private void OnDisable() {
-        InputManager.Instance.CurrentInputSystem.onControlsChanged -= OnControlsChanged;
+        InputManager.CurrentInputSystem.onControlsChanged -= OnControlsChanged;
     }
     public void OnControlsChanged(PlayerInput input) {
-        ShowGlyph(input.currentControlScheme);
+        ShowGlyph(InputManager.GetInputMode(input));
     }
     float GetScaleFactor() {
         return TargetSize / (Width ? GlyphImg.sprite.bounds.extents.x : GlyphImg.sprite.bounds.extents.y);
     }
-    void ShowGlyph(string controlSchemeName) {
+    void ShowGlyph(InputMode mode) {
         if(!GlyphImg)
             return;
-        if(controlSchemeName == "Keyboard&Mouse") {
-            GlyphImg.sprite = PCGlyph;
-        }
-        if(controlSchemeName == "PS") {
-            GlyphImg.sprite = PSGlyph;
-        }
-        if(controlSchemeName == "XInput") {
-            GlyphImg.sprite = XGlyph;
+
+        switch(mode) {
+            case InputMode.Keyboard:
+                GlyphImg.sprite = KeyboardGlyph;
+                break;
+            case InputMode.Mouse:
+                GlyphImg.sprite = MouseGlyph;
+                break;
+            case InputMode.DualShock:
+                GlyphImg.sprite = DualshockGlyph;
+                break;
+            case InputMode.XInput:
+                GlyphImg.sprite = XInputGlyph;
+                break;
         }
         GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, GlyphImg.sprite.bounds.extents.x * GetScaleFactor());
         GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, GlyphImg.sprite.bounds.extents.y * GetScaleFactor());

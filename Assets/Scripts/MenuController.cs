@@ -14,8 +14,8 @@ public class MenuController : MonoBehaviour
     private void Awake() {
         MenuTabs = new List<GameObject>();
         MenuSelectables = new List<List<Selectable>>();
-        InputManager.Instance.CurrentInputSystem.onControlsChanged += OnControlsChanged;
-        SetControlScheme(InputManager.Instance.CurrentInputSystem.currentControlScheme);
+        InputManager.CurrentInputSystem.onControlsChanged += OnControlsChanged;
+        SetControlScheme(InputManager.GetCurrentInputMode());
     }
     public void Update() {
         if(EventSystem.current.currentSelectedGameObject)
@@ -23,7 +23,7 @@ public class MenuController : MonoBehaviour
     }
 
     private void OnDisable() {
-        InputManager.Instance.CurrentInputSystem.onControlsChanged -= OnControlsChanged;
+        InputManager.CurrentInputSystem.onControlsChanged -= OnControlsChanged;
     }
     public void RegisterTab(GameObject tab) {
         //Check if already registered
@@ -63,7 +63,7 @@ public class MenuController : MonoBehaviour
                 Selectable newSelected = MenuSelectables[i].FirstOrDefault();
                 if(newSelected) {
                     LastInteractedSelectable = newSelected.gameObject;
-                    if(InputManager.Instance.CurrentInputSystem.currentControlScheme != "Keyboard&Mouse") {
+                    if(InputManager.Instance.IsGamepad()) {
                         EventSystem.current.SetSelectedGameObject(newSelected.gameObject);
                     } 
                 }
@@ -72,14 +72,13 @@ public class MenuController : MonoBehaviour
     }
 
     public void OnControlsChanged(PlayerInput input) {
-        SetControlScheme(input.currentControlScheme);
+        SetControlScheme(InputManager.GetInputMode(input));
     }
 
-    void SetControlScheme(string controlScheme) {
-        if(controlScheme == "Keyboard&Mouse") {
+    void SetControlScheme(InputMode scheme) {
+        if(scheme == InputMode.Mouse) {
             EventSystem.current.SetSelectedGameObject(null);
-        }
-        if(controlScheme == "PS" || controlScheme == "XInput") {
+        } else {
             EventSystem.current.SetSelectedGameObject(LastInteractedSelectable);
         }
     }

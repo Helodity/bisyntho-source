@@ -3,6 +3,6 @@ using UnityEngine;
 public class DropFollower : MonoBehaviour
 {
     private void Update() {
-        transform.position = GameplayManager.Instance.ToDrop.transform.position;
+        transform.position = GameplayManager.Instance.GetDropPosition(GameplayManager.Instance.NextFruit);
     }
 }
