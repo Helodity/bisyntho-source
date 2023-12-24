@@ -9,14 +9,12 @@ public class GlyphPreview : MonoBehaviour
     [SerializeField] Sprite XGlyph;
     [SerializeField] bool Width;
     [SerializeField] float TargetSize;
-    float ScaleFactor;
     Image GlyphImg;
 
     private void Awake() {
         GlyphImg = GetComponent<Image>();
-        ScaleFactor = TargetSize / (Width ? GlyphImg.sprite.bounds.extents.x : GlyphImg.sprite.bounds.extents.y);
-        GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, GlyphImg.sprite.bounds.extents.x * ScaleFactor);
-        GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, GlyphImg.sprite.bounds.extents.y * ScaleFactor);
+        GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, GlyphImg.sprite.bounds.extents.x * GetScaleFactor());
+        GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, GlyphImg.sprite.bounds.extents.y * GetScaleFactor());
     }
     private void Start() {
         InputManager.Instance.CurrentInputSystem.onControlsChanged += OnControlsChanged;
@@ -28,7 +26,9 @@ public class GlyphPreview : MonoBehaviour
     public void OnControlsChanged(PlayerInput input) {
         ShowGlyph(input.currentControlScheme);
     }
-
+    float GetScaleFactor() {
+        return TargetSize / (Width ? GlyphImg.sprite.bounds.extents.x : GlyphImg.sprite.bounds.extents.y);
+    }
     void ShowGlyph(string controlSchemeName) {
         if(!GlyphImg)
             return;
@@ -41,8 +41,8 @@ public class GlyphPreview : MonoBehaviour
         if(controlSchemeName == "XInput") {
             GlyphImg.sprite = XGlyph;
         }
-        GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, GlyphImg.sprite.bounds.extents.x * ScaleFactor);
-        GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, GlyphImg.sprite.bounds.extents.y * ScaleFactor);
+        GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, GlyphImg.sprite.bounds.extents.x * GetScaleFactor());
+        GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, GlyphImg.sprite.bounds.extents.y * GetScaleFactor());
     }
 
 }
