@@ -7,5 +7,6 @@ public enum GameMode {
     Bouncy,
     Heavy,
     Autodrop,
-    Classic
+    Classic,
+    Unmergable
 }

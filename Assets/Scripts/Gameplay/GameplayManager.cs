@@ -244,7 +244,8 @@ public class GameplayManager : MonoBehaviour
 
         //Create the new next fruit
         NextFruit = GenerateFruit();
-        OnDiscoverSize?.Invoke(NextFruit.Size);
+        if(GameManager.Instance.CurrentGameSettings.NextPreviewEnabled)
+            OnDiscoverSize?.Invoke(NextFruit.Size);
     }
 
     void SpawnNextFruit() {

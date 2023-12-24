@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b30471b42b97ec64c878598ec72f8c64, type: 3}
   m_Name: Unmergable
   m_EditorClassIdentifier: 
-  Gamemode: 0
+  Gamemode: 9
   DropSizeModifier: 0
   HoldEnabledModifier: 0
   NextEnabledModifier: 0
