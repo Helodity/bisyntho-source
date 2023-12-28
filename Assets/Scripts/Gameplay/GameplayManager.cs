@@ -21,7 +21,7 @@ public class GameplayManager : MonoBehaviour
     public float MediumFillLineY;
     public float HighFillLineY;
     public float LoseY;
-    public float DropBuffer;
+    public List<NoDropZone> NoDropAreas;
 
     [Header("Menus")]
     [SerializeField] GameObject LoseOverlay;
@@ -53,7 +53,7 @@ public class GameplayManager : MonoBehaviour
     public Timer DropTimer;
     public Timer ComboTimer;
     bool HasLost = false;
-    PauseMenuState CurMenuState = PauseMenuState.Closed;
+    public PauseMenuState CurMenuState = PauseMenuState.Closed;
     void Awake()
     {
         Fruit.OnFruitMerge += Fruit_OnFruitMerge;
@@ -140,7 +140,6 @@ public class GameplayManager : MonoBehaviour
         //Score check so the player can wait before dropping the first piece
         if(GameManager.Instance.CurrentGameSettings.AutoDrop && !DropTimer.IsRunning && Score > 0) {
             DropFruit();
-            DropTimer.StartTimer();
         }
 
         if(FruitsOutsideBox() > 0) {
@@ -155,6 +154,8 @@ public class GameplayManager : MonoBehaviour
     }
 
     private void UpdateTargetPos() {
+        if(InputManager.GetCurrentInputMode() == InputMode.Mouse)
+            return;
         InputPos.x = Mathf.Clamp(InputPos.x, MapXMin, MapXMax);
         InputPos.y = SpawnY;
         InputPos.x += MoveAmt.x * Time.deltaTime;
@@ -230,6 +231,7 @@ public class GameplayManager : MonoBehaviour
     }
 
     void DropFruit() {
+        DropTimer.StartTimer();
         SFXPlayer.PlaySFX(SoundEffectTypes.Drop);
         ToDrop.Drop();
         Score++;
@@ -289,10 +291,13 @@ public class GameplayManager : MonoBehaviour
     }
 
     bool CanDrop(Vector2 targetPos) {
-        Vector2 dropPos = GetDropPosition(ToDrop.Data);
         if(CurMenuState != PauseMenuState.Closed) return false;
         if(DropTimer.IsRunning) return false;
-        if(Mathf.Abs(targetPos.x - dropPos.x) > DropBuffer) return false;
+        for(int i = 0; i < NoDropAreas.Count; i++) {
+            if(NoDropAreas[i].PointInRange(targetPos)) {
+                return false;
+            }
+        }
         return true;
     }
 
@@ -356,7 +361,6 @@ public class GameplayManager : MonoBehaviour
     public void OnInputDrop(CallbackContext ctx) {
         if(CanDrop(InputPos)) {
             DropFruit();
-            DropTimer.StartTimer();
         }
     }
     public void OnInputHold(CallbackContext ctx) {

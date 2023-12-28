@@ -1,4 +1,4 @@
-enum PauseMenuState {
+public enum PauseMenuState {
     //Not visible
     Closed,
     //Resume, options, quit

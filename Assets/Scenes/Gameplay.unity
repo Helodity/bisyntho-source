@@ -2748,6 +2748,7 @@ GameObject:
   - component: {fileID: 864165042}
   - component: {fileID: 864165041}
   - component: {fileID: 864165040}
+  - component: {fileID: 864165043}
   m_Layer: 5
   m_Name: Pause Button
   m_TagString: Untagged
@@ -2873,6 +2874,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 864165038}
   m_CullTransparentMesh: 1
+--- !u!114 &864165043
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 864165038}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cfbec76e154844242a9b7a2afe0d0b51, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  TopLeft: {x: 1.8, y: 0.8}
+  BottomRight: {x: -1.8, y: -0.8}
 --- !u!1 &865028276
 GameObject:
   m_ObjectHideFlags: 0
@@ -6325,7 +6340,8 @@ MonoBehaviour:
   MediumFillLineY: -0.5
   HighFillLineY: 2
   LoseY: 3.8
-  DropBuffer: 1
+  NoDropAreas:
+  - {fileID: 864165043}
   LoseOverlay: {fileID: 1928033599}
   PauseOverlay: {fileID: 255830290}
   SettingsOverlay: {fileID: 1283812330}
@@ -6339,6 +6355,7 @@ MonoBehaviour:
   Score: 0
   FruitsSpawned: 0
   Combo: 0
+  CurMenuState: 0
 --- !u!4 &1571857518
 Transform:
   m_ObjectHideFlags: 0
