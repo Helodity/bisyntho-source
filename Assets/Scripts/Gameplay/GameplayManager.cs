@@ -24,9 +24,9 @@ public class GameplayManager : MonoBehaviour
     public List<NoDropZone> NoDropAreas;
 
     [Header("Menus")]
-    [SerializeField] GameObject LoseOverlay;
-    [SerializeField] GameObject PauseOverlay;
-    [SerializeField] GameObject SettingsOverlay;
+    [SerializeField] MenuTab LoseOverlay;
+    [SerializeField] MenuTab PauseOverlay;
+    [SerializeField] MenuTab SettingsOverlay;
 
     [Header("Objects")]
     [SerializeField] LineRenderer DropPreview;
@@ -191,6 +191,10 @@ public class GameplayManager : MonoBehaviour
     }
 
     void PressHold() {
+        if(CurMenuState != PauseMenuState.Closed) return;
+
+        DropTimer.StartTimer(true);
+
         SFXPlayer.PlaySFX(SoundEffectTypes.Hold);
         if(HeldFruit == null) {
             HeldFruit = ToDrop;
@@ -366,7 +370,6 @@ public class GameplayManager : MonoBehaviour
     public void OnInputHold(CallbackContext ctx) {
         if(!GameManager.Instance.CurrentGameSettings.HoldEnabled)
             return;
-        DropTimer.StartTimer(true);
         PressHold();
     }
     public void OnInputPause(CallbackContext ctx) {

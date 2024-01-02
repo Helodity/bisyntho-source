@@ -1302,6 +1302,7 @@ GameObject:
   - component: {fileID: 255830291}
   - component: {fileID: 255830293}
   - component: {fileID: 255830292}
+  - component: {fileID: 255830294}
   m_Layer: 5
   m_Name: PauseUI
   m_TagString: Untagged
@@ -1372,6 +1373,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 255830290}
   m_CullTransparentMesh: 1
+--- !u!114 &255830294
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 255830290}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f96ced9af580b0418d4c629db710f69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Selectables: []
+  BackButton: {fileID: 980026904}
 --- !u!1 &280488055
 GameObject:
   m_ObjectHideFlags: 0
@@ -4712,11 +4727,17 @@ RectTransform:
   m_CorrespondingSourceObject: {fileID: 8213905087142947937, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
   m_PrefabInstance: {fileID: 1283812328}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1283812330 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8213905087142947938, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+--- !u!114 &1283812330 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6378212113619199381, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
   m_PrefabInstance: {fileID: 1283812328}
   m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f96ced9af580b0418d4c629db710f69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!114 &1283812331 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 1359849023871299341, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
@@ -6342,8 +6363,8 @@ MonoBehaviour:
   LoseY: 3.8
   NoDropAreas:
   - {fileID: 864165043}
-  LoseOverlay: {fileID: 1928033599}
-  PauseOverlay: {fileID: 255830290}
+  LoseOverlay: {fileID: 1928033603}
+  PauseOverlay: {fileID: 255830294}
   SettingsOverlay: {fileID: 1283812330}
   DropPreview: {fileID: 1571857519}
   ComboPrefab: {fileID: 4068850362575101096, guid: 28766b44f4a2bf146b2059ef20893cbd, type: 3}
@@ -6903,6 +6924,7 @@ GameObject:
   - component: {fileID: 1928033600}
   - component: {fileID: 1928033602}
   - component: {fileID: 1928033601}
+  - component: {fileID: 1928033603}
   m_Layer: 5
   m_Name: LoseUI
   m_TagString: Untagged
@@ -6973,6 +6995,20 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1928033599}
   m_CullTransparentMesh: 1
+--- !u!114 &1928033603
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1928033599}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6f96ced9af580b0418d4c629db710f69, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  Selectables: []
+  BackButton: {fileID: 0}
 --- !u!1 &1936270086
 GameObject:
   m_ObjectHideFlags: 0

@@ -35,12 +35,18 @@ public class SteamManager : PersistentSingleton<SteamManager> {
             Debug.LogError("[Steamworks.NET] SteamAPI_Init() failed. Refer to Valve's documentation or the comment above this line for more information.", this);
             return;
         }
+
+        SteamInput.Init(false);
     }
 
     private void Start() {
         if(!Initialized)
             return;
         Fruit.OnFruitMerge += OnFruitMerge;
+    }
+
+    private void Update() {
+        if(!Initialized) return;
     }
 
     private void OnFruitMerge(Fruit m1) {

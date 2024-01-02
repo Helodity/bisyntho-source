@@ -4,9 +4,9 @@ using UnityEngine.Rendering.PostProcessing;
 
 public class MainMenuManager : MonoBehaviour
 {
-    [SerializeField] GameObject SettingsOverlay;
-    [SerializeField] GameObject BaseOverlay;
-    [SerializeField] GameObject CustomGameOverlay;
+    [SerializeField] MenuTab SettingsOverlay;
+    [SerializeField] MenuTab BaseOverlay;
+    [SerializeField] MenuTab CustomGameOverlay;
     [SerializeField] TMP_Text ToolTip;
     [SerializeField] MenuController Menu;
 

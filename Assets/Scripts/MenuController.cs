@@ -7,60 +7,54 @@ using UnityEngine.UI;
 
 public class MenuController : MonoBehaviour
 {
-    List<GameObject> MenuTabs;
-
-    List<List<Selectable>> MenuSelectables;
+    List<MenuTab> MenuTabs;
+    MenuTab SelectedTab;
     GameObject LastInteractedSelectable;
+
     private void Awake() {
-        MenuTabs = new List<GameObject>();
-        MenuSelectables = new List<List<Selectable>>();
-        InputManager.CurrentInputSystem.onControlsChanged += OnControlsChanged;
+        MenuTabs = new List<MenuTab>();
         SetControlScheme(InputManager.GetCurrentInputMode());
     }
     public void Update() {
         if(EventSystem.current.currentSelectedGameObject)
             LastInteractedSelectable = EventSystem.current.currentSelectedGameObject;
-    }
 
+        for(int i = 0; i < MenuTabs.Count; i++) {
+            for(int j = 0; j < MenuTabs[i].Selectables.Count; j++) {
+                if(MenuTabs[i].Selectables[j].gameObject == LastInteractedSelectable)
+                    SelectedTab = MenuTabs[i];
+            }
+        }
+    }
+    private void OnEnable() {
+        InputManager.CurrentInputSystem.onControlsChanged += OnControlsChanged;
+        EnableInput();
+    }
     private void OnDisable() {
         InputManager.CurrentInputSystem.onControlsChanged -= OnControlsChanged;
+        DisableInput();
     }
-    public void RegisterTab(GameObject tab) {
-        //Check if already registered
+    public void RegisterTab(MenuTab tab) {
         if(MenuTabs.Contains(tab))
             return;
-
-        List<GameObject> toSearch = new List<GameObject> { tab };
-        List<Selectable> foundSelectables = new List<Selectable>();
-        while(toSearch.Count > 0) {
-            GameObject curSearch = toSearch.First();
-            for(int i = 0; i < curSearch.transform.childCount; i++) {
-                toSearch.Add(curSearch.transform.GetChild(i).gameObject);
-            }
-            Selectable curSelectable = curSearch.GetComponent<Selectable>();
-            if(curSelectable)
-                foundSelectables.Add(curSelectable);
-            toSearch.RemoveAt(0);
-        }
-        MenuSelectables.Add(foundSelectables);
         MenuTabs.Add(tab);
     }
 
-    public void RegisterTabs(List<GameObject> tabs) {
+    public void RegisterTabs(List<MenuTab> tabs) {
         for(int i = 0; i < tabs.Count; i++) {
             RegisterTab(tabs[i]);
         }
     }
 
-    public void SelectTab(GameObject tab) {
+    public void SelectTab(MenuTab tab) {
         for(int i = 0; i < MenuTabs.Count; i++) {
             bool enabled = false;
             if(MenuTabs[i] == tab) { 
                 enabled = true;
+                SelectedTab = tab;
             }
-            MenuSelectables[i].ForEach((Selectable s) => { s.interactable = enabled; });
             if(enabled) {
-                Selectable newSelected = MenuSelectables[i].FirstOrDefault();
+                Selectable newSelected = MenuTabs[i].Selectables.FirstOrDefault();
                 if(newSelected) {
                     LastInteractedSelectable = newSelected.gameObject;
                     if(InputManager.Instance.IsGamepad()) {
@@ -68,6 +62,36 @@ public class MenuController : MonoBehaviour
                     } 
                 }
             }
+        }
+    }
+    void EnableInput() {
+        if(!InputManager.CurrentInputSystem)
+            return;
+        InputActionMap map = InputManager.CurrentInputSystem.actions.FindActionMap("UI");
+        map.FindAction("Cancel").performed += OnInputCancel;
+    }
+
+    void DisableInput() {
+        if(!InputManager.CurrentInputSystem)
+            return;
+        InputActionMap map = InputManager.CurrentInputSystem.actions.FindActionMap("UI");
+        map.FindAction("Cancel").performed -= OnInputCancel;
+    }
+
+    private void OnInputCancel(InputAction.CallbackContext context) {
+        if(!SelectedTab || !SelectedTab.BackButton) {
+            return;
+        }
+        Button BackBtn = SelectedTab.BackButton;
+
+        if(LastInteractedSelectable == BackBtn.gameObject) {
+            BackBtn.OnSubmit(new BaseEventData(EventSystem.current));
+            return;
+        }
+
+        LastInteractedSelectable = BackBtn.gameObject;
+        if(InputManager.Instance.IsGamepad()) {
+            EventSystem.current.SetSelectedGameObject(BackBtn.gameObject);
         }
     }
 

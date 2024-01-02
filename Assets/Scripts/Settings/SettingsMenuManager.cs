@@ -2,10 +2,10 @@ using UnityEngine;
 
 public class SettingsMenuManager : MonoBehaviour
 {
-    [SerializeField] GameObject SectionTabs;
-    [SerializeField] GameObject AudioTab;
-    [SerializeField] GameObject VideoTab;
-    [SerializeField] GameObject ControllerTab;
+    [SerializeField] MenuTab SectionTabs;
+    [SerializeField] MenuTab AudioTab;
+    [SerializeField] MenuTab VideoTab;
+    [SerializeField] MenuTab ControllerTab;
     [SerializeField] MenuController Controller;
 
     // Start is called before the first frame update
