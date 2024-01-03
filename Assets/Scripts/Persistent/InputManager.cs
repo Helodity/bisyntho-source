@@ -26,7 +26,7 @@ public class InputManager : PersistentSingleton<InputManager>
             case "Mouse":
                 return InputMode.Mouse;
             default:
-                return InputMode.Mouse;
+                return InputMode.XInput;
         }
     }
 

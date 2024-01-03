@@ -472,7 +472,7 @@ Transform:
   - {fileID: 1214878550}
   - {fileID: 804028038}
   m_Father: {fileID: 0}
-  m_RootOrder: 3
+  m_RootOrder: 4
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &110302968
 GameObject:
@@ -1309,7 +1309,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &255830291
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1323,8 +1323,8 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 2088351529}
-  - {fileID: 980026908}
   - {fileID: 1936270091}
+  - {fileID: 980026908}
   - {fileID: 1444189756}
   - {fileID: 999473275}
   m_Father: {fileID: 988663071}
@@ -2839,12 +2839,12 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1571857517}
         m_TargetAssemblyTypeName: GameplayManager, Assembly-CSharp
-        m_MethodName: TogglePauseMenu
-        m_Mode: 1
+        m_MethodName: SetMenuStateButton
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 1
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0
@@ -3306,32 +3306,8 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1571857517}
         m_TargetAssemblyTypeName: GameplayManager, Assembly-CSharp
-        m_MethodName: TogglePauseMenu
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: ResolutionSettings, Assembly-CSharp
-        m_MethodName: UndoChanges
-        m_Mode: 1
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: RefreshRateSettings, Assembly-CSharp
-        m_MethodName: UndoChanges
-        m_Mode: 1
+        m_MethodName: SetMenuStateButton
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
@@ -3499,7 +3475,7 @@ RectTransform:
   - {fileID: 1283812329}
   - {fileID: 255830291}
   m_Father: {fileID: 0}
-  m_RootOrder: 5
+  m_RootOrder: 6
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 0, y: 0}
@@ -4516,7 +4492,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 579434852171067873, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
-      value: 1
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 579434852171067873, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
@@ -4528,11 +4504,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 579434852171067873, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
-      value: ToggleSettingsMenu
+      value: SetMenuStateButton
       objectReference: {fileID: 0}
     - target: {fileID: 579434852171067873, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
       value: GameplayManager, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 579434852171067873, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_IntArgument
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 579434852171067873, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
@@ -4540,7 +4520,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8213905085706163501, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0.476
       objectReference: {fileID: 0}
     - target: {fileID: 8213905085706163501, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.y
@@ -4548,11 +4528,11 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8213905085706163501, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 1
+      value: 0.476
       objectReference: {fileID: 0}
     - target: {fileID: 8213905085859963505, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0.492
       objectReference: {fileID: 0}
     - target: {fileID: 8213905085859963505, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.y
@@ -4560,7 +4540,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8213905086688939012, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0.476
       objectReference: {fileID: 0}
     - target: {fileID: 8213905086688939012, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.y
@@ -4680,7 +4660,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8213905087305843215, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.x
-      value: 1
+      value: 0.492
       objectReference: {fileID: 0}
     - target: {fileID: 8213905087305843215, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMax.y
@@ -4688,7 +4668,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8213905087305843215, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_AnchorMin.x
-      value: 1
+      value: 0.492
       objectReference: {fileID: 0}
     - target: {fileID: 8213905087334318440, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
@@ -5736,7 +5716,7 @@ Transform:
   - {fileID: 1145585209}
   - {fileID: 1390564252}
   m_Father: {fileID: 0}
-  m_RootOrder: 4
+  m_RootOrder: 5
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!82 &1498409695
 AudioSource:
@@ -6390,7 +6370,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 2
+  m_RootOrder: 3
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!120 &1571857519
 LineRenderer:
@@ -6911,7 +6891,7 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 0}
-  m_RootOrder: 6
+  m_RootOrder: 2
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1928033599
 GameObject:
@@ -7074,12 +7054,12 @@ MonoBehaviour:
       m_Calls:
       - m_Target: {fileID: 1571857517}
         m_TargetAssemblyTypeName: GameplayManager, Assembly-CSharp
-        m_MethodName: ToggleSettingsMenu
-        m_Mode: 1
+        m_MethodName: SetMenuStateButton
+        m_Mode: 3
         m_Arguments:
           m_ObjectArgument: {fileID: 0}
           m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
-          m_IntArgument: 0
+          m_IntArgument: 2
           m_FloatArgument: 0
           m_StringArgument: 
           m_BoolArgument: 0

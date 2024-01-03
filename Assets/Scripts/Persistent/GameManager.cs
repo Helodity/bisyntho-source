@@ -40,8 +40,7 @@ public class GameManager : PersistentSingleton<GameManager> {
         float mass = GetFruitMass(size);
         return new FruitData(size, scale, mass, sprite, color, shape);
     }
-    public FruitData GetUnmergableFruit(FruitShape shape = FruitShape.Circle) {
-        int size = 0;
+    public FruitData GetUnmergableFruit(int size, FruitShape shape = FruitShape.Circle) {
         Sprite sprite = CurrentSkinPack.GetFaceSprite(size);
         Color color = UnmergableColor;
         float scale = GetFruitScale(size);

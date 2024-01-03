@@ -64,14 +64,14 @@ public class MenuController : MonoBehaviour
             }
         }
     }
-    void EnableInput() {
+    public void EnableInput() {
         if(!InputManager.CurrentInputSystem)
             return;
         InputActionMap map = InputManager.CurrentInputSystem.actions.FindActionMap("UI");
         map.FindAction("Cancel").performed += OnInputCancel;
     }
 
-    void DisableInput() {
+    public void DisableInput() {
         if(!InputManager.CurrentInputSystem)
             return;
         InputActionMap map = InputManager.CurrentInputSystem.actions.FindActionMap("UI");

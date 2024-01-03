@@ -52,8 +52,8 @@ public class GameplayManager : MonoBehaviour
     public Timer LoseTimer;
     public Timer DropTimer;
     public Timer ComboTimer;
-    bool HasLost = false;
-    public PauseMenuState CurMenuState = PauseMenuState.Closed;
+
+    public GameplayMenuState CurMenuState = GameplayMenuState.Closed;
     void Awake()
     {
         Fruit.OnFruitMerge += Fruit_OnFruitMerge;
@@ -90,9 +90,7 @@ public class GameplayManager : MonoBehaviour
         Menu.RegisterTab(LoseOverlay);
         Menu.RegisterTab(PauseOverlay);
         Menu.RegisterTab(SettingsOverlay);
-        PauseOverlay.SetActive(false);
-        SettingsOverlay.SetActive(false);
-        LoseOverlay.SetActive(false);
+        SetGameplayMenuState(GameplayMenuState.Closed);
         FadeManager.Instance.StartFadeIn();
 
         NextFruit = GenerateFruit(0);
@@ -121,7 +119,7 @@ public class GameplayManager : MonoBehaviour
 
     void Update()
     {
-        if(HasLost || CurMenuState != PauseMenuState.Closed) {
+        if(CurMenuState != GameplayMenuState.Closed) {
             Time.timeScale = 0;
             return;
         }
@@ -184,14 +182,14 @@ public class GameplayManager : MonoBehaviour
         float rng = Random.Range(0, 1f);
         bool unblockable = rng < GameManager.Instance.CurrentGameSettings.UnblockableDropChance;
         if(unblockable) {
-            return GameManager.Instance.GetUnmergableFruit(shape);
+            return GameManager.Instance.GetUnmergableFruit(0, shape);
         } else {
             return GameManager.Instance.GetFruitData(size, shape);
         }
     }
 
     void PressHold() {
-        if(CurMenuState != PauseMenuState.Closed) return;
+        if(CurMenuState != GameplayMenuState.Closed) return;
 
         DropTimer.StartTimer(true);
 
@@ -221,10 +219,8 @@ public class GameplayManager : MonoBehaviour
     }
 
     void LoseGame() {
-        HasLost = true;
         SaveHighscore();
-        LoseOverlay.SetActive(true);
-        Menu.SelectTab(LoseOverlay);
+        SetGameplayMenuState(GameplayMenuState.Lose);
     }
 
     void SaveHighscore() {
@@ -294,9 +290,7 @@ public class GameplayManager : MonoBehaviour
         return amt;
     }
 
-    bool CanDrop(Vector2 targetPos) {
-        if(CurMenuState != PauseMenuState.Closed) return false;
-        if(DropTimer.IsRunning) return false;
+    bool IsValidDropPosition(Vector2 targetPos) {
         for(int i = 0; i < NoDropAreas.Count; i++) {
             if(NoDropAreas[i].PointInRange(targetPos)) {
                 return false;
@@ -315,41 +309,48 @@ public class GameplayManager : MonoBehaviour
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
         FadeManager.Instance.FadeToScene("MainMenu");
     }
-
-    public void ToggleSettingsMenu() {
+    //Has to be an int since unity doesnt like enums working
+    public void SetMenuStateButton(int state) {
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
-        switch(CurMenuState) {
-            case PauseMenuState.Pause:
-                CurMenuState = PauseMenuState.Options;
-                PauseOverlay.SetActive(false);
-                SettingsOverlay.SetActive(true);
-                Menu.SelectTab(SettingsOverlay);
-                break;
-            case PauseMenuState.Options:
-                CurMenuState = PauseMenuState.Pause;
-                PauseOverlay.SetActive(true);
-                SettingsOverlay.SetActive(false);
-                Menu.SelectTab(PauseOverlay);
-                break;
-        }
+        SetGameplayMenuState((GameplayMenuState)state);
     }
-    public void TogglePauseMenu() {
-        SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
-        switch(CurMenuState) {
-            case PauseMenuState.Closed:
-                CurMenuState = PauseMenuState.Pause;
-                PauseOverlay.SetActive(true);
-                Menu.SelectTab(PauseOverlay);
-                break;
-            case PauseMenuState.Pause:
-                CurMenuState = PauseMenuState.Closed;
+    void SetGameplayMenuState(GameplayMenuState state) {
+        switch(state) {
+            case GameplayMenuState.Closed:
                 PauseOverlay.SetActive(false);
+                SettingsOverlay.SetActive(false);
+                LoseOverlay.SetActive(false);
                 Menu.SelectTab(null);
                 break;
+            case GameplayMenuState.Pause:
+                PauseOverlay.SetActive(true);
+                SettingsOverlay.SetActive(false);
+                LoseOverlay.SetActive(false);
+                Menu.SelectTab(PauseOverlay);
+                break;
+            case GameplayMenuState.Settings:
+                PauseOverlay.SetActive(false);
+                SettingsOverlay.SetActive(true);
+                LoseOverlay.SetActive(false);
+                Menu.SelectTab(SettingsOverlay);
+                break;
+            case GameplayMenuState.Lose:
+                PauseOverlay.SetActive(false);
+                SettingsOverlay.SetActive(false);
+                LoseOverlay.SetActive(true);
+                Menu.SelectTab(LoseOverlay);
+                break;
         }
+
+        CurMenuState = state;
     }
 
     #region input
+    bool CanReceiveGameplayButtons() {
+        if(CurMenuState != GameplayMenuState.Closed)
+            return false;
+        return true;
+    }
     public void OnInputMove(CallbackContext ctx) {
         MoveAmt = ctx.ReadValue<Vector2>();
         float sensitivity = BaseSensitivity * ControllerData.GetSensitivity();
@@ -363,17 +364,24 @@ public class GameplayManager : MonoBehaviour
         InputPos = Camera.main.ScreenToWorldPoint(value);
     }
     public void OnInputDrop(CallbackContext ctx) {
-        if(CanDrop(InputPos)) {
-            DropFruit();
-        }
+        if(!CanReceiveGameplayButtons())
+            return;
+        if(DropTimer.IsRunning) 
+            return;
+        if(!IsValidDropPosition(InputPos)) 
+            return;
+
+        DropFruit();
     }
     public void OnInputHold(CallbackContext ctx) {
-        if(!GameManager.Instance.CurrentGameSettings.HoldEnabled)
+        if(!CanReceiveGameplayButtons())
             return;
         PressHold();
     }
     public void OnInputPause(CallbackContext ctx) {
-        TogglePauseMenu();
+        if(!CanReceiveGameplayButtons())
+            return;
+        SetMenuStateButton((int)GameplayMenuState.Pause);
     }
     #endregion
 

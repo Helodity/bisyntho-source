@@ -1,8 +1,10 @@
-public enum PauseMenuState {
+public enum GameplayMenuState {
     //Not visible
     Closed,
     //Resume, options, quit
     Pause,
     //Settings menu
-    Options,
+    Settings,
+    //Lose overlay
+    Lose,
 }
