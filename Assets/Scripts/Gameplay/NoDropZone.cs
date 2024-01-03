@@ -5,7 +5,6 @@ public class NoDropZone : MonoBehaviour
     [SerializeField] Vector2 TopLeft;
     [SerializeField] Vector2 BottomRight;
     public bool PointInRange(Vector2 pos) {
-        Debug.Log(pos);
         pos -= (Vector2)transform.position;
         return pos.y > BottomRight.y &&
            pos.y < TopLeft.y &&

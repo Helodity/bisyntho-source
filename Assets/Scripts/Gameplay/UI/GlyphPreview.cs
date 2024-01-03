@@ -56,5 +56,4 @@ public class GlyphPreview : MonoBehaviour
         GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, GlyphImg.sprite.bounds.extents.x * GetScaleFactor());
         GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, GlyphImg.sprite.bounds.extents.y * GetScaleFactor());
     }
-
 }

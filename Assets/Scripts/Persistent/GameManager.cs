@@ -5,11 +5,8 @@ public class GameManager : PersistentSingleton<GameManager> {
     public GameSettings CurrentGameSettings { get; private set; }
 
     [Header("Fruit Visuals")]
-    public Sprite CircleSprite;
-    public Sprite SquareSprite;
-    public Sprite TriangleSprite;
+    public SkinPackSO CurrentSkinPack;
     public List<Color> SizeColors;
-    public List<Sprite> FaceSprites;
     public Color UnmergableColor;
 
     [Header("Fruit Size")]
@@ -30,14 +27,14 @@ public class GameManager : PersistentSingleton<GameManager> {
 
     #region FruitData
     public FruitData GetMainMenuFruitData(int size) {
-        Sprite sprite = FaceSprites[size % FaceSprites.Count];
+        Sprite sprite = CurrentSkinPack.GetFaceSprite(size);
         Color color = SizeColors[size % SizeColors.Count];
         float scale = GetFruitScale(size);
         float mass = 1;
         return new FruitData(size, scale, mass, sprite, color, FruitShape.Circle);
     }
     public FruitData GetFruitData(int size, FruitShape shape = FruitShape.Circle) {
-        Sprite sprite = FaceSprites[size % FaceSprites.Count];
+        Sprite sprite = CurrentSkinPack.GetFaceSprite(size);
         Color color = SizeColors[size % SizeColors.Count];
         float scale = GetFruitScale(size);
         float mass = GetFruitMass(size);
@@ -45,7 +42,7 @@ public class GameManager : PersistentSingleton<GameManager> {
     }
     public FruitData GetUnmergableFruit(FruitShape shape = FruitShape.Circle) {
         int size = 0;
-        Sprite sprite = FaceSprites[size % FaceSprites.Count];
+        Sprite sprite = CurrentSkinPack.GetFaceSprite(size);
         Color color = UnmergableColor;
         float scale = GetFruitScale(size);
         float mass = GetFruitMass(size);

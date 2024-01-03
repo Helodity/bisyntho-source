@@ -8,7 +8,6 @@ public class SettingsMenuManager : MonoBehaviour
     [SerializeField] MenuTab ControllerTab;
     [SerializeField] MenuController Controller;
 
-    // Start is called before the first frame update
     void Start()
     {
         Controller.RegisterTab(SectionTabs);
