@@ -10,7 +10,6 @@ public class InputManager : PersistentSingleton<InputManager>
         }
     }
 
-
     public override void Awake() {
         base.Awake();
         m_CurrentInputSystem = GetComponent<PlayerInput>();
@@ -23,7 +22,7 @@ public class InputManager : PersistentSingleton<InputManager>
             case "PS":
                 return InputMode.DualShock;
             case "XInput":
-                return InputMode.Keyboard;
+                return InputMode.XInput;
             case "Mouse":
                 return InputMode.Mouse;
             default:
