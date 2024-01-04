@@ -7,6 +7,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField] MenuTab SettingsOverlay;
     [SerializeField] MenuTab BaseOverlay;
     [SerializeField] MenuTab CustomGameOverlay;
+    [SerializeField] MenuTab CosmeticsOverlay;
     [SerializeField] TMP_Text ToolTip;
     [SerializeField] MenuController Menu;
 
@@ -21,6 +22,7 @@ public class MainMenuManager : MonoBehaviour
         Menu.RegisterTab(SettingsOverlay);
         Menu.RegisterTab(BaseOverlay);
         Menu.RegisterTab(CustomGameOverlay);
+        Menu.RegisterTab(CosmeticsOverlay);
         SetMenuState((int)MainMenuState.Main);
         Menu.SelectTab(BaseOverlay);
     }
@@ -58,6 +60,7 @@ public class MainMenuManager : MonoBehaviour
                 BaseOverlay.SetActive(true);
                 SettingsOverlay.SetActive(false);
                 CustomGameOverlay.SetActive(false);
+                CosmeticsOverlay.SetActive(false);
                 ToolTip.gameObject.SetActive(true);
                 Menu.SelectTab(BaseOverlay);
                 break;
@@ -65,6 +68,7 @@ public class MainMenuManager : MonoBehaviour
                 BaseOverlay.SetActive(false);
                 SettingsOverlay.SetActive(true);
                 CustomGameOverlay.SetActive(false);
+                CosmeticsOverlay.SetActive(false);
                 ToolTip.gameObject.SetActive(false);
                 Menu.SelectTab(SettingsOverlay);
                 break;
@@ -72,8 +76,17 @@ public class MainMenuManager : MonoBehaviour
                 BaseOverlay.SetActive(false);
                 SettingsOverlay.SetActive(false);
                 CustomGameOverlay.SetActive(true);
+                CosmeticsOverlay.SetActive(false);
                 ToolTip.gameObject.SetActive(true);
                 Menu.SelectTab(CustomGameOverlay);
+                break;
+            case MainMenuState.Cosmetics:
+                BaseOverlay.SetActive(false);
+                SettingsOverlay.SetActive(false);
+                CustomGameOverlay.SetActive(false);
+                CosmeticsOverlay.SetActive(true);
+                ToolTip.gameObject.SetActive(false);
+                Menu.SelectTab(CosmeticsOverlay);
                 break;
         }
     }

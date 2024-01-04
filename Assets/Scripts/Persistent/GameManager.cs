@@ -1,13 +1,8 @@
-using System.Collections.Generic;
+using NUnit.Framework;
 using UnityEngine;
 
 public class GameManager : PersistentSingleton<GameManager> {
     public GameSettings CurrentGameSettings { get; private set; }
-
-    [Header("Fruit Visuals")]
-    public SkinPackSO CurrentSkinPack;
-    public List<Color> SizeColors;
-    public Color UnmergableColor;
 
     [Header("Fruit Size")]
     [SerializeField] float ScalePerSize;
@@ -26,27 +21,30 @@ public class GameManager : PersistentSingleton<GameManager> {
     #endregion
 
     #region FruitData
-    public FruitData GetMainMenuFruitData(int size) {
-        Sprite sprite = CurrentSkinPack.GetFaceSprite(size);
-        Color color = SizeColors[size % SizeColors.Count];
+    public FruitData GetFruitDisplay(int size, FruitShape shape = FruitShape.Circle, SkinPackSO skinpack = null, bool mergable = true) {
+        if(!skinpack)
+            skinpack = SkinManager.Instance.CurrentSkinPack;
+
+        Sprite sprite = skinpack.GetFaceSprite(size);
+        Color color = skinpack.GetColor(size, mergable);
         float scale = GetFruitScale(size);
         float mass = 1;
-        return new FruitData(size, scale, mass, sprite, color, FruitShape.Circle);
+        return new FruitData(size, scale, mass, sprite, color, shape, mergable);
     }
-    public FruitData GetFruitData(int size, FruitShape shape = FruitShape.Circle) {
-        Sprite sprite = CurrentSkinPack.GetFaceSprite(size);
-        Color color = SizeColors[size % SizeColors.Count];
+
+    public FruitData GetFruitData(int size, FruitShape shape = FruitShape.Circle, SkinPackSO skinpack = null, bool mergable = true) {
+        if(CurrentGameSettings == null)
+            return GetFruitDisplay(size, shape, skinpack, mergable);
+        if(!skinpack)
+            skinpack = SkinManager.Instance.CurrentSkinPack;
+
+        Sprite sprite = skinpack.GetFaceSprite(size);
+        Color color = skinpack.GetColor(size, mergable);
         float scale = GetFruitScale(size);
         float mass = GetFruitMass(size);
-        return new FruitData(size, scale, mass, sprite, color, shape);
+        return new FruitData(size, scale, mass, sprite, color, shape, mergable);
     }
-    public FruitData GetUnmergableFruit(int size, FruitShape shape = FruitShape.Circle) {
-        Sprite sprite = CurrentSkinPack.GetFaceSprite(size);
-        Color color = UnmergableColor;
-        float scale = GetFruitScale(size);
-        float mass = GetFruitMass(size);
-        return new FruitData(size, scale, mass, sprite, color, shape, false);
-    }
+
     float GetFruitScale(int size) {
         return (1 + size) * ScalePerSize + Mathf.Max(SmallFruitCutoff - size, 0) * SmallFruitScaleAdder;
     }

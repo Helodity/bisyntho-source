@@ -65,6 +65,19 @@ public class GameplayManager : MonoBehaviour
         LoseOverlay.SetActive(false);
     }
 
+    private void Start() {
+        //Setup main menu
+        Menu.RegisterTab(LoseOverlay);
+        Menu.RegisterTab(PauseOverlay);
+        Menu.RegisterTab(SettingsOverlay);
+        SetGameplayMenuState(GameplayMenuState.Closed);
+        FadeManager.Instance.StartFadeIn();
+
+        NextFruit = GenerateFruit(0);
+        SpawnNextFruit();
+        NextFruit = GenerateFruit();
+    }
+
     private void AddInputEvents() {
         InputActionMap map = InputManager.CurrentInputSystem.actions.FindActionMap("Player");
         map.FindAction("Move").performed += OnInputMove;
@@ -84,18 +97,6 @@ public class GameplayManager : MonoBehaviour
         map.FindAction("Drop").performed -= OnInputDrop;
         map.FindAction("Hold").performed -= OnInputHold;
         map.FindAction("Pause").performed -= OnInputPause;
-    }
-    private void Start() {
-        //Setup main menu
-        Menu.RegisterTab(LoseOverlay);
-        Menu.RegisterTab(PauseOverlay);
-        Menu.RegisterTab(SettingsOverlay);
-        SetGameplayMenuState(GameplayMenuState.Closed);
-        FadeManager.Instance.StartFadeIn();
-
-        NextFruit = GenerateFruit(0);
-        SpawnNextFruit();
-        NextFruit = GenerateFruit();
     }
 
     private void OnDisable() {
@@ -180,12 +181,8 @@ public class GameplayManager : MonoBehaviour
         FruitShape shape = GameManager.Instance.CurrentGameSettings.EnabledShapes[fruitIndex];
 
         float rng = Random.Range(0, 1f);
-        bool unblockable = rng < GameManager.Instance.CurrentGameSettings.UnblockableDropChance;
-        if(unblockable) {
-            return GameManager.Instance.GetUnmergableFruit(0, shape);
-        } else {
-            return GameManager.Instance.GetFruitData(size, shape);
-        }
+        bool mergable = rng >= GameManager.Instance.CurrentGameSettings.UnblockableDropChance;
+        return GameManager.Instance.GetFruitData(size, shape: shape, mergable: mergable);
     }
 
     void PressHold() {

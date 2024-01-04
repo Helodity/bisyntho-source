@@ -28,7 +28,7 @@ public class FruitSpawner : MonoBehaviour
         SpawnTimer.StartTimer();
     }
     void OnTimerEnd() {
-        FruitData fruitData = GameManager.Instance.GetMainMenuFruitData(Random.Range(0, 5));
+        FruitData fruitData = GameManager.Instance.GetFruitData(Random.Range(0, 5));
         Vector2 position = (Vector2)transform.position + new Vector2(Random.Range(TopLeft.x, BottomRight.x), Random.Range(TopLeft.y, BottomRight.y));
         fruitData.SpriteColor.a = 0.5f;
         FruitPreview newFruit = Instantiate(FruitPrefab, position, Quaternion.identity, transform);
