@@ -56,9 +56,24 @@ public class SteamManager : PersistentSingleton<SteamManager> {
         if(SteamUserStats.GetStat("total_merges", out int currentMerges)) {
             currentMerges++;
             SteamUserStats.SetStat("total_merges", currentMerges);
-            SteamUserStats.StoreStats();
         }
 
+        if(m1.GetSize() == 11) {
+            if(SteamUserStats.GetStat("max_orbs_made", out int maxFruits)) {
+                maxFruits++;
+                SteamUserStats.SetStat("max_orbs_made", maxFruits);
+            }
+
+            if(GameManager.Instance.CurrentGameSettings.EnabledShapes.Count > 1) {
+                if(SteamUserStats.GetAchievement("shapes_max", out bool shapesAchieved)) {
+                    if(!shapesAchieved) {
+                        SteamUserStats.SetAchievement("shapes_max");
+                    }
+                }
+            }
+        }
+
+        SteamUserStats.StoreStats();
     }
 
     private void FixedUpdate() {
