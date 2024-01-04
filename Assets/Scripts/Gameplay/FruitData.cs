@@ -6,16 +6,28 @@ public class FruitData
     public float Scale;
     public float Mass;
     public Color SpriteColor;
-    public Sprite Sprite;
+    public Sprite FaceSprite;
+    public Sprite BodySprite;
     public FruitShape Shape;
     public bool Mergable;
 
-    public FruitData(int size, float scale, float mass, Sprite sprite, Color color, FruitShape shape, bool mergable = true) {
+    public FruitData(int size, float scale, float mass, Sprite faceSprite, Sprite bodySprite, Color color, FruitShape shape, bool mergable = true) {
         Size = size;
         Scale = scale;
         Mass = mass;
-        Sprite = sprite;
+        FaceSprite = faceSprite;
+        BodySprite = bodySprite;
         SpriteColor = color;
+        Shape = shape;
+        Mergable = mergable;
+    }
+    public FruitData(int size, float scale, float mass, SkinPackSO skin, FruitShape shape, bool mergable = true) {
+        Size = size;
+        Scale = scale;
+        Mass = mass;
+        FaceSprite = skin.GetFaceSprite(size);
+        BodySprite = skin.GetFruitSprite(shape);
+        SpriteColor = skin.GetColor(size, mergable);
         Shape = shape;
         Mergable = mergable;
     }

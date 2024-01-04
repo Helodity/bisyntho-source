@@ -1,25 +1,14 @@
-using TMPro;
 using UnityEngine;
 
-public class ScoreUI : MonoBehaviour
+public class ScoreUI : StatTracker
 {
-    TMP_Text textbox;
-    public string preText;
     public ScoreType scoreType;
-    public float ValueChangeSpeed;
-    float CurScore;
-    private void Awake() {
-        textbox = GetComponent<TMP_Text>();
+
+    protected override int GetTargetValue() {
+        return scoreType == ScoreType.Score ? GameplayManager.Instance.Score : HighscoreData.GetHighScore();
     }
-
-    void Update() {
-        int targetScore = scoreType == ScoreType.Score ? GameplayManager.Instance.Score : HighscoreData.GetHighScore();
-        float difference = Mathf.Ceil(targetScore - CurScore);
-        float toChange = Mathf.Sign(difference) * Mathf.Abs(difference) * ValueChangeSpeed * Time.unscaledDeltaTime;
-        toChange = Mathf.Clamp(toChange, -difference, difference);
-        CurScore += toChange;
-
-        textbox.text = preText + "\n" + Mathf.Floor(CurScore);
+    protected override string GetText() {
+        return preText + "\n" + Mathf.Floor(CurValue);
     }
     public enum ScoreType {
         Score,

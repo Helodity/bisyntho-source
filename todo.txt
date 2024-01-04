@@ -1,13 +1,13 @@
-Bug fixes
-    - Drop buffer not applying
-
-
-===== Post release ======
-
 Fixes
     Hold not smooth
         how???
     Hold/Next ui Face not centered on triangles
+
+Cosmetics:
+    Color packs
+    Music Packs?
+        I dont know how much I want to write music, but it is only two tracks + sfx per pack.
+
 
 More languages
     Just start going down the list?
@@ -54,4 +54,3 @@ New modifiers
 ===== When available ========
 Trading cards
 Emoticons
-Avatars

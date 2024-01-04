@@ -12,8 +12,23 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 643104a7305c0844980734eec51b5081, type: 3}
   m_Name: Pog
   m_EditorClassIdentifier: 
+  ID: 3
   CircleSprite: {fileID: 21300000, guid: 9252f7ebc5614fd43b07a5c1b937f7b8, type: 3}
   SquareSprite: {fileID: 21300000, guid: b776b764e4c44394990231044cc4853d, type: 3}
   TriangleSprite: {fileID: 21300000, guid: 681916838b91b954d9c1d2acc37f2d56, type: 3}
   FaceSprites:
   - {fileID: 21300000, guid: cfe071c584ab93e439c77997900875aa, type: 3}
+  Colors:
+  - {r: 1, g: 0, b: 0, a: 1}
+  - {r: 1, g: 0.4745098, b: 0, a: 1}
+  - {r: 1, g: 1, b: 0, a: 1}
+  - {r: 0, g: 1, b: 0, a: 1}
+  - {r: 0, g: 0.62352943, b: 1, a: 1}
+  - {r: 0.5529412, g: 0, b: 1, a: 1}
+  - {r: 1, g: 0.4764151, b: 0.9670787, a: 1}
+  - {r: 0, g: 1, b: 0.7300215, a: 1}
+  - {r: 0.6364434, g: 0.47899607, b: 0.8679245, a: 1}
+  - {r: 1, g: 0.33490568, b: 0.4583756, a: 1}
+  - {r: 0.5362796, g: 0.9150943, b: 0.22877358, a: 1}
+  - {r: 0.02300641, g: 0.4433962, b: 0.026265247, a: 1}
+  UnmergableColor: {r: 0.59607846, g: 0.59607846, b: 0.59607846, a: 1}

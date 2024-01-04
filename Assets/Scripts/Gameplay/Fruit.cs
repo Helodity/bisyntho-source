@@ -81,13 +81,14 @@ public class Fruit : MonoBehaviour {
         lastScale = targetScale;
         targetScale = Vector3.one * data.Scale;
         Rigidbody.mass = data.Mass;
-        FaceRenderer.sprite = data.Sprite;
+        FaceRenderer.sprite = data.FaceSprite;
         MainRenderer.color = data.SpriteColor;
+        MainRenderer.sprite = data.BodySprite;
         TimeSinceLastDataChange = 0;
     }
 
     void PostMergeEffects(Vector2 otherPos) {
-        FruitData data = GameManager.Instance.GetFruitData(Data.Size + 1);
+        FruitData data = GameManager.Instance.GetFruitData(Data.Size + 1, shape: Data.Shape);
         SetData(data);
         Vector2 dir = ((Vector2)transform.position - otherPos).normalized;
         float bounceScale = Mathf.Max(MinBounce, Data.Size * MergeSizeBounceScale + MergeConstantBounceScale);

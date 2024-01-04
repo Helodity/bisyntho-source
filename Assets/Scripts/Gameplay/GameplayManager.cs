@@ -62,7 +62,19 @@ public class GameplayManager : MonoBehaviour
         LoseTimer = new Timer(3.2f, LoseGame);
         DropTimer = new Timer(DropDelay, null);
         ComboTimer = new Timer(1.0f, () => { Combo = 0; });
-        LoseOverlay.SetActive(false);
+    }
+
+    private void Start() {
+        //Setup main menu
+        Menu.RegisterTab(LoseOverlay);
+        Menu.RegisterTab(PauseOverlay);
+        Menu.RegisterTab(SettingsOverlay);
+        SetGameplayMenuState(GameplayMenuState.Closed);
+        FadeManager.Instance.StartFadeIn();
+
+        NextFruit = GenerateFruit(0);
+        SpawnNextFruit();
+        NextFruit = GenerateFruit();
     }
 
     private void AddInputEvents() {
@@ -84,18 +96,6 @@ public class GameplayManager : MonoBehaviour
         map.FindAction("Drop").performed -= OnInputDrop;
         map.FindAction("Hold").performed -= OnInputHold;
         map.FindAction("Pause").performed -= OnInputPause;
-    }
-    private void Start() {
-        //Setup main menu
-        Menu.RegisterTab(LoseOverlay);
-        Menu.RegisterTab(PauseOverlay);
-        Menu.RegisterTab(SettingsOverlay);
-        SetGameplayMenuState(GameplayMenuState.Closed);
-        FadeManager.Instance.StartFadeIn();
-
-        NextFruit = GenerateFruit(0);
-        SpawnNextFruit();
-        NextFruit = GenerateFruit();
     }
 
     private void OnDisable() {
@@ -160,13 +160,14 @@ public class GameplayManager : MonoBehaviour
     }
 
     void UpdateDropPreview(Vector2 dropPos) {
-        RaycastHit2D[] hit = Physics2D.RaycastAll(dropPos, Vector2.down);
+        Vector2 startPos = new Vector2(dropPos.x, dropPos.y - ToDrop.Data.Scale / 2);
+        RaycastHit2D[] hit = Physics2D.RaycastAll(startPos, Vector2.down);
         for(int i = 0; i < hit.Length; i++) {
             if(hit[i].collider.gameObject == ToDrop.gameObject) continue;
             if(hit[i].collider.isTrigger) continue;
             if(hit[i].collider.gameObject.layer != 0) continue;
 
-            DropPreview.SetPosition(0, dropPos);
+            DropPreview.SetPosition(0, startPos);
             DropPreview.SetPosition(1, hit[i].point);
             break;
         }
@@ -180,12 +181,10 @@ public class GameplayManager : MonoBehaviour
         FruitShape shape = GameManager.Instance.CurrentGameSettings.EnabledShapes[fruitIndex];
 
         float rng = Random.Range(0, 1f);
-        bool unblockable = rng < GameManager.Instance.CurrentGameSettings.UnblockableDropChance;
-        if(unblockable) {
-            return GameManager.Instance.GetUnmergableFruit(0, shape);
-        } else {
-            return GameManager.Instance.GetFruitData(size, shape);
-        }
+        bool mergable = rng >= GameManager.Instance.CurrentGameSettings.UnblockableDropChance;
+        if(!mergable)
+            size = 0;
+        return GameManager.Instance.GetFruitData(size, shape: shape, mergable: mergable);
     }
 
     void PressHold() {
@@ -220,6 +219,7 @@ public class GameplayManager : MonoBehaviour
 
     void LoseGame() {
         SaveHighscore();
+        CurrencyData.AddCurrency(Score / 10);
         SetGameplayMenuState(GameplayMenuState.Lose);
     }
 
