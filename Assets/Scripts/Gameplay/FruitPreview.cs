@@ -30,9 +30,9 @@ public class FruitPreview : MonoBehaviour
         FaceRenderer.enabled = Enabled;
         if(Enabled) {
             if(CurrentData == null) return;
-            FaceRenderer.sprite = CurrentData.Sprite;
+            FaceRenderer.sprite = CurrentData.FaceSprite;
             ShapeRenderer.color = CurrentData.SpriteColor;
-            ShapeRenderer.sprite = SkinManager.Instance.CurrentSkinPack.GetFruitSprite(CurrentData.Shape);
+            ShapeRenderer.sprite = CurrentData.BodySprite;
         } else {
             ShapeRenderer.sprite = DisabledSprite;
             ShapeRenderer.color = DisabledSpriteColor;
@@ -43,13 +43,16 @@ public class FruitPreview : MonoBehaviour
         FaceImage.enabled = Enabled;
         if(Enabled) {
             if(CurrentData == null) return;
-            FaceImage.sprite = CurrentData.Sprite;
+            FaceImage.sprite = CurrentData.FaceSprite;
             ShapeImage.color = CurrentData.SpriteColor;
-            ShapeImage.sprite = SkinManager.Instance.CurrentSkinPack.GetFruitSprite(CurrentData.Shape);
+            ShapeImage.sprite = CurrentData.BodySprite;
+
+            FaceImage.enabled = FaceImage.sprite != null;
         } else {
             ShapeImage.sprite = DisabledSprite;
             ShapeImage.color = DisabledSpriteColor;
         }
+
     }
 
 

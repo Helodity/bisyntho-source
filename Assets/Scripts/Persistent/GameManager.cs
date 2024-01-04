@@ -24,11 +24,9 @@ public class GameManager : PersistentSingleton<GameManager> {
         if(!skinpack)
             skinpack = SkinManager.Instance.CurrentSkinPack;
 
-        Sprite sprite = skinpack.GetFaceSprite(size);
-        Color color = skinpack.GetColor(size, mergable);
         float scale = GetFruitScale(size);
         float mass = 1;
-        return new FruitData(size, scale, mass, sprite, color, shape, mergable);
+        return new FruitData(size, scale, mass, skinpack, shape, mergable);
     }
 
     public FruitData GetFruitData(int size, FruitShape shape = FruitShape.Circle, SkinPackSO skinpack = null, bool mergable = true) {
@@ -37,11 +35,9 @@ public class GameManager : PersistentSingleton<GameManager> {
         if(!skinpack)
             skinpack = SkinManager.Instance.CurrentSkinPack;
 
-        Sprite sprite = skinpack.GetFaceSprite(size);
-        Color color = skinpack.GetColor(size, mergable);
         float scale = GetFruitScale(size);
         float mass = GetFruitMass(size);
-        return new FruitData(size, scale, mass, sprite, color, shape, mergable);
+        return new FruitData(size, scale, mass, skinpack, shape, mergable);
     }
 
     float GetFruitScale(int size) {

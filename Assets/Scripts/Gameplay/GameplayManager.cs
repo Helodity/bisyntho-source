@@ -160,13 +160,14 @@ public class GameplayManager : MonoBehaviour
     }
 
     void UpdateDropPreview(Vector2 dropPos) {
-        RaycastHit2D[] hit = Physics2D.RaycastAll(dropPos, Vector2.down);
+        Vector2 startPos = new Vector2(dropPos.x, dropPos.y - ToDrop.Data.Scale / 2);
+        RaycastHit2D[] hit = Physics2D.RaycastAll(startPos, Vector2.down);
         for(int i = 0; i < hit.Length; i++) {
             if(hit[i].collider.gameObject == ToDrop.gameObject) continue;
             if(hit[i].collider.isTrigger) continue;
             if(hit[i].collider.gameObject.layer != 0) continue;
 
-            DropPreview.SetPosition(0, dropPos);
+            DropPreview.SetPosition(0, startPos);
             DropPreview.SetPosition(1, hit[i].point);
             break;
         }

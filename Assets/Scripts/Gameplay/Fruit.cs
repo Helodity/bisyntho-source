@@ -81,8 +81,9 @@ public class Fruit : MonoBehaviour {
         lastScale = targetScale;
         targetScale = Vector3.one * data.Scale;
         Rigidbody.mass = data.Mass;
-        FaceRenderer.sprite = data.Sprite;
+        FaceRenderer.sprite = data.FaceSprite;
         MainRenderer.color = data.SpriteColor;
+        MainRenderer.sprite = data.BodySprite;
         TimeSinceLastDataChange = 0;
     }
 

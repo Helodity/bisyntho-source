@@ -655,6 +655,8 @@ MonoBehaviour:
   SkinDictionary:
   - {fileID: 11400000, guid: 4c209de374a4dfe47935106ed98d3e5a, type: 2}
   - {fileID: 11400000, guid: 917a5c5093f32ee49b78e2b79583fd93, type: 2}
+  - {fileID: 11400000, guid: d5734a3137f48c34894d5e352807e05f, type: 2}
+  - {fileID: 11400000, guid: a8c9bcc423e0f9242b482760e670f4d9, type: 2}
 --- !u!4 &1104769232
 Transform:
   m_ObjectHideFlags: 0

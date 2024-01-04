@@ -15,11 +15,9 @@ public abstract class StatTracker : MonoBehaviour
     void Update() {
         int targetScore = GetTargetValue();
         float difference = Mathf.Ceil(targetScore - CurValue);
-        Debug.Log(difference);
         float toChange = difference * ValueChangeSpeed * Time.unscaledDeltaTime;
         toChange = Mathf.Clamp(toChange, Mathf.Sign(difference) * -difference, Mathf.Sign(difference) * difference);
         CurValue += toChange;
-        Debug.Log($"{difference} {toChange}");
         textbox.text = GetText();
     }
     protected virtual string GetText() {

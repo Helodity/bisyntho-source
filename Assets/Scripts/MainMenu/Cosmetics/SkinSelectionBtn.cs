@@ -31,6 +31,7 @@ public class SkinSelectionBtn : MonoBehaviour
 
     public void OnPress() {
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
+        if(!Skin) return;
         if(SkinData.GetSkinUnlocked(Skin)) {
             SkinManager.Instance.SetSkin(Skin);
         } else {
