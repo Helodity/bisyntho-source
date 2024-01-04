@@ -4162,7 +4162,7 @@ PrefabInstance:
       objectReference: {fileID: 11400000, guid: 917a5c5093f32ee49b78e2b79583fd93, type: 2}
     - target: {fileID: 6741788978211780113, guid: dc5d055fa5b416c4da9ba0626359483b, type: 3}
       propertyPath: UnlockCost
-      value: 500
+      value: 750
       objectReference: {fileID: 0}
     - target: {fileID: 6741788978211780117, guid: dc5d055fa5b416c4da9ba0626359483b, type: 3}
       propertyPath: m_Pivot.x
@@ -7166,6 +7166,10 @@ PrefabInstance:
     - target: {fileID: 6741788978211780113, guid: dc5d055fa5b416c4da9ba0626359483b, type: 3}
       propertyPath: Skin
       value: 
+      objectReference: {fileID: 11400000, guid: f9df405b3bba5864f9d22a250e337f27, type: 2}
+    - target: {fileID: 6741788978211780113, guid: dc5d055fa5b416c4da9ba0626359483b, type: 3}
+      propertyPath: UnlockCost
+      value: 750
       objectReference: {fileID: 0}
     - target: {fileID: 6741788978211780117, guid: dc5d055fa5b416c4da9ba0626359483b, type: 3}
       propertyPath: m_Pivot.x
@@ -7253,7 +7257,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 6741788978211780118, guid: dc5d055fa5b416c4da9ba0626359483b, type: 3}
       propertyPath: m_Name
-      value: DefaultSkin (2)
+      value: CatSkin
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_AddedGameObjects: []
