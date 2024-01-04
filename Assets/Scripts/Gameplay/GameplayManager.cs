@@ -182,6 +182,8 @@ public class GameplayManager : MonoBehaviour
 
         float rng = Random.Range(0, 1f);
         bool mergable = rng >= GameManager.Instance.CurrentGameSettings.UnblockableDropChance;
+        if(!mergable)
+            size = 0;
         return GameManager.Instance.GetFruitData(size, shape: shape, mergable: mergable);
     }
 
