@@ -7,8 +7,9 @@ public class SkinManager : PersistentSingleton<SkinManager>
     public SkinPackSO CurrentSkinPack { get; private set; }
 
     private void Start() {
-        string savedSkin = SkinData.GetEquippedSkinName();
-        if(!TrySetSkin(savedSkin)) {
+        SkinData.SetSkinUnlock(SkinDictionary[0], true);
+        int curSkinID = SkinData.GetEquippedSkinName();
+        if(!TrySetSkin(curSkinID) || !SkinData.GetSkinUnlocked(CurrentSkinPack)) {
             SetSkin(SkinDictionary[0]);
         }
     }
@@ -26,10 +27,10 @@ public class SkinManager : PersistentSingleton<SkinManager>
         SkinData.SetEquippedSkin(skin);
     }
 
-    bool TrySetSkin(string name) {
+    bool TrySetSkin(int id) {
         foreach(var skin in SkinDictionary) {
-            if(skin.name != name) continue; 
-            CurrentSkinPack = skin;
+            if(skin.ID != id) continue;
+            SetSkin(skin);
             return true;
         }
         return false;

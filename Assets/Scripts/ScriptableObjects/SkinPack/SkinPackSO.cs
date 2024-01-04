@@ -4,6 +4,8 @@ using UnityEngine;
 [CreateAssetMenu(fileName = "NewSkinPack", menuName = "ScriptableObjects/SkinPackSO", order = 0)]
 public class SkinPackSO : ScriptableObject
 {
+    public int ID;
+
     [Header("Sprites")]
     [SerializeField] Sprite CircleSprite;
     [SerializeField] Sprite SquareSprite;

@@ -62,7 +62,6 @@ public class GameplayManager : MonoBehaviour
         LoseTimer = new Timer(3.2f, LoseGame);
         DropTimer = new Timer(DropDelay, null);
         ComboTimer = new Timer(1.0f, () => { Combo = 0; });
-        LoseOverlay.SetActive(false);
     }
 
     private void Start() {
@@ -217,6 +216,7 @@ public class GameplayManager : MonoBehaviour
 
     void LoseGame() {
         SaveHighscore();
+        CurrencyData.AddCurrency(Score / 10);
         SetGameplayMenuState(GameplayMenuState.Lose);
     }
 

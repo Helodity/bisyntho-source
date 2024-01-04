@@ -83,6 +83,11 @@ public class SaveManager : PersistentSingleton<SaveManager>
         }
         HasLoadedFile = true;
     }
+
+    public static void DeleteSave() {
+        CurSave = new GameSave();
+        Save();
+    }
     public static void Save() {
         if(!HasLoadedFile)
             return;
