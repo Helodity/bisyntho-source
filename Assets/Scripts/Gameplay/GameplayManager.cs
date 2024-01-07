@@ -218,7 +218,6 @@ public class GameplayManager : MonoBehaviour
     }
 
     void LoseGame() {
-        CompleteGame();
         SetGameplayMenuState(GameplayMenuState.Lose);
     }
 

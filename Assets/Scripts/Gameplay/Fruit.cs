@@ -122,6 +122,12 @@ public class Fruit : MonoBehaviour {
             return;
         Ignore = false;
     }
+    private void OnCollisionStay2D(Collision2D collision) {
+        Fruit other = collision.gameObject.GetComponent<Fruit>();
+        if(other == null)
+            return;
+        Ignore = false;
+    }
     private void OnTriggerEnter2D(Collider2D collision) {
         Fruit other = collision.gameObject.GetComponent<Fruit>();
         TryMerge(other);
