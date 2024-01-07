@@ -4,10 +4,8 @@ Fixes
     Hold/Next ui Face not centered on triangles
 
 Cosmetics:
-    Color packs
     Music Packs?
         I dont know how much I want to write music, but it is only two tracks + sfx per pack.
-    Show currency earned at game end
 
 
 More languages
@@ -20,7 +18,7 @@ Detail
     Highscore
         Store top 3?
     Menu transitions
-        like the
+        like the intro but more
     
 update slider navigation
     - navigate to buttons on top, selecting the button will select the slider allowing it to be edited. selecting the slider will select that button
