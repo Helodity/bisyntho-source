@@ -438,6 +438,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   PreviewObject: {fileID: 1375591836}
+  EmptySprite: {fileID: 21300000, guid: 0f4a6e6504faa0642a2fbe851e1605ed, type: 3}
 --- !u!1 &54285246
 GameObject:
   m_ObjectHideFlags: 0

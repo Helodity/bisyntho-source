@@ -802,8 +802,8 @@ RectTransform:
   - {fileID: 1561769248}
   - {fileID: 589942404}
   - {fileID: 1882974175}
-  - {fileID: 1351520155}
   - {fileID: 1872033483}
+  - {fileID: 1351520155}
   m_Father: {fileID: 988663071}
   m_RootOrder: -1
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7466,7 +7466,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ButtonPrefab: {fileID: -3391551161133685548, guid: b69531afc7cb8754e95fb26155b01c42, type: 3}
   TopLeft: {x: 0, y: 0}
-  Spacing: {x: 175, y: 175}
+  Spacing: {x: 170, y: 170}
   ButtonCount: {x: 3, y: 4}
 --- !u!1 &1882974174
 GameObject:
@@ -7519,7 +7519,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   ButtonPrefab: {fileID: 6741788978211780113, guid: dc5d055fa5b416c4da9ba0626359483b, type: 3}
   TopLeft: {x: 0, y: 0}
-  Spacing: {x: 175, y: 175}
+  Spacing: {x: 170, y: 170}
   ButtonCount: {x: 3, y: 4}
 --- !u!114 &1911342522
 MonoBehaviour:
