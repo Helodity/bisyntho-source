@@ -20,4 +20,15 @@ MonoBehaviour:
   SquareSprite: {fileID: 21300000, guid: b776b764e4c44394990231044cc4853d, type: 3}
   TriangleSprite: {fileID: 21300000, guid: 681916838b91b954d9c1d2acc37f2d56, type: 3}
   FaceSprites:
-  - {fileID: 21300000, guid: cfe071c584ab93e439c77997900875aa, type: 3}
+  - {fileID: 1896325315, guid: cfe071c584ab93e439c77997900875aa, type: 3}
+  - {fileID: 1896325315, guid: cfe071c584ab93e439c77997900875aa, type: 3}
+  - {fileID: 1896325315, guid: cfe071c584ab93e439c77997900875aa, type: 3}
+  - {fileID: 1896325315, guid: cfe071c584ab93e439c77997900875aa, type: 3}
+  - {fileID: 1896325315, guid: cfe071c584ab93e439c77997900875aa, type: 3}
+  - {fileID: 1896325315, guid: cfe071c584ab93e439c77997900875aa, type: 3}
+  - {fileID: 1896325315, guid: cfe071c584ab93e439c77997900875aa, type: 3}
+  - {fileID: 1896325315, guid: cfe071c584ab93e439c77997900875aa, type: 3}
+  - {fileID: 1896325315, guid: cfe071c584ab93e439c77997900875aa, type: 3}
+  - {fileID: 1896325315, guid: cfe071c584ab93e439c77997900875aa, type: 3}
+  - {fileID: 1896325315, guid: cfe071c584ab93e439c77997900875aa, type: 3}
+  - {fileID: 1443501067, guid: cfe071c584ab93e439c77997900875aa, type: 3}
