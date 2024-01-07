@@ -218,9 +218,13 @@ public class GameplayManager : MonoBehaviour
     }
 
     void LoseGame() {
-        SaveHighscore();
-        CurrencyData.AddCurrency(Score / 10);
+        CompleteGame();
         SetGameplayMenuState(GameplayMenuState.Lose);
+    }
+
+    void CompleteGame() {
+        SaveHighscore();
+        CurrencyData.AddCurrency(GetCurrencyReward());
     }
 
     void SaveHighscore() {
@@ -228,6 +232,10 @@ public class GameplayManager : MonoBehaviour
             HighscoreData.SetHighscore(GameManager.Instance.CurrentGameSettings.GameMode, Score);
             SaveManager.Save();
         }
+    }
+
+    public int GetCurrencyReward() {
+        return Score / 10;
     }
 
     void DropFruit() {
@@ -300,12 +308,12 @@ public class GameplayManager : MonoBehaviour
     }
 
     public void RestartButton() {
-        SaveHighscore();
+        CompleteGame();
         SceneManager.LoadScene("Gameplay");
     }
 
     public void QuitButton() {
-        SaveHighscore();
+        CompleteGame();
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
         FadeManager.Instance.FadeToScene("MainMenu");
     }
