@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 453d3a525783d3d479c8f73654096f2f, type: 3}
+  m_Name: Outline
+  m_EditorClassIdentifier: 
+  InternalName: outline
+  UnlockCost: 500
+  Name: Outline
+  Description: 
+  CircleSprite: {fileID: 21300000, guid: 55620a05f2849b1498c6cf4b7a234c00, type: 3}
+  SquareSprite: {fileID: 21300000, guid: 425cb13c4dc803d439a43141320e57a4, type: 3}
+  TriangleSprite: {fileID: 21300000, guid: 4ea91e6f52ed226458f142df60bee47c, type: 3}
+  FaceSprites: []

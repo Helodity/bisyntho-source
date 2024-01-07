@@ -21,13 +21,13 @@ public class FruitData
         Shape = shape;
         Mergable = mergable;
     }
-    public FruitData(int size, float scale, float mass, SkinPackSO skin, FruitShape shape, bool mergable = true) {
+    public FruitData(int size, float scale, float mass, SkinSettings skin, FruitShape shape, bool mergable = true) {
         Size = size;
         Scale = scale;
         Mass = mass;
-        FaceSprite = skin.GetFaceSprite(size);
-        BodySprite = skin.GetFruitSprite(shape);
-        SpriteColor = skin.GetColor(size, mergable);
+        FaceSprite = skin.SpritePack.GetFaceSprite(size);
+        BodySprite = skin.SpritePack.GetFruitSprite(shape);
+        SpriteColor = skin.ColorPack.GetColor(size, mergable);
         Shape = shape;
         Mergable = mergable;
     }

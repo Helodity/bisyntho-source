@@ -1,16 +1,13 @@
 public static class SkinData
 {
-    public static int GetEquippedSkinName() {
-        return SaveManager.GetInt("equipped_skin");
+    public static string GetSavedSpritePack() {
+        return SaveManager.GetString("equipped_spritepack");
     }
-    public static void SetEquippedSkin(SkinPackSO skin) {
-        SaveManager.SetInt("equipped_skin", skin.ID);
+    public static string GetSavedColorPack() {
+        return SaveManager.GetString("equipped_colorpack");
     }
-
-    public static void SetSkinUnlock(SkinPackSO skin, bool unlocked) {
-        SaveManager.SetBool($"skin_{skin.ID}_unlocked", unlocked);
-    }
-    public static bool GetSkinUnlocked(SkinPackSO skin) {
-        return SaveManager.GetBool($"skin_{skin.ID}_unlocked", false);
+    public static void SetEquippedSkin(SkinSettings skin) {
+        SaveManager.SetString("equipped_spritepack", skin.SpritePack.name);
+        SaveManager.SetString("equipped_colorpack", skin.ColorPack.name);
     }
 }

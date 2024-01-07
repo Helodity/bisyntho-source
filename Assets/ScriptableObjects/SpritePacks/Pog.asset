@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 453d3a525783d3d479c8f73654096f2f, type: 3}
+  m_Name: Pog
+  m_EditorClassIdentifier: 
+  InternalName: pog
+  UnlockCost: 500
+  Name: Woah!
+  Description: 
+  CircleSprite: {fileID: 21300000, guid: 9252f7ebc5614fd43b07a5c1b937f7b8, type: 3}
+  SquareSprite: {fileID: 21300000, guid: b776b764e4c44394990231044cc4853d, type: 3}
+  TriangleSprite: {fileID: 21300000, guid: 681916838b91b954d9c1d2acc37f2d56, type: 3}
+  FaceSprites:
+  - {fileID: 21300000, guid: cfe071c584ab93e439c77997900875aa, type: 3}

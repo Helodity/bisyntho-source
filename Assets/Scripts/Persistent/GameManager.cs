@@ -20,20 +20,20 @@ public class GameManager : PersistentSingleton<GameManager> {
     #endregion
 
     #region FruitData
-    public FruitData GetFruitDisplay(int size, FruitShape shape = FruitShape.Circle, SkinPackSO skinpack = null, bool mergable = true) {
-        if(!skinpack)
-            skinpack = SkinManager.Instance.CurrentSkinPack;
+    public FruitData GetFruitDisplay(int size, FruitShape shape = FruitShape.Circle, SkinSettings skinpack = null, bool mergable = true) {
+        if(skinpack == null)
+            skinpack = CosmeticManager.Instance.CurrentSkinSettings;
 
         float scale = GetFruitScale(size);
         float mass = 1;
         return new FruitData(size, scale, mass, skinpack, shape, mergable);
     }
 
-    public FruitData GetFruitData(int size, FruitShape shape = FruitShape.Circle, SkinPackSO skinpack = null, bool mergable = true) {
+    public FruitData GetFruitData(int size, FruitShape shape = FruitShape.Circle, SkinSettings skinpack = null, bool mergable = true) {
         if(CurrentGameSettings == null)
             return GetFruitDisplay(size, shape, skinpack, mergable);
-        if(!skinpack)
-            skinpack = SkinManager.Instance.CurrentSkinPack;
+        if(skinpack == null)
+            skinpack = CosmeticManager.Instance.CurrentSkinSettings;
 
         float scale = GetFruitScale(size);
         float mass = GetFruitMass(size);

@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 453d3a525783d3d479c8f73654096f2f, type: 3}
+  m_Name: Cat
+  m_EditorClassIdentifier: 
+  InternalName: cat
+  UnlockCost: 1500
+  Name: Kitty
+  Description: 
+  CircleSprite: {fileID: 21300000, guid: fd8fe74ca7fcf844db0f595392426b7c, type: 3}
+  SquareSprite: {fileID: 21300000, guid: 8a138a01a53d99643b48cbe840b51232, type: 3}
+  TriangleSprite: {fileID: 21300000, guid: f23a8be7e896d43438f23de4269f6901, type: 3}
+  FaceSprites:
+  - {fileID: 21300000, guid: 829888ec7d435894ca0363e04fdc30df, type: 3}

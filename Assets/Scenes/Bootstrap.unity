@@ -652,16 +652,18 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 15e32cd753ad6ad4db5ece3b691c80ec, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  SkinList:
-  - {fileID: 11400000, guid: 4c209de374a4dfe47935106ed98d3e5a, type: 2}
-  - {fileID: 11400000, guid: a8c9bcc423e0f9242b482760e670f4d9, type: 2}
-  - {fileID: 11400000, guid: d5734a3137f48c34894d5e352807e05f, type: 2}
-  - {fileID: 11400000, guid: f9df405b3bba5864f9d22a250e337f27, type: 2}
-  - {fileID: 11400000, guid: 917a5c5093f32ee49b78e2b79583fd93, type: 2}
-  - {fileID: 11400000, guid: d3ab0cbdf0f477b42a10ec4f8d7760e3, type: 2}
-  - {fileID: 11400000, guid: 0b9e3a488faec644ca82ec714c6f6205, type: 2}
-  - {fileID: 11400000, guid: 407fea31c18618849a4fb258164d9497, type: 2}
-  - {fileID: 11400000, guid: 466067ed7e9d0c04caf8dee26c761d44, type: 2}
+  SpriteList:
+  - {fileID: 11400000, guid: e0cdf8fb226b97d4cb8eb9cf8d7ea3ca, type: 2}
+  - {fileID: 11400000, guid: a10c11612fbd7ad4892f354d52684b96, type: 2}
+  - {fileID: 11400000, guid: 5f5de777a871477488d498516106b16e, type: 2}
+  - {fileID: 11400000, guid: d53df6a5af624fe4da7503ba686a18a1, type: 2}
+  - {fileID: 11400000, guid: 557ac031c55b7b84ba929a4f23634470, type: 2}
+  - {fileID: 11400000, guid: b7a607a5563897444b50bc9d830c6028, type: 2}
+  ColorList:
+  - {fileID: 11400000, guid: 0d8ebc8bde5a3b74797b0594bcfbd36e, type: 2}
+  - {fileID: 11400000, guid: ee11a56e3c5f208458b0eace2c95cf94, type: 2}
+  - {fileID: 11400000, guid: 856705af876d22a4e9de63cba740e38c, type: 2}
+  - {fileID: 11400000, guid: 763b5e20cb974b34dad4cc446b39f288, type: 2}
 --- !u!4 &1104769232
 Transform:
   m_ObjectHideFlags: 0
