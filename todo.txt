@@ -7,6 +7,7 @@ Cosmetics:
     Color packs
     Music Packs?
         I dont know how much I want to write music, but it is only two tracks + sfx per pack.
+    Show currency earned at game end
 
 
 More languages

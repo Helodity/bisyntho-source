@@ -7,7 +7,6 @@ public class SteamManager : PersistentSingleton<SteamManager> {
 
     public override void Awake() {
         base.Awake();
-
         //Sanity checks
         if(!Packsize.Test()) {
             Debug.LogError("[Steamworks.NET] Packsize Test returned false, the wrong version of Steamworks.NET is being run in this platform.", this);
@@ -40,13 +39,7 @@ public class SteamManager : PersistentSingleton<SteamManager> {
     }
 
     private void Start() {
-        if(!Initialized)
-            return;
         Fruit.OnFruitMerge += OnFruitMerge;
-    }
-
-    private void Update() {
-        if(!Initialized) return;
     }
 
     private void OnFruitMerge(Fruit m1) {
@@ -70,6 +63,14 @@ public class SteamManager : PersistentSingleton<SteamManager> {
                         SteamUserStats.SetAchievement("shapes_max");
                     }
                 }
+            }
+        }
+
+        if(SteamUserStats.GetStat("max_combo", out int maxCombo)) {
+            //This runs before the combo is incremented.
+            int curCombo = GameplayManager.Instance.Combo + 1;
+            if(maxCombo < curCombo) {
+                SteamUserStats.SetStat("max_combo", curCombo);
             }
         }
 

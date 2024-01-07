@@ -10,8 +10,12 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 643104a7305c0844980734eec51b5081, type: 3}
-  m_Name: Default
+  m_Name: Monochrome_G
   m_EditorClassIdentifier: 
+  ID: 6
+  UnlockCost: 500
+  Name: Green Monochrome
+  Description: 
   CircleSprite: {fileID: 21300000, guid: 9252f7ebc5614fd43b07a5c1b937f7b8, type: 3}
   SquareSprite: {fileID: 21300000, guid: b776b764e4c44394990231044cc4853d, type: 3}
   TriangleSprite: {fileID: 21300000, guid: 681916838b91b954d9c1d2acc37f2d56, type: 3}
@@ -29,16 +33,16 @@ MonoBehaviour:
   - {fileID: 247081202, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
   - {fileID: -1120581907, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
   Colors:
-  - {r: 1, g: 0, b: 0, a: 1}
-  - {r: 1, g: 0.4745098, b: 0, a: 1}
-  - {r: 1, g: 1, b: 0, a: 1}
+  - {r: 0.7294118, g: 0.9137255, b: 0, a: 1}
+  - {r: 0.5019608, g: 1, b: 0, a: 1}
   - {r: 0, g: 1, b: 0, a: 1}
-  - {r: 0, g: 0.62352943, b: 1, a: 1}
-  - {r: 0.5529412, g: 0, b: 1, a: 1}
-  - {r: 1, g: 0.4764151, b: 0.9670787, a: 1}
-  - {r: 0, g: 1, b: 0.7300215, a: 1}
-  - {r: 0.6364434, g: 0.47899607, b: 0.8679245, a: 1}
-  - {r: 1, g: 0.33490568, b: 0.4583756, a: 1}
-  - {r: 0.5362796, g: 0.9150943, b: 0.22877358, a: 1}
-  - {r: 0.02300641, g: 0.4433962, b: 0.026265247, a: 1}
+  - {r: 0, g: 1, b: 0.1764706, a: 1}
+  - {r: 0, g: 1, b: 0.40392157, a: 1}
+  - {r: 0, g: 1, b: 0.39607844, a: 1}
+  - {r: 0.34117648, g: 1, b: 0.6313726, a: 1}
+  - {r: 0, g: 1, b: 0.6313726, a: 1}
+  - {r: 0.4392157, g: 1, b: 0.7372549, a: 1}
+  - {r: 0.34901962, g: 1, b: 0.7372549, a: 1}
+  - {r: 0, g: 0.8, b: 0, a: 1}
+  - {r: 0.003025995, g: 0.6415094, b: 0.048407856, a: 1}
   UnmergableColor: {r: 0.59607846, g: 0.59607846, b: 0.59607846, a: 1}

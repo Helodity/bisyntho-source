@@ -10,25 +10,28 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 643104a7305c0844980734eec51b5081, type: 3}
-  m_Name: Numbers
+  m_Name: Default
   m_EditorClassIdentifier: 
-  ID: 1
+  ID: 0
+  UnlockCost: 0
+  Name: Default
+  Description: 
   CircleSprite: {fileID: 21300000, guid: 9252f7ebc5614fd43b07a5c1b937f7b8, type: 3}
   SquareSprite: {fileID: 21300000, guid: b776b764e4c44394990231044cc4853d, type: 3}
   TriangleSprite: {fileID: 21300000, guid: 681916838b91b954d9c1d2acc37f2d56, type: 3}
   FaceSprites:
-  - {fileID: -1285455966, guid: a2ffa9dee0ff6f84dbc72d12f60291d5, type: 3}
-  - {fileID: -1451686436, guid: a2ffa9dee0ff6f84dbc72d12f60291d5, type: 3}
-  - {fileID: -1124083769, guid: a2ffa9dee0ff6f84dbc72d12f60291d5, type: 3}
-  - {fileID: -1383024780, guid: a2ffa9dee0ff6f84dbc72d12f60291d5, type: 3}
-  - {fileID: -1723639464, guid: a2ffa9dee0ff6f84dbc72d12f60291d5, type: 3}
-  - {fileID: 1404922989, guid: a2ffa9dee0ff6f84dbc72d12f60291d5, type: 3}
-  - {fileID: -1039399189, guid: a2ffa9dee0ff6f84dbc72d12f60291d5, type: 3}
-  - {fileID: -872929743, guid: a2ffa9dee0ff6f84dbc72d12f60291d5, type: 3}
-  - {fileID: 1809234018, guid: a2ffa9dee0ff6f84dbc72d12f60291d5, type: 3}
-  - {fileID: 765774061, guid: a2ffa9dee0ff6f84dbc72d12f60291d5, type: 3}
-  - {fileID: -1938048687, guid: a2ffa9dee0ff6f84dbc72d12f60291d5, type: 3}
-  - {fileID: -1290428778, guid: a2ffa9dee0ff6f84dbc72d12f60291d5, type: 3}
+  - {fileID: -1927583316, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1526096192, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: 1622028868, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: 569482876, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -738488555, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1381992431, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: 950029828, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1908831603, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1984515911, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -595290528, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: 247081202, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1120581907, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
   Colors:
   - {r: 1, g: 0, b: 0, a: 1}
   - {r: 1, g: 0.4745098, b: 0, a: 1}

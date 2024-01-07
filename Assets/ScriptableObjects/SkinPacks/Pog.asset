@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Pog
   m_EditorClassIdentifier: 
   ID: 3
+  UnlockCost: 750
+  Name: Woah!
+  Description: 
   CircleSprite: {fileID: 21300000, guid: 9252f7ebc5614fd43b07a5c1b937f7b8, type: 3}
   SquareSprite: {fileID: 21300000, guid: b776b764e4c44394990231044cc4853d, type: 3}
   TriangleSprite: {fileID: 21300000, guid: 681916838b91b954d9c1d2acc37f2d56, type: 3}

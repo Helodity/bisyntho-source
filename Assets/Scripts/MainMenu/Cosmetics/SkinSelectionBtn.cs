@@ -1,33 +1,31 @@
-using TMPro;
 using UnityEngine;
 
 public class SkinSelectionBtn : MonoBehaviour
 {
-    [SerializeField] int UnlockCost;
+    public delegate void ShowSkinDelegate(SkinPackSO skin);
+    public static event ShowSkinDelegate OnShowPack;
+
     [Header("References")]
-    [SerializeField] SkinPackSO Skin;
-    [SerializeField] TMP_Text SelectedText;
-    [SerializeField] TMP_Text CostText;
+    [SerializeField] GameObject SelectedOverlay;
     [SerializeField] SkinPreview Preview;
     [SerializeField] GameObject LockedOverlay;
 
-
-    private void Start() {
-        if(!Skin) {
-            Debug.LogError("Skin not set!");
-            return;
-        }
-        Preview.SetSkin(Skin);
-        CostText.text = $"x {UnlockCost}";
-    }
+    SkinPackSO Skin;
 
     private void Update() {
+        if(!Skin)
+            return;
         bool skinUnlocked = SkinData.GetSkinUnlocked(Skin);
         bool skinEquipped = SkinManager.Instance.CurrentSkinPack == Skin;
         LockedOverlay.SetActive(!skinUnlocked);
-        SelectedText.gameObject.SetActive(skinEquipped && skinUnlocked);
+        SelectedOverlay.SetActive(skinEquipped && skinUnlocked);
     }
 
+    public void SetSkin(SkinPackSO skin) {
+        if(!skin) return;
+        Skin = skin;
+        Preview.SetSkin(Skin);
+    }
 
     public void OnPress() {
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
@@ -35,11 +33,16 @@ public class SkinSelectionBtn : MonoBehaviour
         if(SkinData.GetSkinUnlocked(Skin)) {
             SkinManager.Instance.SetSkin(Skin);
         } else {
-            if(CurrencyData.CanBuy(UnlockCost)) {
-                CurrencyData.AddCurrency(-UnlockCost);
+            if(CurrencyData.CanBuy(Skin.UnlockCost)) {
+                CurrencyData.AddCurrency(-Skin.UnlockCost);
                 SkinData.SetSkinUnlock(Skin, true);
                 SkinManager.Instance.SetSkin(Skin);
             }
         }
     }
+
+    public void ShowPack() {
+        OnShowPack?.Invoke(Skin);
+    }
+
 }

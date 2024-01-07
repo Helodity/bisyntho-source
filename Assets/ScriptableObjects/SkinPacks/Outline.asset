@@ -13,6 +13,9 @@ MonoBehaviour:
   m_Name: Outline
   m_EditorClassIdentifier: 
   ID: 2
+  UnlockCost: 250
+  Name: Outline
+  Description: 
   CircleSprite: {fileID: 21300000, guid: 55620a05f2849b1498c6cf4b7a234c00, type: 3}
   SquareSprite: {fileID: 21300000, guid: 425cb13c4dc803d439a43141320e57a4, type: 3}
   TriangleSprite: {fileID: 21300000, guid: 4ea91e6f52ed226458f142df60bee47c, type: 3}

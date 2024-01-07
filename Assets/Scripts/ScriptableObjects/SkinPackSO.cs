@@ -6,11 +6,17 @@ public class SkinPackSO : ScriptableObject
 {
     public int ID;
 
+    [Header("Store Info")]
+    public int UnlockCost;
+    public string Name;
+    public string Description;
+
     [Header("Sprites")]
     [SerializeField] Sprite CircleSprite;
     [SerializeField] Sprite SquareSprite;
     [SerializeField] Sprite TriangleSprite;
     [SerializeField] List<Sprite> FaceSprites;
+
     [Header("Colors")]
     [SerializeField] List<Color> Colors;
     [SerializeField] Color UnmergableColor;

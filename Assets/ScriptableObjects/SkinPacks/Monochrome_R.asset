@@ -1,0 +1,48 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 643104a7305c0844980734eec51b5081, type: 3}
+  m_Name: Monochrome_R
+  m_EditorClassIdentifier: 
+  ID: 5
+  UnlockCost: 500
+  Name: Red Monochrome
+  Description: 
+  CircleSprite: {fileID: 21300000, guid: 9252f7ebc5614fd43b07a5c1b937f7b8, type: 3}
+  SquareSprite: {fileID: 21300000, guid: b776b764e4c44394990231044cc4853d, type: 3}
+  TriangleSprite: {fileID: 21300000, guid: 681916838b91b954d9c1d2acc37f2d56, type: 3}
+  FaceSprites:
+  - {fileID: -1927583316, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1526096192, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: 1622028868, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: 569482876, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -738488555, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1381992431, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: 950029828, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1908831603, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1984515911, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -595290528, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: 247081202, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  - {fileID: -1120581907, guid: ffdb6fefd2ed7e44690620594b40000b, type: 3}
+  Colors:
+  - {r: 1, g: 0.45490196, b: 0.80784315, a: 1}
+  - {r: 1, g: 0.3254902, b: 0.54509807, a: 1}
+  - {r: 1, g: 0.16862746, b: 0.3764706, a: 1}
+  - {r: 1, g: 0.09411765, b: 0.21176471, a: 1}
+  - {r: 1, g: 0, b: 0, a: 1}
+  - {r: 1, g: 0.20392157, b: 0, a: 1}
+  - {r: 1, g: 0.36078432, b: 0.20392157, a: 1}
+  - {r: 1, g: 0.49019608, b: 0.19215687, a: 1}
+  - {r: 1, g: 0.6039216, b: 0.3254902, a: 1}
+  - {r: 1, g: 0.7647059, b: 0.2901961, a: 1}
+  - {r: 1, g: 0.87058824, b: 0.5019608, a: 1}
+  - {r: 1, g: 1, b: 0.62352943, a: 1}
+  UnmergableColor: {r: 0.59607846, g: 0.59607846, b: 0.59607846, a: 1}
