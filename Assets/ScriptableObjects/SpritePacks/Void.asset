@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 453d3a525783d3d479c8f73654096f2f, type: 3}
+  m_Name: Void
+  m_EditorClassIdentifier: 
+  InternalName: void
+  UnlockCost: 1000
+  Name: Void
+  Description: 
+  CircleSprite: {fileID: 21300000, guid: 9252f7ebc5614fd43b07a5c1b937f7b8, type: 3}
+  SquareSprite: {fileID: 21300000, guid: b776b764e4c44394990231044cc4853d, type: 3}
+  TriangleSprite: {fileID: 21300000, guid: 681916838b91b954d9c1d2acc37f2d56, type: 3}
+  FaceSprites:
+  - {fileID: 533470661, guid: 44f72c77049723245bf1388c4c72662c, type: 3}
+  - {fileID: 1191891286, guid: 44f72c77049723245bf1388c4c72662c, type: 3}
+  - {fileID: -1501319676, guid: 44f72c77049723245bf1388c4c72662c, type: 3}
+  - {fileID: 509451711, guid: 44f72c77049723245bf1388c4c72662c, type: 3}
+  - {fileID: 1253400968, guid: 44f72c77049723245bf1388c4c72662c, type: 3}
+  - {fileID: 1066796231, guid: 44f72c77049723245bf1388c4c72662c, type: 3}
+  - {fileID: -701849869, guid: 44f72c77049723245bf1388c4c72662c, type: 3}
+  - {fileID: 1448993878, guid: 44f72c77049723245bf1388c4c72662c, type: 3}
+  - {fileID: 1073283641, guid: 44f72c77049723245bf1388c4c72662c, type: 3}
+  - {fileID: -1191110751, guid: 44f72c77049723245bf1388c4c72662c, type: 3}
+  - {fileID: 672451183, guid: 44f72c77049723245bf1388c4c72662c, type: 3}
+  - {fileID: 679777262, guid: 44f72c77049723245bf1388c4c72662c, type: 3}

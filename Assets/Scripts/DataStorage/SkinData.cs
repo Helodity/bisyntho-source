@@ -1,3 +1,5 @@
+using UnityEngine;
+
 public static class SkinData
 {
     public static string GetSavedSpritePack() {
@@ -7,7 +9,7 @@ public static class SkinData
         return SaveManager.GetString("equipped_colorpack");
     }
     public static void SetEquippedSkin(SkinSettings skin) {
-        SaveManager.SetString("equipped_spritepack", skin.SpritePack.name);
-        SaveManager.SetString("equipped_colorpack", skin.ColorPack.name);
+        SaveManager.SetString("equipped_spritepack", skin.SpritePack.InternalName);
+        SaveManager.SetString("equipped_colorpack", skin.ColorPack.InternalName);
     }
 }

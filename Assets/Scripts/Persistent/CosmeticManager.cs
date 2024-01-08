@@ -6,7 +6,6 @@ public class CosmeticManager : PersistentSingleton<CosmeticManager>
     public delegate void SkinChangeDelegate();
     public static event SkinChangeDelegate OnSkinUpdate;
 
-
     [SerializeField] List<SpritePackSO> SpriteList;
     [SerializeField] List<ColorPackSO> ColorList;
     public SkinSettings CurrentSkinSettings { get; private set; }
@@ -18,17 +17,18 @@ public class CosmeticManager : PersistentSingleton<CosmeticManager>
     }
     private void Start() {
         CurrentSkinSettings = new SkinSettings(SpriteList[0], ColorList[0]);
-        LoadSpritePack();
-        LoadColorPack();
+        LoadSavedSkin();
     }
 
-    void LoadColorPack() {
-        CurrencyData.SetPurchasableUnlock(ColorList[0], true);
-        TrySetColorPack(SkinData.GetSavedColorPack());
-    }
-    void LoadSpritePack() {
+    void LoadSavedSkin() {
+        string savedSprite = SkinData.GetSavedSpritePack();
+        string savedColor = SkinData.GetSavedColorPack();
+
         CurrencyData.SetPurchasableUnlock(SpriteList[0], true);
-        TrySetSpritePack(SkinData.GetSavedSpritePack());
+        CurrencyData.SetPurchasableUnlock(ColorList[0], true);
+
+        TrySetSpritePack(savedSprite);
+        TrySetColorPack(savedColor);
     }
 
     public bool TryGetSpritePack(int skinID, out SpritePackSO skin) {
@@ -47,13 +47,14 @@ public class CosmeticManager : PersistentSingleton<CosmeticManager>
         skin = null;
         return false;
     }
+
     public void SetSpritePack(SpritePackSO pack) {
         if(SpriteList == null) {
-            Debug.LogError("Skin List not set!");
+            Debug.LogError("Sprite List not set!");
             return;
         }
         if(!SpriteList.Contains(pack)) {
-            Debug.LogError("Tried to set skin to one not in the dictionary");
+            Debug.LogError("Tried to set sprites to one not in the dictionary");
             return;
         }
         CurrentSkinSettings.SpritePack = pack;
@@ -62,11 +63,11 @@ public class CosmeticManager : PersistentSingleton<CosmeticManager>
     }
     public void SetColorPack(ColorPackSO pack) {
         if(ColorList == null) {
-            Debug.LogError("Skin List not set!");
+            Debug.LogError("Color List not set!");
             return;
         }
         if(!ColorList.Contains(pack)) {
-            Debug.LogError("Tried to set skin to one not in the dictionary");
+            Debug.LogError("Tried to set color to one not in the dictionary");
             return;
         }
         CurrentSkinSettings.ColorPack = pack;
@@ -76,7 +77,7 @@ public class CosmeticManager : PersistentSingleton<CosmeticManager>
 
     bool TrySetSpritePack(string name) {
         foreach(var skin in SpriteList) {
-            if(skin.Name != name) continue;
+            if(skin.InternalName != name) continue;
             SetSpritePack(skin);
             return true;
         }
@@ -84,7 +85,7 @@ public class CosmeticManager : PersistentSingleton<CosmeticManager>
     }
     bool TrySetColorPack(string name) {
         foreach(var skin in ColorList) {
-            if(skin.Name != name) continue;
+            if(skin.InternalName != name) continue;
             SetColorPack(skin);
             return true;
         }

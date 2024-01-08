@@ -660,13 +660,17 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 557ac031c55b7b84ba929a4f23634470, type: 2}
   - {fileID: 11400000, guid: b7a607a5563897444b50bc9d830c6028, type: 2}
   - {fileID: 11400000, guid: ecbbf8c29caa1a34da800bd5e3d4a76c, type: 2}
+  - {fileID: 11400000, guid: efb7bfd66001bb74cb1e0f1afb0f4c87, type: 2}
   ColorList:
   - {fileID: 11400000, guid: 0d8ebc8bde5a3b74797b0594bcfbd36e, type: 2}
+  - {fileID: 11400000, guid: 6fac4cecf829dd541b7dbfa1db30e839, type: 2}
+  - {fileID: 11400000, guid: e2e6232f49ce7244c9257e3e9ccea978, type: 2}
   - {fileID: 11400000, guid: b223c4c1f284fbc4a81f9d1eef7495b6, type: 2}
   - {fileID: 11400000, guid: d5d0fd95c45818b439b89ad8defc07e0, type: 2}
   - {fileID: 11400000, guid: ee11a56e3c5f208458b0eace2c95cf94, type: 2}
   - {fileID: 11400000, guid: 856705af876d22a4e9de63cba740e38c, type: 2}
   - {fileID: 11400000, guid: 763b5e20cb974b34dad4cc446b39f288, type: 2}
+  - {fileID: 11400000, guid: e2f9bd9304e1a2847962b608b4c23cf6, type: 2}
 --- !u!4 &1104769232
 Transform:
   m_ObjectHideFlags: 0
