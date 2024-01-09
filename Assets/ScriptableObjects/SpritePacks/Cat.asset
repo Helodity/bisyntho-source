@@ -15,7 +15,7 @@ MonoBehaviour:
   InternalName: cat
   UnlockCost: 1500
   Name: Kitty
-  Description: 
+  Description: Yippe!
   CircleSprite: {fileID: 21300000, guid: fd8fe74ca7fcf844db0f595392426b7c, type: 3}
   SquareSprite: {fileID: 21300000, guid: 8a138a01a53d99643b48cbe840b51232, type: 3}
   TriangleSprite: {fileID: 21300000, guid: f23a8be7e896d43438f23de4269f6901, type: 3}

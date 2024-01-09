@@ -117,23 +117,21 @@ public class Fruit : MonoBehaviour {
     }
 
     private void OnCollisionEnter2D(Collision2D collision) {
-        Fruit other = collision.gameObject.GetComponent<Fruit>();
-        if(other == null)
-            return;
-        Ignore = false;
+        OnCollision(collision.collider);
     }
     private void OnCollisionStay2D(Collision2D collision) {
-        Fruit other = collision.gameObject.GetComponent<Fruit>();
-        if(other == null)
-            return;
+        OnCollision(collision.collider);
+    }
+    private void OnTriggerEnter2D(Collider2D collider) {
+        OnCollision(collider);
+    }
+    private void OnTriggerStay2D(Collider2D collider) {
+        OnCollision(collider);
+    }
+    void OnCollision(Collider2D collider) {
+        Fruit other = collider.gameObject.GetComponent<Fruit>();
+        if(!other) return;
         Ignore = false;
-    }
-    private void OnTriggerEnter2D(Collider2D collision) {
-        Fruit other = collision.gameObject.GetComponent<Fruit>();
-        TryMerge(other);
-    }
-    private void OnTriggerStay2D(Collider2D collision) {
-        Fruit other = collision.gameObject.GetComponent<Fruit>();
         TryMerge(other);
     }
 
@@ -141,7 +139,6 @@ public class Fruit : MonoBehaviour {
         if(!CanMerge(other))
             return;
         Merge(other);
-        Ignore = false;
     }
     void Merge(Fruit other) {
         if(other.transform.position.y > transform.position.y) {
