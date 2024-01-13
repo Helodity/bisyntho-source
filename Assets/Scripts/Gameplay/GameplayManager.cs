@@ -77,6 +77,12 @@ public class GameplayManager : MonoBehaviour
         NextFruit = GenerateFruit();
     }
 
+    private void OnApplicationFocus(bool focus) {
+        if(!focus) {
+            if(CurMenuState == GameplayMenuState.Closed)
+                SetGameplayMenuState(GameplayMenuState.Pause);
+        }
+    }
     private void AddInputEvents() {
         InputActionMap map = InputManager.CurrentInputSystem.actions.FindActionMap("Player");
         map.FindAction("Move").performed += OnInputMove;

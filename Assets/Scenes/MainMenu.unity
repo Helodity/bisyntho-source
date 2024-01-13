@@ -1709,6 +1709,26 @@ PrefabInstance:
       propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
       value: 
       objectReference: {fileID: 801683215}
+    - target: {fileID: 2377870148922611971, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 2377870148922611971, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045920988668077820, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+      propertyPath: m_AnchorMax.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045920988668077820, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+      propertyPath: m_AnchorMax.y
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7045920988668077820, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
+      propertyPath: m_AnchorMin.x
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 8213905087142947937, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_Pivot.x
       value: 0.5
@@ -1799,7 +1819,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8213905087142947938, guid: 1b498906be6dd4f47905d0b9d6772da7, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_AddedGameObjects: []
