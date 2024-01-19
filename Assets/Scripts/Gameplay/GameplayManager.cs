@@ -42,6 +42,13 @@ public class GameplayManager : MonoBehaviour
     public Fruit HeldFruit;
     public FruitData NextFruit;
     public static GameplayManager Instance;
+
+    //Input
+    InputAction MoveAction;
+    InputAction HoldAction;
+    InputAction DropAction;
+    InputAction PauseAction;
+    InputAction PointAction;
     Vector2 MoveAmt;
     Vector2 InputPos;
 
@@ -85,28 +92,15 @@ public class GameplayManager : MonoBehaviour
     }
     private void AddInputEvents() {
         InputActionMap map = InputManager.CurrentInputSystem.actions.FindActionMap("Player");
-        map.FindAction("Move").performed += OnInputMove;
-        map.FindAction("Move").canceled += OnInputMove;
-        map.FindAction("Point").performed += OnInputPoint;
-        map.FindAction("Drop").performed += OnInputDrop;
-        map.FindAction("Hold").performed += OnInputHold;
-        map.FindAction("Pause").performed += OnInputPause;
-    }
-    private void RemoveInputEvents() {
-        if(!InputManager.CurrentInputSystem)
-            return;
-        InputActionMap map = InputManager.CurrentInputSystem.actions.FindActionMap("Player");
-        map.FindAction("Move").performed -= OnInputMove;
-        map.FindAction("Move").canceled -= OnInputMove;
-        map.FindAction("Point").performed -= OnInputPoint;
-        map.FindAction("Drop").performed -= OnInputDrop;
-        map.FindAction("Hold").performed -= OnInputHold;
-        map.FindAction("Pause").performed -= OnInputPause;
+        MoveAction = map.FindAction("Move");
+        PointAction = map.FindAction("Point");
+        DropAction = map.FindAction("Drop");
+        HoldAction = map.FindAction("Hold");
+        PauseAction = map.FindAction("Pause");
     }
 
     private void OnDisable() {
         Fruit.OnFruitMerge -= Fruit_OnFruitMerge;
-        RemoveInputEvents();
     }
 
     private void Fruit_OnFruitMerge(Fruit m1) {
@@ -134,6 +128,8 @@ public class GameplayManager : MonoBehaviour
         DropTimer.Tick(Time.deltaTime);
         ComboTimer.Tick(Time.deltaTime);
 
+        CheckInputs();
+
         UpdateTargetPos();
         Vector2 targetPos = GetDropPosition(ToDrop.Data);
 
@@ -154,6 +150,30 @@ public class GameplayManager : MonoBehaviour
             }
         } else {
             LoseTimer.StopTimer();
+        }
+    }
+
+    void CheckInputs() {
+        if(MoveAction.WasPerformedThisFrame()) {
+            Vector2 value = MoveAction.ReadValue<Vector2>();
+            OnInputMove(value);
+        }
+        if(MoveAction.WasReleasedThisFrame()) {
+            Vector2 value = MoveAction.ReadValue<Vector2>();
+            OnInputMove(value);
+        }
+        if(PointAction.WasPerformedThisFrame()) {
+            Vector2 value = PointAction.ReadValue<Vector2>();
+            OnInputPoint(value);
+        }
+        if(DropAction.WasReleasedThisFrame()) {
+            OnInputDrop();
+        }
+        if(PauseAction.WasPerformedThisFrame()) {
+            OnInputPause();
+        }
+        if(HoldAction.WasPerformedThisFrame()) {
+            OnInputHold();
         }
     }
 
@@ -305,6 +325,10 @@ public class GameplayManager : MonoBehaviour
 
     bool IsValidDropPosition(Vector2 targetPos) {
         for(int i = 0; i < NoDropAreas.Count; i++) {
+            if(!NoDropAreas[i])
+                continue;
+            if(!NoDropAreas[i].gameObject.activeInHierarchy)
+                continue;
             if(NoDropAreas[i].PointInRange(targetPos)) {
                 return false;
             }
@@ -326,6 +350,11 @@ public class GameplayManager : MonoBehaviour
     public void SetMenuStateButton(int state) {
         SFXPlayer.PlaySFX(SoundEffectTypes.ButtonClick);
         SetGameplayMenuState((GameplayMenuState)state);
+    }
+    public void HoldButton() {
+        if(!CanReceiveGameplayButtons())
+            return;
+        PressHold();
     }
     void SetGameplayMenuState(GameplayMenuState state) {
         switch(state) {
@@ -364,19 +393,18 @@ public class GameplayManager : MonoBehaviour
             return false;
         return true;
     }
-    public void OnInputMove(CallbackContext ctx) {
-        MoveAmt = ctx.ReadValue<Vector2>();
+    public void OnInputMove(Vector2 value) {
+        MoveAmt = value;
         float sensitivity = BaseSensitivity * ControllerData.GetSensitivity();
         MoveAmt *= sensitivity;
     }
-    public void OnInputPoint(CallbackContext ctx) {
+    public void OnInputPoint(Vector2 value) {
         MoveAmt = Vector2.zero;
-        Vector2 value = ctx.ReadValue<Vector2>();
         if(value == Vector2.zero)
             return;
         InputPos = Camera.main.ScreenToWorldPoint(value);
     }
-    public void OnInputDrop(CallbackContext ctx) {
+    public void OnInputDrop() {
         if(!CanReceiveGameplayButtons())
             return;
         if(DropTimer.IsRunning) 
@@ -386,12 +414,12 @@ public class GameplayManager : MonoBehaviour
 
         DropFruit();
     }
-    public void OnInputHold(CallbackContext ctx) {
+    public void OnInputHold() {
         if(!CanReceiveGameplayButtons())
             return;
         PressHold();
     }
-    public void OnInputPause(CallbackContext ctx) {
+    public void OnInputPause() {
         if(!CanReceiveGameplayButtons())
             return;
         SetMenuStateButton((int)GameplayMenuState.Pause);

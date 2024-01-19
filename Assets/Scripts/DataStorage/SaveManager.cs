@@ -102,6 +102,14 @@ public class SaveManager : PersistentSingleton<SaveManager>
     }
     #endregion
 
+#if UNITY_ANDROID
+    private void OnApplicationFocus(bool focus) {
+        if(!focus) {
+            Save();
+        }
+    }
+#endif
+
     private void OnApplicationQuit() {
         Save();
     }

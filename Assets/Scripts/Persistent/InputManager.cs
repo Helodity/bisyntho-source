@@ -25,6 +25,8 @@ public class InputManager : PersistentSingleton<InputManager>
                 return InputMode.XInput;
             case "Mouse":
                 return InputMode.Mouse;
+            case "Touch":
+                return InputMode.Touch;
             default:
                 return InputMode.XInput;
         }
@@ -36,6 +38,6 @@ public class InputManager : PersistentSingleton<InputManager>
 
 
     public bool IsGamepad() {
-        return GetCurrentInputMode() != InputMode.Mouse;
+        return GetCurrentInputMode() != InputMode.Mouse && GetCurrentInputMode() != InputMode.Touch;
     }
 }

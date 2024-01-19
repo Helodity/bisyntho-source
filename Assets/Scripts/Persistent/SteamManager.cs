@@ -1,8 +1,11 @@
+//https://steamworks.github.io/steammanager/
+#if !UNITY_ANDROID
 using Steamworks;
 using UnityEngine;
-//https://steamworks.github.io/steammanager/
-public class SteamManager : PersistentSingleton<SteamManager> {
+#endif
 
+public class SteamManager : PersistentSingleton<SteamManager> {
+#if !UNITY_ANDROID
     bool Initialized = false;
 
     public override void Awake() {
@@ -37,15 +40,13 @@ public class SteamManager : PersistentSingleton<SteamManager> {
 
         SteamInput.Init(false);
     }
-
     private void Start() {
         Fruit.OnFruitMerge += OnFruitMerge;
     }
 
     private void OnFruitMerge(Fruit m1) {
         if(!Initialized)
-            return;
-
+            return;      
         if(SteamUserStats.GetStat("total_merges", out int currentMerges)) {
             currentMerges++;
             SteamUserStats.SetStat("total_merges", currentMerges);
@@ -89,5 +90,5 @@ public class SteamManager : PersistentSingleton<SteamManager> {
         }
         SteamAPI.Shutdown();
     }
-
+#endif
 }

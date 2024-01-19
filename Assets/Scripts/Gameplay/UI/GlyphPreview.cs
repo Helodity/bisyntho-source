@@ -52,8 +52,19 @@ public class GlyphPreview : MonoBehaviour
             case InputMode.XInput:
                 GlyphImg.sprite = XInputGlyph;
                 break;
+            default: 
+                GlyphImg.sprite = null; 
+                break;
         }
+        GlyphImg.enabled = ShouldBeEnabled();
         GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, GlyphImg.sprite.bounds.extents.x * GetScaleFactor());
         GlyphImg.rectTransform.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, GlyphImg.sprite.bounds.extents.y * GetScaleFactor());
     }
+
+    bool ShouldBeEnabled() {
+        if(!ControllerData.GetGlyphsEnabled()) return false;
+        if(GlyphImg.sprite == null) return false;
+        return true;
+    }
+
 }

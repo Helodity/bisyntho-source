@@ -14,10 +14,7 @@ public class ResolutionList : SettingsList<Vector2Int>
         };
         for(int i = 0; i < Screen.resolutions.Length; i++) {
             Resolution resolution = Screen.resolutions[i];
-
-            int width = resolution.height * 16 / 9;
-
-            options.Add(new Vector2Int(width, resolution.height));
+            options.Add(new Vector2Int(resolution.width, resolution.height));
         }
         options.Sort((a, b) => a.x.CompareTo(b.x));
         return options.Distinct().ToList();
