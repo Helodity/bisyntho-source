@@ -61,7 +61,7 @@ public class Fruit : MonoBehaviour {
     }
 
     private void Update() {
-        bool undroppable = GameplayManager.Instance.ToDrop == this && GameplayManager.Instance.DropTimer.IsRunning;
+        bool undroppable = (!GameManager.Instance.CurrentGameSettings.AutoDrop) && (GameplayManager.Instance.ToDrop == this && GameplayManager.Instance.DropTimer.IsRunning);
         Color c = undroppable ? UndroppableColor : Data.SpriteColor;
         MainRenderer.color = c;
 

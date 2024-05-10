@@ -2,7 +2,6 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
-using static UnityEngine.InputSystem.InputAction;
 
 public class GameplayManager : MonoBehaviour
 {
@@ -215,6 +214,7 @@ public class GameplayManager : MonoBehaviour
 
     void PressHold() {
         if(CurMenuState != GameplayMenuState.Closed) return;
+        if(!GameManager.Instance.CurrentGameSettings.HoldEnabled) return;
 
         DropTimer.StartTimer(true);
 
