@@ -1,4 +1,5 @@
 using System.Collections.Generic;
+using UnityEngine;
 
 public class GameSettings
 {
@@ -51,6 +52,12 @@ public class GameSettings
             EnabledShapes.Add(FruitShape.Square);
         if(modifier.HasFlag(ShapesEnabledModifier.Triangle))
             EnabledShapes.Add(FruitShape.Triangle);
+
+        if(EnabledShapes.Count == 0)
+        {
+            Debug.LogError("No Shapes Enabled!!!!!");
+            EnabledShapes.Add(FruitShape.Circle); //Keep the game from shitting itself
+        }
     }
     void LoadUnblockableChanceModifier(UnmergableFrequencyModifier modifier) {
         switch(modifier) {

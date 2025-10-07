@@ -4,6 +4,6 @@ public class ColorPackPageTracker : StatTracker {
     [SerializeField] ColorPackButtonCreator buttonCreator;
 
     protected override int GetTargetValue() {
-        return buttonCreator.SelectedPage;
+        return buttonCreator.SelectedPage + 1;
     }
 }

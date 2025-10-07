@@ -16,7 +16,7 @@ MonoBehaviour:
   DropSizeModifier: 0
   HoldEnabledModifier: 0
   NextEnabledModifier: 0
-  ShapesEnabledModifier: 0
+  ShapesEnabledModifier: 1
   BouncinessModifier: 0
   MassModifier: 0
   AutoDropModifier: 1

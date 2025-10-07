@@ -307,8 +307,8 @@ public class GameplayManager : MonoBehaviour
 
     int FruitsAboveLine(float minY) {
         Vector2 br = new Vector2(MapXMax, minY);
-        //Literally some arbitrary number, surely noting gets above this
-        Vector2 tl = new Vector2(MapXMin, LoseY + 100);
+        //Literally some arbitrary number, surely nothing gets above this
+        Vector2 tl = new Vector2(MapXMin, LoseY + 1000);
 
         Collider2D[] hits = Physics2D.OverlapAreaAll(br, tl);
 

@@ -1,6 +1,6 @@
 [System.Flags]
 public enum ShapesEnabledModifier {
-    Circle,
-    Square,
-    Triangle
+    Circle = 1,
+    Square = 2,
+    Triangle = 4
 }
