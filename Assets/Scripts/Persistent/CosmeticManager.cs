@@ -15,6 +15,15 @@ public class CosmeticManager : PersistentSingleton<CosmeticManager>
     public ColorPackSO GetCurrentColorPack() {
         return CurrentSkinSettings.ColorPack;
     }
+    public int GetSpritePackCount()
+    {
+        return SpriteList.Count;
+    }
+    public int GetColorPackCount()
+    {
+        return ColorList.Count;
+    }
+
     private void Start() {
         CurrentSkinSettings = new SkinSettings(SpriteList[0], ColorList[0]);
         LoadSavedSkin();

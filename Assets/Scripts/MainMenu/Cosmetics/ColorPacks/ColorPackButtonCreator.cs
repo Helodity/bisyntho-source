@@ -8,4 +8,9 @@ public class ColorPackButtonCreator : PurchasableButtonCreator<ColorPackSO>
     protected override bool ShouldCreateButtion(int id) {
         return CosmeticManager.Instance.TryGetColorPack(id, out _);
     }
+
+    protected override int GetButtonCount()
+    {
+        return CosmeticManager.Instance.GetColorPackCount();
+    }
 }

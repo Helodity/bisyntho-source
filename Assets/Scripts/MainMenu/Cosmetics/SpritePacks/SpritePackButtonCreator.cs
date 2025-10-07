@@ -8,4 +8,9 @@ public class SpritePackButtonCreator : PurchasableButtonCreator<SpritePackSO>
     protected override bool ShouldCreateButtion(int id) {
         return CosmeticManager.Instance.TryGetSpritePack(id, out _);
     }
+
+    protected override int GetButtonCount()
+    {
+        return CosmeticManager.Instance.GetSpritePackCount();
+    }
 }

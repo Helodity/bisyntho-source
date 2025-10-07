@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 public abstract class PurchasableButtonCreator<T> : MonoBehaviour where T : PurchasableSO
@@ -10,21 +11,35 @@ public abstract class PurchasableButtonCreator<T> : MonoBehaviour where T : Purc
     [SerializeField] protected Vector2 Spacing;
     [SerializeField] protected Vector2Int ButtonCount;
 
+    public int SelectedPage {get; private set;}
+    List<GameObject> Pages;
+
+
     private void Start() {
         CreateButtons();
+        SetPageActive(0);
     }
     void CreateButtons() {
-        int btnID = 0;
-        for(int y = 0; y < ButtonCount.y; y++) {
-            for(int x = 0; x < ButtonCount.x; x++) {
-                int absID = GetAbsoluteID(x, y);
-                if(ShouldCreateButtion(absID)) {
-                    PurchasableButton<T> btn = Instantiate(ButtonPrefab, transform);
-                    RectTransform rectTransform = btn.GetComponent<RectTransform>();
-                    rectTransform.localPosition = GetPosition(x, y);
-                    btn.SetContents(GetContents(absID));
+        int totalCount = GetButtonCount();
+        int pageCount = (int)Mathf.Ceil(totalCount / (float)(ButtonCount.y * ButtonCount.x));
+
+        Pages = new List<GameObject>();
+        for(int i = 0; i < pageCount; i++)
+        {
+            Pages.Add(Instantiate(new GameObject(), transform));
+            for (int y = 0; y < ButtonCount.y; y++)
+            {
+                for (int x = 0; x < ButtonCount.x; x++)
+                {
+                    int absID = x + y * ButtonCount.x + i * (ButtonCount.x + ButtonCount.y);
+                    if (ShouldCreateButtion(absID))
+                    {
+                        PurchasableButton<T> btn = Instantiate(ButtonPrefab, Pages[i].transform);
+                        RectTransform rectTransform = btn.GetComponent<RectTransform>();
+                        rectTransform.localPosition = GetPosition(x, y);
+                        btn.SetContents(GetContents(absID));
+                    }
                 }
-                btnID++;
             }
         }
     }
@@ -38,6 +53,32 @@ public abstract class PurchasableButtonCreator<T> : MonoBehaviour where T : Purc
     protected abstract T GetContents(int id);
     protected abstract bool ShouldCreateButtion(int id);
 
+    protected abstract int GetButtonCount();
+
+
+    public void ChangePage(int amt)
+    {
+        int newPage = SelectedPage + amt;
+
+        if(newPage < 0)
+        {
+            newPage += Pages.Count;
+        }
+        if (newPage >= Pages.Count)
+        {
+            newPage -= Pages.Count;
+        }
+
+        SetPageActive(newPage);
+    }
+
+    void SetPageActive(int pageNumber)
+    {
+        for (int i = 0; i < Pages.Count; i++) {
+            Pages[i].SetActive(pageNumber == i);
+        }
+        SelectedPage = pageNumber;
+    }
 
     private void OnDrawGizmosSelected()
     {
