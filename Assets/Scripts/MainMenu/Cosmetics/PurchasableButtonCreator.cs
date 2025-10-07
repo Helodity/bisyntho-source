@@ -31,7 +31,7 @@ public abstract class PurchasableButtonCreator<T> : MonoBehaviour where T : Purc
             {
                 for (int x = 0; x < ButtonCount.x; x++)
                 {
-                    int absID = x + y * ButtonCount.x + i * (ButtonCount.x + ButtonCount.y);
+                    int absID = x + y * ButtonCount.x + i * (ButtonCount.x * ButtonCount.y);
                     if (ShouldCreateButtion(absID))
                     {
                         PurchasableButton<T> btn = Instantiate(ButtonPrefab, Pages[i].transform);
