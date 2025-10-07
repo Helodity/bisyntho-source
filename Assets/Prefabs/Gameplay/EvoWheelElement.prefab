@@ -24,13 +24,13 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 3008361638697022800}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 1
   m_Children: []
   m_Father: {fileID: 8297643961838889577}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8432719089275038352
 SpriteRenderer:
@@ -110,6 +110,7 @@ Transform:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 8297643961838889576}
+  serializedVersion: 2
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
   m_LocalScale: {x: 1, y: 1, z: 1}
@@ -117,7 +118,6 @@ Transform:
   m_Children:
   - {fileID: 1438381925934333408}
   m_Father: {fileID: 0}
-  m_RootOrder: 0
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!212 &8297643961838889575
 SpriteRenderer:
@@ -187,6 +187,8 @@ MonoBehaviour:
   DisabledSpriteColor: {r: 1, g: 1, b: 1, a: 1}
   ShapeRenderer: {fileID: 8297643961838889575}
   FaceRenderer: {fileID: 8432719089275038352}
+  ShapeImage: {fileID: 0}
+  FaceImage: {fileID: 0}
 --- !u!114 &2018538927327743072
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -200,4 +202,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   FruitPreview: {fileID: 8297643961838889574}
-  UnlockSize: 0
