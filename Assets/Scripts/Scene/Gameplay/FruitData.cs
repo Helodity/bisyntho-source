@@ -27,7 +27,7 @@ public class FruitData
         Mass = mass;
         FaceSprite = skin.SpritePack.GetFaceSprite(size);
         BodySprite = skin.SpritePack.GetFruitSprite(shape);
-        SpriteColor = skin.ColorPack.GetColor(size, mergable);
+        SpriteColor = skin.ColorPack.GetFruitColor(size, mergable);
         Shape = shape;
         Mergable = mergable;
     }

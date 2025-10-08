@@ -30,3 +30,6 @@ MonoBehaviour:
   - {r: 0.33333302, g: 0, b: 1, a: 1}
   - {r: 0.5333333, g: 0, b: 1, a: 1}
   UnmergableColor: {r: 0.49056602, g: 0.49056602, b: 0.49056602, a: 1}
+  PrimaryColor: {r: 0.49019608, g: 0.74983835, b: 0.8784314, a: 1}
+  SecondaryColor: {r: 0.14830185, g: 0.5153359, b: 0.5999999, a: 1}
+  HighlightColor: {r: 0, g: 1, b: 0.8474827, a: 1}
