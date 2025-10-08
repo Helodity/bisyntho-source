@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Sundae
   m_EditorClassIdentifier: 
   InternalName: sundae
-  UnlockCost: 2000
+  UnlockCost: 1000
   Name: Sundae
   Description: 
   Colors:

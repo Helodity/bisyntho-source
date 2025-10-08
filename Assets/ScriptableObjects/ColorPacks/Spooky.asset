@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Spooky
   m_EditorClassIdentifier: 
   InternalName: spooky
-  UnlockCost: 1500
+  UnlockCost: 750
   Name: Spooky
   Description: 
   Colors:

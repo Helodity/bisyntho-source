@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Warm
   m_EditorClassIdentifier: 
   InternalName: warm
-  UnlockCost: 750
+  UnlockCost: 500
   Name: Warm
   Description: 
   Colors:

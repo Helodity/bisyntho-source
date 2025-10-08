@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Monochrome Green
   m_EditorClassIdentifier: 
   InternalName: green
-  UnlockCost: 500
+  UnlockCost: 250
   Name: Green Monochrome
   Description: 
   Colors:

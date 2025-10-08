@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Cool
   m_EditorClassIdentifier: 
   InternalName: cool
-  UnlockCost: 750
+  UnlockCost: 500
   Name: Cool
   Description: 
   Colors:

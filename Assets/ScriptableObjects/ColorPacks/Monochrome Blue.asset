@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Monochrome Blue
   m_EditorClassIdentifier: 
   InternalName: blue
-  UnlockCost: 500
+  UnlockCost: 250
   Name: Blue Monochrome
   Description: 
   Colors:

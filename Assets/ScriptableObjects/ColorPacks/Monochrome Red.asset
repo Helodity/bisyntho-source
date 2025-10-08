@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Monochrome Red
   m_EditorClassIdentifier: 
   InternalName: red
-  UnlockCost: 500
+  UnlockCost: 250
   Name: Red Monochrome
   Description: 
   Colors:
